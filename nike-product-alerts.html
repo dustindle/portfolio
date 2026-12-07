@@ -1563,6 +1563,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   html.burger-mode.call-row .header .toggle { margin-left: -8px; }   /* Book a Call and Case Studies touch without overlapping */
   html.burger-mode .header .group-right { display: flex; margin-left: auto; gap: 8px !important; }
   html.burger-mode .header .group-right > :not(.nav-text, .theme-toggle) { display: none; }
+  html.burger-mode .header .group-right > .theme-toggle { order: 1; } html.burger-mode .header .group-right > a.nav-text { order: 9; }   /* phones: the Light|Dark toggle sits left of About (2026-12-07) */
   html.burger-mode .header .theme-toggle { --u: .88px; }
   html.tt-menu .header .theme-toggle { display: none; }   /* too cramped (see fitBrand): the toggle goes into the menu instead */
   html.burger-mode .brand-mark { width: 22px !important; height: 22px !important; }
@@ -2381,7 +2382,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
       r.classList.remove('tt-menu');   // hamburger mode: if the Light|Dark toggle makes the top row too cramped, it moves into the menu
       if (r.classList.contains('burger-mode')) {
         const hb = header.getBoundingClientRect(), hcs = getComputedStyle(header), bg = document.querySelector('.burger').getBoundingClientRect(), br = document.querySelector('.header .brand').getBoundingClientRect();
-        const ab = document.querySelector('.header .group-right > .nav-text').getBoundingClientRect();
+        const ab = document.querySelector('.header .group-right').getBoundingClientRect();   // the row's first item (the toggle, left of About)
         if (bg.top > br.bottom - 4 || bg.right > hb.right - parseFloat(hcs.paddingRight) + 1 || ab.left - br.right < 20) r.classList.add('tt-menu');   // needs at least 20px between "Dustin Le" and About to stay up top
       }   // no squeezing: if the full row doesn't fit at its normal size, use the hamburger   // 2026-12-07: straight to the hamburger (with the Light|Dark toggle beside it) instead of squeezing the links smaller first
     }
