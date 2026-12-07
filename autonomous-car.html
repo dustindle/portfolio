@@ -1398,8 +1398,8 @@ html[data-theme="light"] .bm-eight { display: inline; }
   width: calc(119 * var(--u)); height: calc(30 * var(--u)); border: calc(2 * var(--u)) solid var(--gray); border-radius: calc(24 * var(--u)); flex: none; }   /* each word sits in its own half, exactly where the fill lands */
 .header .theme-toggle { order: 10; }   /* after About, which sits at order 9 */
 .theme-toggle .tt-knob { position: absolute; top: 0; bottom: 0; left: 0; width: 50%; border-radius: 99px; background: var(--white);
-  transform: translateX(100%); transition: transform .45s cubic-bezier(.65, 0, .35, 1); }   /* fills its half right up to the outline: top, bottom, and its outer side */
-html[data-theme="light"] .theme-toggle:not([data-pos]) .tt-knob, .theme-toggle[data-pos="light"] .tt-knob { transform: none; }   /* data-pos (set by the script) moves the fill first; the page follows */
+  transform: none; transition: transform .45s cubic-bezier(.65, 0, .35, 1); }   /* Dark is the left half (the default), Light the right (2026-12-07); fills its half right up to the outline: top, bottom, and its outer side */
+html[data-theme="light"] .theme-toggle:not([data-pos]) .tt-knob, .theme-toggle[data-pos="light"] .tt-knob { transform: translateX(100%); }   /* data-pos (set by the script) moves the fill first; the page follows */
 .theme-toggle button { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; padding: 0;
   font-size: calc(16 * var(--u)); line-height: .8; letter-spacing: -0.04em; color: var(--white); white-space: nowrap; transition: color .45s ease; }   /* the unselected word: white in dark mode, black in light */
 .theme-toggle button .trim { display: block; }   /* block, so the cap-height trim applies and the capitals sit dead centre */
@@ -1466,12 +1466,12 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   .theme-toggle button { z-index: 0; transition: none; }
   .theme-toggle .tt-on { position: absolute; inset: 0; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; pointer-events: none;
     font-size: calc(16 * var(--u)); line-height: .8; letter-spacing: -0.04em; white-space: nowrap; color: var(--bg);
-    clip-path: inset(0 0 0 50% round 99px); transition: clip-path .45s cubic-bezier(.65, 0, .35, 1); }
-  html[data-theme="light"] .theme-toggle:not([data-pos]) .tt-on, .theme-toggle[data-pos="light"] .tt-on { clip-path: inset(0 50% 0 0 round 99px); }
+    clip-path: inset(0 50% 0 0 round 99px); transition: clip-path .45s cubic-bezier(.65, 0, .35, 1); }
+  html[data-theme="light"] .theme-toggle:not([data-pos]) .tt-on, .theme-toggle[data-pos="light"] .tt-on { clip-path: inset(0 0 0 50% round 99px); }
   .theme-toggle .tt-on > span { display: flex; align-items: center; justify-content: center; }
   .theme-toggle .tt-on .trim { display: block; }
-  .theme-toggle .tt-on > :first-child .trim { translate: -0.042em 0; }
-  .theme-toggle .tt-on > :last-child .trim { translate: -0.055em 0; }
+  .theme-toggle .tt-on > :first-child .trim { translate: -0.055em 0; }   /* Dark */
+  .theme-toggle .tt-on > :last-child .trim { translate: -0.042em 0; }   /* Light */
 </style>
 <style id="light-left-nav">  /* light mode: the left nav's section names are gray; only the section you're in is black (hover also turns a name black), like dark mode */
   html[data-theme="light"].alt-theme .cs-nav a.nav-text:not(#x) { color: #8a8a8a !important; }
@@ -1802,7 +1802,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
       <a href="https://www.linkedin.com/in/dustindle" target="_blank" rel="noopener" class="icon icon-box icon-li" aria-label="LinkedIn"><svg class="box-ln" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="5"/></svg><span class="trim">in</span></a>
       <a href="https://www.are.na/dustin-le/index?profileId=dustin-le&amp;channelId=index" target="_blank" rel="noopener" class="icon icon-arena" aria-label="Are.na"><img src="assets/cs/arena.svg" width="42.1915" height="24" alt=""></a>
       <a href="mailto:dustindle@gmail.com" class="icon icon-mail" aria-label="Copy email address"><svg viewBox="0 0 30 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="1" width="28" height="20" rx="3"/><path d="M2.5 3 15 12.5 27.5 3"/></svg></a>
-      <div class="theme-toggle" role="group" aria-label="Color mode"><span class="tt-knob" aria-hidden="true"></span><span class="tt-on" aria-hidden="true"><span><span class="trim">Light</span></span><span><span class="trim">Dark</span></span></span><button type="button" data-theme-set="light" aria-pressed="false"><span class="trim">Light</span></button><button type="button" data-theme-set="dark" aria-pressed="true"><span class="trim">Dark</span></button></div>
+      <div class="theme-toggle" role="group" aria-label="Color mode"><span class="tt-knob" aria-hidden="true"></span><span class="tt-on" aria-hidden="true"><span><span class="trim">Dark</span></span><span><span class="trim">Light</span></span></span><button type="button" data-theme-set="dark" aria-pressed="true"><span class="trim">Dark</span></button><button type="button" data-theme-set="light" aria-pressed="false"><span class="trim">Light</span></button></div>
     </nav>
   </div>
   <i class="head-break" aria-hidden="true"></i>
@@ -2071,7 +2071,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     <li style="--i:1"><a href="mailto:dustindle@gmail.com" class="trim">Email</a></li>
     <li style="--i:2"><a href="https://www.linkedin.com/in/dustindle" target="_blank" rel="noopener" class="trim">LinkedIn</a></li>
     <li style="--i:3"><a href="https://www.are.na/dustin-le/index?profileId=dustin-le&amp;channelId=index" target="_blank" rel="noopener" class="trim">Are.na</a></li>
-    <li style="--i:4"><div class="theme-toggle" role="group" aria-label="Color mode"><span class="tt-knob" aria-hidden="true"></span><span class="tt-on" aria-hidden="true"><span><span class="trim">Light</span></span><span><span class="trim">Dark</span></span></span><button type="button" data-theme-set="light" aria-pressed="false"><span class="trim">Light</span></button><button type="button" data-theme-set="dark" aria-pressed="true"><span class="trim">Dark</span></button></div></li>
+    <li style="--i:4"><div class="theme-toggle" role="group" aria-label="Color mode"><span class="tt-knob" aria-hidden="true"></span><span class="tt-on" aria-hidden="true"><span><span class="trim">Dark</span></span><span><span class="trim">Light</span></span></span><button type="button" data-theme-set="dark" aria-pressed="true"><span class="trim">Dark</span></button><button type="button" data-theme-set="light" aria-pressed="false"><span class="trim">Light</span></button></div></li>
   </ul>
 </nav>
 
