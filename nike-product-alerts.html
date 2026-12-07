@@ -1587,6 +1587,15 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     html.alt-theme .pdf:hover, html.alt-theme .pdf:focus-visible { background: var(--btn-h) !important; }
   }
 </style>
+<style id="cs-btn-icon-after">
+  /* View Full Case Study buttons: the arrow icon comes after the text (2026-12-07); the side paddings swap with it,
+     so the icon side keeps the slightly narrower padding */
+  .full-cs a > svg { order: 1; margin-right: 0; margin-left: .45em; }
+  .full-cs a { padding-left: 20px; padding-right: 17px; }
+  @media (max-width: 640px) { .full-cs a { padding-left: 18px; padding-right: 15px; } }
+  .pdf .dl-ic { order: 1; }
+  @media (max-width: 640px) { .pdf { padding-left: calc(20 * var(--u)); padding-right: calc(17 * var(--u)); } }
+</style>
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true">
