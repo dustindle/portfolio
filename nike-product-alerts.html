@@ -1612,6 +1612,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 </style>
 <style id="eight-gray">  /* loader: the 8 ball a touch gray, so it reads apart from the black pocket */
   .load-scene .eight > circle:first-child { fill: #1e1e1e !important; stroke: none !important; }
+  html:not([data-theme="light"]) .load-scene .eight > circle:first-child { fill: #242424 !important; }   /* dark mode: a touch lighter */
   html[data-theme="light"]:not(#x) .load-scene .rim { stroke: none !important; }   /* light mode: no line around the pocket */
 </style>
 </head>
