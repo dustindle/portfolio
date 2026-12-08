@@ -2031,8 +2031,8 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   html[data-theme="light"] .load-scene .eight > circle:first-child { fill: #141414 !important; }   /* light mode: darker (was #262626 until 2026-12-08) */
   html[data-theme="light"]:not(#x) .load-scene .rim { stroke: none !important; }   /* light mode: no line around the pocket */
   html:not([data-theme="light"]):not(#x) .load-scene .rim { stroke: none !important; }   /* dark mode: no line around the pocket either (2026-12-08) */
-  html[data-theme="light"] .load-scene .pocket { fill: #3a3a3a; }   /* light mode: the hole is a lighter gray than the 8 ball (#141414) too (2026-12-08) */
-  html:not([data-theme="light"]) .load-scene .pocket { fill: #3a3a3a; }   /* dark mode: the hole is a lighter gray than the 8 ball (#242424) so both read on black */
+  html[data-theme="light"] .load-scene .pocket { fill: #2a2a2a; }   /* light mode: the hole a touch darker (was #3a3a3a), still lighter than the 8 ball (#141414) (2026-12-08) */
+  html:not([data-theme="light"]) .load-scene .pocket { fill: #2f2f2f; }   /* (was #3a3a3a, 2026-12-08) dark mode: the hole is a lighter gray than the 8 ball (#242424) so both read on black */
 </style>
 <style id="ov-cs-closer">  /* phones and tablets: the top View Full Case Study button sits closer to the meta info (was 56px phones / 44px tablets) */
   html:not(#x) .ov .full-cs.ov-cs { margin-top: 32px !important; }
@@ -4111,6 +4111,9 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
   html.tt-fade .theme-toggle .tt-knob { transition: transform .45s cubic-bezier(.65, 0, .35, 1), background-color .35s ease-in-out; }
   html.tt-fade .theme-toggle .tt-on { transition: clip-path .45s cubic-bezier(.65, 0, .35, 1), color .35s ease-in-out; }
   html.tt-fade .theme-toggle button { transition: color .35s ease-in-out; }
+  /* each word centred in its filled pill as you see it: the fill runs out under the 2px outline on the outer side, so the words sit .85u further out (2026-12-08) */
+  .theme-toggle [data-theme-set="light"] .trim, .theme-toggle .tt-on > :last-child .trim { translate: calc(-0.042em + .85 * var(--u)) 0; }
+  .theme-toggle [data-theme-set="dark"] .trim, .theme-toggle .tt-on > :first-child .trim { translate: calc(-0.055em - .85 * var(--u)) 0; }
 </style>
 <script id="theme-toggle">  /* Light | Dark toggle: the fill slides over and the page cross-fades to the new mode, landing together; remembered between visits */
   (function () {
