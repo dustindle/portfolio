@@ -23,7 +23,8 @@
     { x: PIN, y: PIN }, { x: W / 2, y: PIN }, { x: W - PIN, y: PIN },
     { x: PIN, y: H - PIN }, { x: W / 2, y: H - PIN }, { x: W - PIN, y: H - PIN },
   ];
-  const LINE = '#999', YELLOW = '#ffbf00', RED_BALL = '#fa1d19', RED = '#f00';
+  let LINE = '#999', LT = false;   // LT: light mode (the site's Dark | Light toggle), read every frame (2026-12-08)
+  const YELLOW = '#ffbf00', RED_BALL = '#fa1d19', RED = '#f00';
   // the cue ball's red mark, as in the logo: centre (10, -9.09) from the ball's centre on a 40px ball, tilted -28.39°
   const MARK_A = Math.atan2(-9.0917, 9.9999), MARK_D = Math.hypot(9.9999, 9.0917) / 20, MARK_TILT = -28.3858 * Math.PI / 180;
 
@@ -406,6 +407,7 @@
     }
     const fadeIn = Math.max(0, Math.min(1, (fp - .35) / .65));
     ctx.globalAlpha = fadeIn;
+    LT = document.documentElement.getAttribute('data-theme') === 'light'; LINE = LT ? '#8a8a8a' : '#999';   // light mode: gray lines on white
     ctx.lineWidth = lw; ctx.strokeStyle = LINE; ctx.lineCap = 'butt';
 
     // frame and cushion line: 2px #999, 24px corners, each stroke just outside its edge (like a CSS border)
@@ -416,13 +418,13 @@
     // head string: dashed, 481.5px long, centred
     ctx.setLineDash([6 * s, 6 * s]);
     const [h0x, h0y] = toS(W * 0.25, (H - 481.5) / 2), [h1x, h1y] = toS(W * 0.25, (H + 481.5) / 2);
-    ctx.lineWidth = 1; ctx.strokeStyle = '#5c5c5c';   // the head string: thinner and darker than the table lines
+    ctx.lineWidth = 1; ctx.strokeStyle = LT ? '#c4c4c4' : '#5c5c5c';   // the head string: thinner and darker than the table lines
     ctx.beginPath(); ctx.moveTo(h0x, h0y); ctx.lineTo(h1x, h1y); ctx.stroke();
     ctx.setLineDash([]); ctx.lineWidth = lw; ctx.strokeStyle = LINE;
     // pockets: black discs over the cushion line, outlined
     for (const p of POCKETS) {
       const [px, py] = toS(p.x, p.y);
-      ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(px, py, PR * s - half, 0, 7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = LT ? '#fff' : '#000'; ctx.beginPath(); ctx.arc(px, py, PR * s - half, 0, 7); ctx.fill(); ctx.stroke();
     }
 
     // aim guide: dashed path to where the cue ball meets the first ball, and that ball's direction
@@ -432,7 +434,7 @@
       if (a) {
         const hit = cast(a.dx, a.dy);
         const [cx, cy] = toS(cue.x, cue.y), [gx, gy] = toS(hit.x, hit.y);
-        ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = Math.max(1, 1.5 * s);
+        ctx.strokeStyle = LT ? 'rgba(0,0,0,.35)' : 'rgba(255,255,255,.4)'; ctx.lineWidth = Math.max(1, 1.5 * s);
         ctx.setLineDash([6 * s, 6 * s]);
         ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(gx, gy); ctx.stroke(); ctx.setLineDash([]);
         ctx.beginPath(); ctx.arc(gx, gy, R * s, 0, 7); ctx.stroke();
@@ -447,7 +449,7 @@
     // echo: one solid near-black circle swells out from behind each ball as the click lands, then fades
     if (fly) {
       const t = performance.now() - fly.t0;
-      ctx.fillStyle = ECHO; ctx.globalCompositeOperation = 'lighten';   // where the two meet they don't stack
+      ctx.fillStyle = LT ? '#f2f2f2' : ECHO; ctx.globalCompositeOperation = LT ? 'darken' : 'lighten';   // where the two meet they don't stack
       for (const f of [fly.from.cue, fly.from.eight]) {
         const e = t / 440;   // one quick pulse, over before the balls start to shrink
         if (e <= 0 || e >= 1) continue;
@@ -467,10 +469,11 @@
       ctx.globalAlpha = f || b === cue || b === eight ? 1 : fadeIn;
       if (!b.ring) {   // a thin black outline, as on the balls in the About page's intro, so touching balls stay apart
         const ow = innerWidth <= 900 ? 1 : Math.max(1.5, r * 2 * .012);   // phones: a thinner outline
-        ctx.strokeStyle = '#000'; ctx.lineWidth = ow; ctx.beginPath(); ctx.arc(x, y, r + ow / 2, 0, 7); ctx.stroke();
+        ctx.strokeStyle = LT ? '#fff' : '#000'; ctx.lineWidth = ow; ctx.beginPath(); ctx.arc(x, y, r + ow / 2, 0, 7); ctx.stroke();
       }
       ctx.fillStyle = b.color; ctx.beginPath(); ctx.arc(x, y, b.ring ? r - Math.max(1, s) / 2 : r, 0, 7); ctx.fill();
-      if (b.ring) { ctx.strokeStyle = LINE; ctx.lineWidth = Math.max(1, s); ctx.stroke(); }   // the 8: black, 1px #999 outline
+      if (b.ring && !LT) { ctx.strokeStyle = LINE; ctx.lineWidth = Math.max(1, s); ctx.stroke(); }   // (light mode: no outline, black on white reads)
+      if (b === cue && LT) { ctx.strokeStyle = '#000'; ctx.lineWidth = lw; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke(); }   // light mode: the cue ball gets the site's even black outline, as on the loader   // the 8: black, 1px #999 outline
       if (b.ring) {   // and its white spot, as on the loader's 8 ball (centre (4, -7), radius 6 on a 17.5 ball), turning as it rolls
         const t = Math.atan2(-7, 4) + b.spin, d = Math.hypot(4, 7) / 17.5;
         ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x + Math.cos(t) * r * d, y + Math.sin(t) * r * d, r * 6 / 17.5, 0, 7); ctx.fill();
@@ -514,7 +517,7 @@
       const [s0x, s0y] = toS(cue.x - a.dx * back, cue.y - a.dy * back), [s1x, s1y] = toS(cue.x - a.dx * (back + len), cue.y - a.dy * (back + len));
       ctx.lineCap = 'round';
       ctx.strokeStyle = LINE; ctx.lineWidth = 8 * s + lw; ctx.beginPath(); ctx.moveTo(s0x, s0y); ctx.lineTo(s1x, s1y); ctx.stroke();
-      ctx.strokeStyle = '#000'; ctx.lineWidth = 8 * s - lw; ctx.stroke();
+      ctx.strokeStyle = LT ? '#fff' : '#000'; ctx.lineWidth = 8 * s - lw; ctx.stroke();
       // power meter inside the stick: fills from the tip toward the butt, green (weak) to red (strong)
       if (a.p > 0) {
         const fx = s0x + (s1x - s0x) * a.p, fy = s0y + (s1y - s0y) * a.p;

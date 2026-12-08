@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 22">
   <style>.ring{display:none}@media (prefers-color-scheme: light){.ring{display:inline}}</style>
   <circle cx="11" cy="11" r="11" fill="#fff"/>
-  <circle class="ring" cx="11" cy="11" r="10.6" fill="none" stroke="#c8c8c8" stroke-width=".8"/>
+  <circle class="ring" cx="11" cy="11" r="10.5" fill="none" stroke="#000" stroke-width="1"/>
   <ellipse cx="16.9" cy="7.6" rx="1.5" ry="2" transform="rotate(-30 16.9 7.6)" fill="#d42a2a"/>
 </svg>
