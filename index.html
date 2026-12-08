@@ -28,8 +28,8 @@
   window.setFavicon = function (t) {
     var light = t === 'light', head = document.head;
     document.querySelectorAll('link[rel="icon"]').forEach(function (l) { l.remove(); });   // replace, not edit: some browsers only notice new links
-    [[light ? 'assets/favicon-light.svg?v=2' : 'assets/favicon.svg?v=4', 'image/svg+xml', ''],
-     [light ? 'assets/favicon-light-32.png?v=2' : 'assets/favicon-32.png?v=4', 'image/png', '32x32']].forEach(function (f) {
+    [[light ? 'assets/favicon-light.svg?v=3' : 'assets/favicon.svg?v=4', 'image/svg+xml', ''],
+     [light ? 'assets/favicon-light-32.png?v=3' : 'assets/favicon-32.png?v=4', 'image/png', '32x32']].forEach(function (f) {
       var l = document.createElement('link'); l.rel = 'icon'; l.href = f[0]; l.type = f[1]; if (f[2]) l.sizes = f[2]; head.appendChild(l);
     });
   };
@@ -994,7 +994,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
       cue.setAttribute('cx', -18 * K); cue.setAttribute('r', 18 * K);
       cueGlow.firstElementChild.setAttribute('cx', -18 * K); cueGlow.firstElementChild.setAttribute('r', 18 * K);
       const [body, dot] = eight.querySelectorAll('circle');
-      body.setAttribute('r', 17.5 * K); dot.setAttribute('cx', VERT ? -7 * K : 4 * K); dot.setAttribute('cy', VERT ? -4 * K : -7 * K); dot.setAttribute('r', 6 * K);
+      body.setAttribute('r', 17.5 * K); dot.setAttribute('cx', VERT ? -2.09 * K : 7.79 * K); dot.setAttribute('cy', VERT ? -7.79 * K : -2.09 * K); dot.setAttribute('r', 6 * K);   // the 8 ball's white dot at about 2:30, like the cue ball's red dot (was 1 o'clock until 2026-12-08)
       const [back, front] = scene.querySelectorAll('.rim');
       back.setAttribute('d', `M${near} ${cy}A${HW * K} ${5 * K} 0 0 1 ${near + 2 * HW * K} ${cy}`);
       front.setAttribute('d', `M${near} ${cy}A${HW * K} ${5 * K} 0 0 0 ${near + 2 * HW * K} ${cy}`);
@@ -1020,11 +1020,11 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
       // light mode, desktop: a soft shadow on the table under each ball (behind the pocket, so it drops away into the hole)
       const NS = 'http://www.w3.org/2000/svg', grad = document.createElementNS(NS, 'radialGradient');
       grad.id = 'ball-shadow-g';
-      grad.innerHTML = '<stop offset="0" stop-color="#000" stop-opacity=".1"/><stop offset=".35" stop-color="#000" stop-opacity=".065"/><stop offset=".7" stop-color="#000" stop-opacity=".025"/><stop offset="1" stop-color="#000" stop-opacity="0"/>';
+      grad.innerHTML = '<stop offset="0" stop-color="#000" stop-opacity=".05"/><stop offset=".35" stop-color="#000" stop-opacity=".032"/><stop offset=".7" stop-color="#000" stop-opacity=".012"/><stop offset="1" stop-color="#000" stop-opacity="0"/>';
       scene.querySelector('defs').append(grad);
-      const mkShadow = (cx, cy, rx) => { const e = document.createElementNS(NS, 'ellipse'); e.setAttribute('class', 'ball-shadow'); e.setAttribute('cx', cx); e.setAttribute('cy', cy); e.setAttribute('rx', rx); e.setAttribute('ry', 4.8 * K); e.setAttribute('fill', 'url(#ball-shadow-g)'); back.before(e); return e; };
-      cueShadow = mkShadow(-18 * K, 17.6 * K, 21 * K);
-      eightShadow = mkShadow(0, 17.3 * K, 20.5 * K);
+      const mkShadow = (cx, cy, rx) => { const e = document.createElementNS(NS, 'ellipse'); e.setAttribute('class', 'ball-shadow'); e.setAttribute('cx', cx); e.setAttribute('cy', cy); e.setAttribute('rx', rx); e.setAttribute('ry', 3 * K); e.setAttribute('fill', 'url(#ball-shadow-g)'); back.before(e); return e; };
+      cueShadow = mkShadow(-18 * K, 17.6 * K, 13 * K);   // shadows much smaller and half as dark (2026-12-08; were rx 21/20.5, ry 4.8, peak .1)
+      eightShadow = mkShadow(0, 17.3 * K, 12.5 * K);
       // light mode (2026-12-08): the cue ball's outline is a slightly uneven, hand-drawn-looking ring whose weight
       // varies 70-100% around the ball and turns with it, so you can see it roll without the gray mark
       cueLine = document.createElementNS('http://www.w3.org/2000/svg', 'path'); cueLine.setAttribute('class', 'cue-line'); cueLine.setAttribute('fill-rule', 'evenodd'); cue.after(cueLine);
@@ -1168,7 +1168,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 <header class="header">
   <div class="nav">
     <div class="group group-left">
-      <a href="./" class="nav-text brand"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><defs><radialGradient id="bm-shade" cx="0.3" cy="0.28" r="0.9"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#f3fbf5"/><stop offset="1" stop-color="#bddcc5"/></radialGradient></defs><circle cx="11" cy="11" r="11" fill="#fff"/><g class="bm-glow"><circle class="bm-spin" cx="11" cy="11" r="11" fill="url(#bm-shade)"/></g><ellipse cx="16.5" cy="6" rx="1.5" ry="2" transform="rotate(-28.3858 16.5 6)" fill="#d42a2a"/><g class="bm-eight"><circle cx="11" cy="11" r="11" fill="#000"/><circle cx="13.4" cy="6.8" r="3.6" fill="#fff"/></g></svg><span class="trim">Dustin Le</span></a>
+      <a href="./" class="nav-text brand"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><defs><radialGradient id="bm-shade" cx="0.3" cy="0.28" r="0.9"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#f3fbf5"/><stop offset="1" stop-color="#bddcc5"/></radialGradient></defs><circle cx="11" cy="11" r="11" fill="#fff"/><g class="bm-glow"><circle class="bm-spin" cx="11" cy="11" r="11" fill="url(#bm-shade)"/></g><ellipse cx="16.5" cy="6" rx="1.5" ry="2" transform="rotate(-28.3858 16.5 6)" fill="#d42a2a"/><g class="bm-eight"><circle cx="11" cy="11" r="11" fill="#000"/><circle cx="15.67" cy="9.75" r="3.6" fill="#fff"/></g></svg><span class="trim">Dustin Le</span></a>
       <a href="https://calendar.app.google/cKvn5dU89dtnzZq68" target="_blank" rel="noopener" class="pill"><span class="trim">Book a Call</span></a>
     </div>
     <nav class="group group-right" aria-label="Main">
