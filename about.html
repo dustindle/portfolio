@@ -28,8 +28,8 @@
   window.setFavicon = function (t) {
     var light = t === 'light', head = document.head;
     document.querySelectorAll('link[rel="icon"]').forEach(function (l) { l.remove(); });   // replace, not edit: some browsers only notice new links
-    [[light ? 'assets/favicon-light.svg?v=4' : 'assets/favicon.svg?v=4', 'image/svg+xml', ''],
-     [light ? 'assets/favicon-light-32.png?v=4' : 'assets/favicon-32.png?v=4', 'image/png', '32x32']].forEach(function (f) {
+    [[light ? 'assets/favicon-light.svg?v=5' : 'assets/favicon.svg?v=4', 'image/svg+xml', ''],
+     [light ? 'assets/favicon-light-32.png?v=5' : 'assets/favicon-32.png?v=4', 'image/png', '32x32']].forEach(function (f) {
       var l = document.createElement('link'); l.rel = 'icon'; l.href = f[0]; l.type = f[1]; if (f[2]) l.sizes = f[2]; head.appendChild(l);
     });
   };
@@ -925,6 +925,9 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   html[data-theme="light"] .load-scene :is(.cue, .cue-glow circle) { stroke: var(--gray); stroke-width: var(--cue-line, 1); }
   .load-scene .cue-glow { display: none; }   /* no shading on the cue ball, in either mode: flat white */
 </style>
+<style id="eight-num">  /* the loader 8 ball's number */
+  .load-scene .eight-num { font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 600; fill: #000; }
+</style>
 <style id="cue-line-wobble">  /* light mode: the cue ball's rolling outline (drawn by the loader script) replaces its plain outline, with the red mark on top; dark mode: white ball with the red mark */
   .load-scene .cue-line { display: none; fill: var(--gray); }
   html[data-theme="light"] .load-scene .cue-line { display: inline; }
@@ -1044,7 +1047,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     <radialGradient id="cue-shade" cx="0.68" cy="0.22" r="0.95"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff"/><stop offset=".74" stop-color="#f3f3f3"/><stop offset="1" stop-color="#a6a6a6"/></radialGradient>
     <linearGradient id="pocket-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ps-top"/><stop offset=".75" stop-color="#000"/></linearGradient>   <!-- the pocket: solid black -->
     <g class="cue-glow"><circle cx="-18" cy="0" r="18" fill="url(#cue-shade)"/></g>
-    <g mask="url(#load-hole)"><g class="eight"><circle r="17.5" fill="#000" stroke="#8c8c8c"/><circle cx="4" cy="-7" r="6" fill="#fff"/></g></g>
+    <g mask="url(#load-hole)"><g class="eight"><circle r="17.5" fill="#000" stroke="#8c8c8c"/><circle cx="4" cy="-7" r="6" fill="#fff"/><text class="eight-num" text-anchor="middle" dominant-baseline="central">8</text></g></g>
     <path class="rim" d="M142.5 17.5A25 5 0 0 0 192.5 17.5"/>   <!-- front lip, in front of the ball -->
   </svg>
 </div>
@@ -1113,7 +1116,8 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
       cue.setAttribute('cx', -18 * K); cue.setAttribute('r', 18 * K);
       cueGlow.firstElementChild.setAttribute('cx', -18 * K); cueGlow.firstElementChild.setAttribute('r', 18 * K);
       const [body, dot] = eight.querySelectorAll('circle');
-      body.setAttribute('r', 17.5 * K); dot.setAttribute('cx', VERT ? -2.09 * K : 7.79 * K); dot.setAttribute('cy', VERT ? -7.79 * K : -2.09 * K); dot.setAttribute('r', 6 * K);   // the 8 ball's white dot at about 2:30, like the cue ball's red dot (was 1 o'clock until 2026-12-08)
+      body.setAttribute('r', 17.5 * K); dot.setAttribute('cx', VERT ? -2.09 * K : 7.79 * K); dot.setAttribute('cy', VERT ? -7.79 * K : -2.09 * K); dot.setAttribute('r', 6 * K);
+      const num = eight.querySelector('.eight-num'); if (num) { num.setAttribute('x', dot.getAttribute('cx')); num.setAttribute('y', dot.getAttribute('cy')); num.setAttribute('font-size', 8.6 * K); }   // the 8 on the white dot (2026-12-08); it turns with the ball   // the 8 ball's white dot at about 2:30, like the cue ball's red dot (was 1 o'clock until 2026-12-08)
       const [back, front] = scene.querySelectorAll('.rim');
       back.setAttribute('d', `M${near} ${cy}A${HW * K} ${5 * K} 0 0 1 ${near + 2 * HW * K} ${cy}`);
       front.setAttribute('d', `M${near} ${cy}A${HW * K} ${5 * K} 0 0 0 ${near + 2 * HW * K} ${cy}`);
@@ -1287,7 +1291,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 <header class="header">
   <div class="nav">
     <div class="group group-left">
-      <a href="./" class="nav-text brand"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><defs><radialGradient id="bm-shade" cx="0.3" cy="0.28" r="0.9"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#f3fbf5"/><stop offset="1" stop-color="#bddcc5"/></radialGradient></defs><circle cx="11" cy="11" r="11" fill="#fff"/><g class="bm-glow"><circle class="bm-spin" cx="11" cy="11" r="11" fill="url(#bm-shade)"/></g><ellipse cx="16.5" cy="6" rx="1.5" ry="2" transform="rotate(-28.3858 16.5 6)" fill="#d42a2a"/><g class="bm-eight"><circle cx="11" cy="11" r="11" fill="#000"/><circle cx="15.19" cy="8.58" r="3.6" fill="#fff"/></g></svg><span class="trim">Dustin Le</span></a>
+      <a href="./" class="nav-text brand"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><defs><radialGradient id="bm-shade" cx="0.3" cy="0.28" r="0.9"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#f3fbf5"/><stop offset="1" stop-color="#bddcc5"/></radialGradient></defs><circle cx="11" cy="11" r="11" fill="#fff"/><g class="bm-glow"><circle class="bm-spin" cx="11" cy="11" r="11" fill="url(#bm-shade)"/></g><ellipse cx="16.5" cy="6" rx="1.5" ry="2" transform="rotate(-28.3858 16.5 6)" fill="#d42a2a"/><g class="bm-eight"><circle cx="11" cy="11" r="11" fill="#000"/><circle cx="15.19" cy="8.58" r="3.6" fill="#fff"/><text x="15.19" y="8.58" text-anchor="middle" dominant-baseline="central" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="600" font-size="5.2" fill="#000">8</text></g></svg><span class="trim">Dustin Le</span></a>
       <a href="https://calendar.app.google/cKvn5dU89dtnzZq68" target="_blank" rel="noopener" class="pill"><span class="trim">Book a Call</span></a>
     </div>
     <nav class="group group-right" aria-label="Main">
