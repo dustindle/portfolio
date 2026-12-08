@@ -16,6 +16,17 @@
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
+<script id="fav-theme">  /* the favicon follows the site's Dark | Light toggle: the cue ball in dark mode, the 8 ball in light (2026-12-07) */
+  window.setFavicon = function (t) {
+    var light = t === 'light', head = document.head;
+    document.querySelectorAll('link[rel="icon"]').forEach(function (l) { l.remove(); });   // replace, not edit: some browsers only notice new links
+    [[light ? 'assets/favicon-light.svg?v=1' : 'assets/favicon.svg?v=2', 'image/svg+xml', ''],
+     [light ? 'assets/favicon-light-32.png?v=1' : 'assets/favicon-32.png?v=2', 'image/png', '32x32']].forEach(function (f) {
+      var l = document.createElement('link'); l.rel = 'icon'; l.href = f[0]; l.type = f[1]; if (f[2]) l.sizes = f[2]; head.appendChild(l);
+    });
+  };
+  if (document.documentElement.getAttribute('data-theme') === 'light') window.setFavicon('light');
+</script>
 <script>
   // A refresh always starts back at the top (browsers otherwise restore the old scroll spot or jump to the #section).
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -1700,6 +1711,7 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
     function apply(t) {
       if (t === 'dark') { h.removeAttribute('data-theme'); h.classList.remove('alt-theme'); } else { h.setAttribute('data-theme', t); h.classList.add('alt-theme'); }
       try { localStorage.setItem('theme', t); } catch (e) {}
+      if (window.setFavicon) window.setFavicon(t);
     }
     document.querySelectorAll('.theme-toggle').forEach(function (g) {
       g.addEventListener('click', function () {   // a click anywhere on the toggle flips the mode
