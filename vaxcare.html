@@ -21,15 +21,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap">
 <title>Vaccine Inventory · Dustin Le</title>
-<link rel="icon" href="assets/favicon.svg?v=4" type="image/svg+xml">
-<link rel="icon" href="assets/favicon-32.png?v=4" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=4">
+<link rel="icon" href="assets/favicon.svg?v=5" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png?v=5" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=5">
 <script id="fav-theme">  /* the favicon follows the site's Dark | Light toggle: the cue ball in dark mode, the 8 ball in light (2026-12-07) */
   window.setFavicon = function (t) {
     var light = t === 'light', head = document.head;
     document.querySelectorAll('link[rel="icon"]').forEach(function (l) { l.remove(); });   // replace, not edit: some browsers only notice new links
-    [[light ? 'assets/favicon-light.svg?v=7' : 'assets/favicon.svg?v=4', 'image/svg+xml', ''],
-     [light ? 'assets/favicon-light-32.png?v=7' : 'assets/favicon-32.png?v=4', 'image/png', '32x32']].forEach(function (f) {
+    [[light ? 'assets/favicon-light.svg?v=7' : 'assets/favicon.svg?v=5', 'image/svg+xml', ''],
+     [light ? 'assets/favicon-light-32.png?v=7' : 'assets/favicon-32.png?v=5', 'image/png', '32x32']].forEach(function (f) {
       var l = document.createElement('link'); l.rel = 'icon'; l.href = f[0]; l.type = f[1]; if (f[2]) l.sizes = f[2]; head.appendChild(l);
     });
   };
