@@ -4012,11 +4012,13 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
       const nx = h.nextElementSibling;
       if (k > 1 && nx) {
         // keep the natural gap (the row's own top margin collapses into the h1's, so measure it instead of reading it)
-        const gap = nx.getBoundingClientRect().top - (h.getBoundingClientRect().top + h.offsetHeight);
+        const top = el => { let y = 0; for (; el; el = el.offsetParent) y += el.offsetTop; return y; };   // page position, ignoring the float-in movement
+        const gap = top(nx) - (top(h) + h.offsetHeight);
         h.style.marginBottom = (gap + (k - 1) * h.offsetHeight).toFixed(1) + 'px';
       }
     };
     pad(); addEventListener('resize', pad); document.fonts && document.fonts.ready.then(pad);
+    addEventListener('load', pad); addEventListener('loader:done', pad);
   })();
 </script>
 <script>
