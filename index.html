@@ -21,15 +21,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap">
 <title>Dustin Le—Product Designer</title>
-<link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
-<link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
+<link rel="icon" href="assets/favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png?v=3" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3">
 <script id="fav-theme">  /* the favicon follows the site's Dark | Light toggle: the cue ball in dark mode, the 8 ball in light (2026-12-07) */
   window.setFavicon = function (t) {
     var light = t === 'light', head = document.head;
     document.querySelectorAll('link[rel="icon"]').forEach(function (l) { l.remove(); });   // replace, not edit: some browsers only notice new links
-    [[light ? 'assets/favicon-light.svg?v=2' : 'assets/favicon.svg?v=2', 'image/svg+xml', ''],
-     [light ? 'assets/favicon-light-32.png?v=2' : 'assets/favicon-32.png?v=2', 'image/png', '32x32']].forEach(function (f) {
+    [[light ? 'assets/favicon-light.svg?v=2' : 'assets/favicon.svg?v=3', 'image/svg+xml', ''],
+     [light ? 'assets/favicon-light-32.png?v=2' : 'assets/favicon-32.png?v=3', 'image/png', '32x32']].forEach(function (f) {
       var l = document.createElement('link'); l.rel = 'icon'; l.href = f[0]; l.type = f[1]; if (f[2]) l.sizes = f[2]; head.appendChild(l);
     });
   };
@@ -1146,7 +1146,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 <header class="header">
   <div class="nav">
     <div class="group group-left">
-      <a href="./" class="nav-text brand"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><defs><radialGradient id="bm-shade" cx="0.3" cy="0.28" r="0.9"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#f3fbf5"/><stop offset="1" stop-color="#bddcc5"/></radialGradient></defs><circle cx="11" cy="11" r="11" fill="#fff"/><g class="bm-glow"><circle class="bm-spin" cx="11" cy="11" r="11" fill="url(#bm-shade)"/></g><ellipse cx="16.5" cy="6" rx="1.5" ry="2" transform="rotate(-28.3858 16.5 6)" fill="#d6d6d6"/><g class="bm-eight"><circle cx="11" cy="11" r="11" fill="#000"/><circle cx="13.4" cy="6.8" r="3.6" fill="#fff"/></g></svg><span class="trim">Dustin Le</span></a>
+      <a href="./" class="nav-text brand"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><defs><radialGradient id="bm-shade" cx="0.3" cy="0.28" r="0.9"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#f3fbf5"/><stop offset="1" stop-color="#bddcc5"/></radialGradient></defs><circle cx="11" cy="11" r="11" fill="#fff"/><g class="bm-glow"><circle class="bm-spin" cx="11" cy="11" r="11" fill="url(#bm-shade)"/></g><ellipse cx="16.5" cy="6" rx="1.5" ry="2" transform="rotate(-28.3858 16.5 6)" fill="#e4e4e4"/><g class="bm-eight"><circle cx="11" cy="11" r="11" fill="#000"/><circle cx="13.4" cy="6.8" r="3.6" fill="#fff"/></g></svg><span class="trim">Dustin Le</span></a>
       <a href="https://calendar.app.google/cKvn5dU89dtnzZq68" target="_blank" rel="noopener" class="pill"><span class="trim">Book a Call</span></a>
     </div>
     <nav class="group group-right" aria-label="Main">
