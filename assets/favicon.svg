@@ -2,5 +2,5 @@
   <style>.ring{display:none}@media (prefers-color-scheme: light){.ring{display:inline}}</style>
   <circle cx="11" cy="11" r="11" fill="#fff"/>
   <circle class="ring" cx="11" cy="11" r="10.6" fill="none" stroke="#c8c8c8" stroke-width=".8"/>
-  <ellipse cx="16.5" cy="6" rx="1.5" ry="2" transform="rotate(-28.3858 16.5 6)" fill="#e4e4e4"/>
+  <ellipse cx="16.5" cy="6" rx="1.5" ry="2" transform="rotate(-28.3858 16.5 6)" fill="#d42a2a"/>
 </svg>

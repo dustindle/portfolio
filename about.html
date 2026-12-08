@@ -21,15 +21,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap">
 <title>About · Dustin Le</title>
-<link rel="icon" href="assets/favicon.svg?v=3" type="image/svg+xml">
-<link rel="icon" href="assets/favicon-32.png?v=3" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3">
+<link rel="icon" href="assets/favicon.svg?v=4" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png?v=4" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=4">
 <script id="fav-theme">  /* the favicon follows the site's Dark | Light toggle: the cue ball in dark mode, the 8 ball in light (2026-12-07) */
   window.setFavicon = function (t) {
     var light = t === 'light', head = document.head;
     document.querySelectorAll('link[rel="icon"]').forEach(function (l) { l.remove(); });   // replace, not edit: some browsers only notice new links
-    [[light ? 'assets/favicon-light.svg?v=2' : 'assets/favicon.svg?v=3', 'image/svg+xml', ''],
-     [light ? 'assets/favicon-light-32.png?v=2' : 'assets/favicon-32.png?v=3', 'image/png', '32x32']].forEach(function (f) {
+    [[light ? 'assets/favicon-light.svg?v=2' : 'assets/favicon.svg?v=4', 'image/svg+xml', ''],
+     [light ? 'assets/favicon-light-32.png?v=2' : 'assets/favicon-32.png?v=4', 'image/png', '32x32']].forEach(function (f) {
       var l = document.createElement('link'); l.rel = 'icon'; l.href = f[0]; l.type = f[1]; if (f[2]) l.sizes = f[2]; head.appendChild(l);
     });
   };
@@ -925,15 +925,15 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   html[data-theme="light"] .load-scene :is(.cue, .cue-glow circle) { stroke: var(--gray); stroke-width: var(--cue-line, 1); }
   .load-scene .cue-glow { display: none; }   /* no shading on the cue ball, in either mode: flat white */
 </style>
-<style id="cue-line-wobble">  /* light mode: the cue ball's rolling outline (drawn by the loader script) replaces both its plain outline and the gray mark; dark mode: plain white ball */
+<style id="cue-line-wobble">  /* light mode: the cue ball's rolling outline (drawn by the loader script) replaces its plain outline, with the red mark on top; dark mode: white ball with the red mark */
   .load-scene .cue-line { display: none; fill: var(--gray); }
   html[data-theme="light"] .load-scene .cue-line { display: inline; }
   html[data-theme="light"] .load-scene .cue { stroke: none !important; }
-  .load-scene .cue-dot { display: none; }   /* no gray mark in either mode (dark mode: removed 2026-12-08) */
+  .load-scene .cue-dot { display: inline; }   /* the red mark shows in both modes, on top of the light-mode wobbly outline */
 </style>
 <style id="pocket-fill">  /* the loader's pocket: solid black */
   .load-scene .ps-top { stop-color: #000; }
-  .load-scene .cue-dot { fill: #e4e4e4; }   /* the cue ball's mark: light gray instead of red (2026-12-07; lightened from #d6d6d6 on 2026-12-08) */
+  .load-scene .cue-dot { fill: #d42a2a; }   /* the cue ball's mark: red, like a TV cue ball (back to red 2026-12-08, after gray and no mark were tried) */
   html[data-theme="light"] .load-scene .rim { stroke: #8a8a8a !important; stroke-width: var(--cue-line, 1) !important; }   /* light mode: a thin gray outline around the pocket (moved off the 8 ball, 2026-12-07), the same weight as the cue ball's */
 </style>
 <style id="logo-match-loader">  /* dark mode logo = the loader's cue ball: flat white (no green shimmer) with the light gray mark */
@@ -1287,7 +1287,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 <header class="header">
   <div class="nav">
     <div class="group group-left">
-      <a href="./" class="nav-text brand"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><defs><radialGradient id="bm-shade" cx="0.3" cy="0.28" r="0.9"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#f3fbf5"/><stop offset="1" stop-color="#bddcc5"/></radialGradient></defs><circle cx="11" cy="11" r="11" fill="#fff"/><g class="bm-glow"><circle class="bm-spin" cx="11" cy="11" r="11" fill="url(#bm-shade)"/></g><ellipse cx="16.5" cy="6" rx="1.5" ry="2" transform="rotate(-28.3858 16.5 6)" fill="#e4e4e4"/><g class="bm-eight"><circle cx="11" cy="11" r="11" fill="#000"/><circle cx="13.4" cy="6.8" r="3.6" fill="#fff"/></g></svg><span class="trim">Dustin Le</span></a>
+      <a href="./" class="nav-text brand"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><defs><radialGradient id="bm-shade" cx="0.3" cy="0.28" r="0.9"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#f3fbf5"/><stop offset="1" stop-color="#bddcc5"/></radialGradient></defs><circle cx="11" cy="11" r="11" fill="#fff"/><g class="bm-glow"><circle class="bm-spin" cx="11" cy="11" r="11" fill="url(#bm-shade)"/></g><ellipse cx="16.5" cy="6" rx="1.5" ry="2" transform="rotate(-28.3858 16.5 6)" fill="#d42a2a"/><g class="bm-eight"><circle cx="11" cy="11" r="11" fill="#000"/><circle cx="13.4" cy="6.8" r="3.6" fill="#fff"/></g></svg><span class="trim">Dustin Le</span></a>
       <a href="https://calendar.app.google/cKvn5dU89dtnzZq68" target="_blank" rel="noopener" class="pill"><span class="trim">Book a Call</span></a>
     </div>
     <nav class="group group-right" aria-label="Main">
@@ -1322,7 +1322,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 
 <main class="about">
   <div class="about-intro">
-    <p class="trim" id="intro">I love breaking things, going down rabbit holes, and following ideas to see where they go—whether I’m <span class="ord-d">designing, hammock-ing,</span><span class="ord-m">hammock-ing, designing,</span> or <button type="button" class="pool-link">playing pool<svg class="pool-ball" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#fff"/><ellipse cx="16.5" cy="6" rx="1.5" ry="2" transform="rotate(-28.3858 16.5 6)" fill="#e4e4e4"/></svg></button></p>
+    <p class="trim" id="intro">I love breaking things, going down rabbit holes, and following ideas to see where they go—whether I’m <span class="ord-d">designing, hammock-ing,</span><span class="ord-m">hammock-ing, designing,</span> or <button type="button" class="pool-link">playing pool<svg class="pool-ball" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#fff"/><ellipse cx="16.5" cy="6" rx="1.5" ry="2" transform="rotate(-28.3858 16.5 6)" fill="#d42a2a"/></svg></button></p>
     <p class="trim about-career" id="resume"><b style="white-space:nowrap">Resume (2016–Now)</b><br><a class="ext" href="http://nike.com" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Nike</a><br><a class="ext" href="https://particledesign.com" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Particle Design</a><br><a class="ext" href="https://www.vaxcare.com/" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>VaxCare</a><br><a class="ext" href="https://www.3rdstonedesign.com/" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>3rd Stone Design</a><br><a class="ext" href="https://www.branchcreative.com/" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Branch Creative</a><br><a class="ext" href="https://www.linkedin.com/company/pensar-development/posts/?feedView=all" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Pensar</a><br><a class="ext" href="https://alunacare.com/" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Aluna Care</a></p>
     <p class="trim" id="how-i-work"><b>How I Work</b><br>I’m a human-centered designer who collaborates without ego, grounds decisions in user insights, follows the evidence, and sweats the details.</p>
     <figure class="about-quote" id="testimonial">
