@@ -661,8 +661,8 @@ a.ext:hover, a.ext:focus-visible, a.nav-text:hover, .icon:hover { color: #999 !i
   .projects a .logo { width: calc(var(--nfs) * .7275 * var(--nsc)); height: calc(var(--nfs) * .7275 * var(--nsc)); align-self: baseline; translate: 0 calc(var(--nfs) * (var(--nsc) - 1) * .3506); }
   @media (min-width: 641px) { .projects { gap: calc(6 * var(--u)); } }   /* desktop only: rows closer together (was 21, then 11) */
   @media (max-width: 640px) { .projects a .logo { margin-top: calc(var(--nfs) * (.7276 - .7275 * var(--nsc))); } }   /* phones: the taller logos don't push the rows apart, so the spacing stays as before */
-  .projects a .logo[src*="vinfast"] { scale: .7; transform-origin: 0% 100%; }
-  .projects a .logo[src*="vaxcare"] { scale: .9; transform-origin: 0% 100%; }   /* VaxCare cross 10% smaller */
+  .projects a .logo[src*="vinfast"] { scale: .7; transform-origin: 50% 100%; }   /* shrunk from its bottom centre, so it sits centred in its slot (2026-12-08) */
+  .projects a .logo[src*="vaxcare"] { scale: .9; transform-origin: 50% 100%; }   /* VaxCare cross 10% smaller, centred in its slot */
   .projects a .logo[src*="nike"] { scale: .93; transform-origin: 0% 100%; }   /* Nike swoosh 7% smaller */   /* the VinFast V reads big, so it's drawn at 70% of the letter height (its slot stays full size, so the names line up) */
 </style>
 <style id="drop-pdf-text">  /* desktop: the menu's View Full Case Study is a text link with its icon (no pill), light gray like "4 Projects"; icon a little bigger */
@@ -1335,7 +1335,11 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     pdf.style.bottom = 'auto';
     pdf.style.right = 'auto';
     const cr = count.getBoundingClientRect();
-    pdf.style.left = (cr.right + parseFloat(getComputedStyle(count).fontSize) * 2 - box.getBoundingClientRect().left) + 'px';
+    // its text starts where the project names do (2026-12-08; it used to sit 2em after "4 Projects")
+    const name = drop.querySelector('.projects .title'), rg = document.createRange();
+    let x = cr.right + parseFloat(getComputedStyle(count).fontSize) * 2;
+    if (name) { rg.selectNodeContents(name); const nr = rg.getBoundingClientRect(); if (nr.width) x = nr.left; }
+    pdf.style.left = (x - box.getBoundingClientRect().left) + 'px';
     pdf.style.top = (y + count.offsetHeight / 2 - pdf.offsetHeight / 2) + 'px';
   }
   placePdf();
