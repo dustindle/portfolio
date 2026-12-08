@@ -1872,7 +1872,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 /* phone menu: the same toggle, 40% bigger, as the last row */
 .nav-sheet .theme-toggle { --u: 1.4px; margin-top: 8px; }
 /* switching modes: the whole page cross-fades briefly, and the fill slides across in the toggle */
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .75s; animation-timing-function: ease-in-out; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; animation-timing-function: ease-in-out; }   /* starts .1s into the .45s slide, so the page and the fill land together (2026-12-08; was .75s after the slide) */
 ::view-transition-group(tt-knob) { animation-duration: .45s; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
 ::view-transition-old(tt-knob), ::view-transition-new(tt-knob) { animation-duration: .45s; }
 </style>
@@ -4073,9 +4073,9 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
   addEventListener('pageshow', () => { list.classList.remove('picked'); list.querySelectorAll('a.tapped').forEach(x => x.classList.remove('tapped')); });
 })();
 </script>
-<script id="theme-toggle">  /* Light | Dark toggle: the fill slides over first, then the page cross-fades to the new mode; remembered between visits */
+<script id="theme-toggle">  /* Light | Dark toggle: the fill slides over and the page cross-fades to the new mode, landing together; remembered between visits */
   (function () {
-    var h = document.documentElement, SLIDE = 450, timer = 0;
+    var h = document.documentElement, SLIDE = 100, timer = 0;   // the page starts changing .1s into the fill's .45s slide and finishes with it
     function cur() { return h.getAttribute('data-theme') || 'dark'; }
     function mark(t) { document.querySelectorAll('.theme-toggle').forEach(function (g) { g.setAttribute('data-pos', t); }); document.querySelectorAll('[data-theme-set]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.themeSet === t ? 'true' : 'false'); }); }
     function apply(t) {
@@ -4091,7 +4091,7 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
         mark(t);   // 1. the toggle changes first
         if (t === cur()) return;   // clicked back before the page switched: nothing more to do
         if (still) { apply(t); return; }
-        timer = setTimeout(function () {   // 2. then the page changes mode
+        timer = setTimeout(function () {   // 2. just after, the page starts changing mode
           if (document.startViewTransition) document.startViewTransition(function () { apply(t); }); else apply(t);
         }, SLIDE);
       });
