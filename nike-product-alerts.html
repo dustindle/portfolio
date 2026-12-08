@@ -1716,7 +1716,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     if (K !== 1) {
       cueDot = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
       // up and right, near the rim (phones: the balls are drawn turned a quarter, so start a quarter back)
-      const gx = VERT ? -18 * K - 13.25 * K : -18 * K + 7.6 * K, gy = VERT ? -7.6 * K : -13.25 * K;
+      const gx = VERT ? -18 * K - 11.28 * K : -18 * K + 6.47 * K, gy = VERT ? -6.47 * K : -11.28 * K;   // 15% further in from the edge (2026-12-08)
       cueDot.setAttribute('class', 'cue-dot'); cueDot.setAttribute('fill', '#f00');
       cueDot.setAttribute('cx', gx); cueDot.setAttribute('cy', gy); cueDot.setAttribute('rx', 2.75 * K); cueDot.setAttribute('ry', 1.7 * K);
       dotTilt = ` rotate(${VERT ? -60 : 30} ${gx} ${gy})`;   // long side runs along the edge
