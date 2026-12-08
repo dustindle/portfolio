@@ -2,6 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script id="clean-urls">  /* internetdustin.com: clean addresses (internetdustin.com/about, not /about.html); the files keep .html so local previews still work */
+  (() => {
+    if (!/(^|\.)internetdustin\.com$/.test(location.hostname)) return;
+    const clean = p => p.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
+    if (/\.html$/.test(location.pathname)) history.replaceState(null, '', clean(location.pathname) + location.search + location.hash);
+    document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('a[href]:not([href^="#"])').forEach(a => {
+      const u = new URL(a.getAttribute('href'), location.href);
+      if (u.origin === location.origin && /\.html$/.test(u.pathname)) a.setAttribute('href', clean(u.pathname) + u.search + u.hash);
+    }));
+  })();
+</script>
 <script id="theme-boot">  /* color mode (dark / light): applied before the page paints, so nothing flashes */
   (function () { try { var t = localStorage.getItem('theme'); if (t === 'light') { var h = document.documentElement; h.setAttribute('data-theme', t); h.classList.add('alt-theme'); } } catch (e) {} })();
 </script>
