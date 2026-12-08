@@ -1749,9 +1749,19 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
   addEventListener('pageshow', () => { list.classList.remove('picked'); list.querySelectorAll('a.tapped').forEach(x => x.classList.remove('tapped')); });
 })();
 </script>
+<style id="toggle-touch">  /* phones: no blue tap flash on the toggle, and the toggle keeps sliding live while the page cross-fades behind it
+     (before, the cross-fade froze a snapshot of the half-slid fill, so a ghost fill faded out next to the moving one) (2026-12-08) */
+  .theme-toggle, .theme-toggle button { -webkit-tap-highlight-color: transparent; }
+  ::view-transition-group(tt), ::view-transition-new(tt) { animation: none; }
+  ::view-transition-old(tt) { display: none; }
+  html.tt-fade .theme-toggle { transition: border-color .35s ease-in-out; }   /* and its colors fade with the page instead of flipping at once */
+  html.tt-fade .theme-toggle .tt-knob { transition: transform .45s cubic-bezier(.65, 0, .35, 1), background-color .35s ease-in-out; }
+  html.tt-fade .theme-toggle .tt-on { transition: clip-path .45s cubic-bezier(.65, 0, .35, 1), color .35s ease-in-out; }
+  html.tt-fade .theme-toggle button { transition: color .35s ease-in-out; }
+</style>
 <script id="theme-toggle">  /* Light | Dark toggle: the fill slides over and the page cross-fades to the new mode, landing together; remembered between visits */
   (function () {
-    var h = document.documentElement, SLIDE = 100, timer = 0;   // the page starts changing .1s into the fill's .45s slide and finishes with it
+    var h = document.documentElement, SLIDE = 100, timer = 0, touch = window.matchMedia && matchMedia('(hover: none)').matches;   // the page starts changing .1s into the fill's .45s slide and finishes with it
     function cur() { return h.getAttribute('data-theme') || 'dark'; }
     function mark(t) { document.querySelectorAll('.theme-toggle').forEach(function (g) { g.setAttribute('data-pos', t); }); document.querySelectorAll('[data-theme-set]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.themeSet === t ? 'true' : 'false'); }); }
     function apply(t) {
@@ -1764,6 +1774,11 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
         var pos = g.getAttribute('data-pos') || cur(), t = pos === 'light' ? 'dark' : 'light';
         clearTimeout(timer);
         var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (touch && document.startViewTransition && !still && t !== cur()) {   // phones: toggle and page switch together; the toggle sits out of the cross-fade and slides live
+          g.style.viewTransitionName = 'tt'; h.classList.add('tt-fade');
+          document.startViewTransition(function () { mark(t); apply(t); }).finished.finally(function () { g.style.viewTransitionName = ''; h.classList.remove('tt-fade'); });
+          return;
+        }
         mark(t);   // 1. the toggle changes first
         if (t === cur()) return;   // clicked back before the page switched: nothing more to do
         if (still) { apply(t); return; }
