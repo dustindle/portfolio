@@ -1018,6 +1018,8 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   html[data-theme="light"]:not(#x) .about-intro b, html[data-theme="light"]:not(#x) .about-quote cite, html[data-theme="light"]:not(#x) .about-quote cite * { color: #767676 !important; }
   html[data-theme="light"]:not(#x) .about-intro b { color: #000 !important; font-weight: 550; font-style: italic; }   /* the section titles: black like the text, set apart by italics at the body weight (2026-12-08) */
   html[data-theme="light"]:not(#x) .about-quote cite, html[data-theme="light"]:not(#x) .about-quote cite * { color: #000 !important; font-weight: 550; font-style: italic; }   /* the quote source: same as the section titles (2026-12-08) */
+  html:not([data-theme="light"]):not(#x) .about-intro b, html:not([data-theme="light"]):not(#x) .about-quote cite, html:not([data-theme="light"]):not(#x) .about-quote cite * { color: #e2e2e2 !important; font-weight: 550; font-style: italic; }   /* dark mode: titles and quote source in the text color, italic at 550, like light mode (2026-12-08) */
+  html:not(#x) .about-quote cite { display: block; margin-top: .4em; }   /* the quote source on its own line, a little space under the quote (2026-12-08) */
 </style>
 <style id="impact-callouts-light">  /* light mode: Impact callouts in the body text gray, like the About section titles */
   html[data-theme="light"]:not(#x) main.cs .impact .body b { color: #767676 !important; }

@@ -1588,6 +1588,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 </style>
 <style id="impact-callouts-light">  /* light mode: Impact callouts in the body text gray, like the About section titles */
   html[data-theme="light"]:not(#x) main.cs .impact .body b { color: #000 !important; font-weight: 550; font-style: italic; }   /* Impact highlights: black, italic at 550 (2026-12-08) */
+  html:not([data-theme="light"]):not(#x) main.cs .impact .body b { color: #e2e2e2 !important; font-weight: 550; font-style: italic; }   /* dark mode: Impact highlights in the text color, italic at 550 (2026-12-08) */
 </style>
 <style id="eight-gray">  /* loader: the 8 ball a touch gray, so it reads apart from the black pocket */
   .load-scene .eight > circle:first-child { fill: #1e1e1e !important; stroke: none !important; }
