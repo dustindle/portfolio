@@ -897,8 +897,8 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   .hero h1, .ov h1, .meta dt, .sec h2, .about h2, .about-intro { font-weight: 550; }
   .sec .body, .meta dd, .full-cs a, .tail > .cs-more { font-weight: 440; }
   .sec:not(.impact) .body, .tail > .cs-more, main.cs .meta dd { letter-spacing: -0.03em; }   /* body text a little tighter (was -0.02em) */
-  html:not(#x) main.cs .sec:not(.impact) .body, html:not(#x) .tail > .cs-more, html:not(#x) main.cs .meta dd { color: #b8b8b8 !important; }   /* body text a lighter gray (dark: was #999) */
-  html[data-theme="light"]:not(#x) main.cs .sec:not(.impact) .body, html[data-theme="light"]:not(#x) .tail > .cs-more, html[data-theme="light"]:not(#x) main.cs .meta dd { color: #767676 !important; }   /* light: the lightest gray that still passes WCAG AA on white (4.54:1); titles stay black */
+  html:not(#x) main.cs .sec:not(.impact) .body, html:not(#x) .tail > .cs-more, html:not(#x) main.cs .meta dd, html:not(#x) main.cs figcaption { color: #b8b8b8 !important; }   /* body text a lighter gray (dark: was #999) */
+  html[data-theme="light"]:not(#x) main.cs .sec:not(.impact) .body, html[data-theme="light"]:not(#x) .tail > .cs-more, html[data-theme="light"]:not(#x) main.cs .meta dd, html[data-theme="light"]:not(#x) main.cs figcaption { color: #767676 !important; }   /* light: the lightest gray that still passes WCAG AA on white (4.54:1); titles stay black */
   .big-line, .sec.impact .body { font-weight: 585; }
   .drop-head, .drop-years, .pdf, .pill, #cs-toggle, .header .brand, .header .group-right > a.nav-text { font-weight: 525; }   /* Dustin Le, Book a Call, About, Case Studies, and the menu labels */
 </style>
