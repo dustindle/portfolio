@@ -871,7 +871,8 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   html.burger-mode .burger { margin-left: 0 !important; width: 28px; height: 32px; }   /* bigger hamburger (was 24 x 30, lines 7px apart) */
   html.burger-mode .burger i:nth-child(1) { transform: translateY(-10px); }
   html.burger-mode .burger i:nth-child(3) { transform: translateY(8px); }
-  html.burger-mode .nav-sheet li:has(> a[href="about.html"]), html.burger-mode:not(.tt-menu) .nav-sheet li:has(> .theme-toggle) { display: none; }
+  html.burger-mode .nav-sheet li:has(> :is(a[href="about.html"], a[href="/about"])),   /* /about: the live site rewrites links to clean addresses (2026-12-08) */
+  html.burger-mode:not(.tt-menu) .nav-sheet li:has(> .theme-toggle) { display: none; }
   /* 901-1060px: the header has two rows here now, so the case study Back link and section nav start lower to clear it */
   @media (min-width: 901px) and (max-width: 1060px) {
     .back { top: calc(107px + var(--head-h) * 1px - 75px); }
