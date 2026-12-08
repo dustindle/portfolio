@@ -996,6 +996,12 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   .pdf .dl-ic { order: 1; }
   @media (max-width: 640px) { .pdf { padding-left: calc(20 * var(--u)); padding-right: calc(17 * var(--u)); } }
 </style>
+<style id="about-heads-light">  /* light mode: About section titles (Resume, How I Work) in a lighter gray */
+  html[data-theme="light"]:not(#x) .about-intro b { color: #999999 !important; }
+</style>
+<style id="impact-callouts-light">  /* light mode: Impact callouts in a lighter gray, like the About section titles */
+  html[data-theme="light"]:not(#x) main.cs .impact .body b { color: #999999 !important; }
+</style>
 </head>
 <body class="about-page">
 <div class="loader" id="loader" aria-hidden="true">
