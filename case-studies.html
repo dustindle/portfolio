@@ -912,8 +912,11 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 </style>
 <style id="menu-icons">  /* hamburger menu: the header's email, LinkedIn, and Are.na icons sit left of their words, all the same width (2026-12-08) */
   html.burger-mode .nav-sheet a.has-mi { display: inline-flex; align-items: center; gap: .3em; }
-  html.burger-mode .nav-sheet .mi { flex: none; width: .72em; display: flex; align-items: center; justify-content: center; scale: 1 .8; }   /* .8 undoes the links' 1.25x stretch so the icons keep their shape */
+  html.burger-mode .nav-sheet .mi { flex: none; width: .576em; display: flex; align-items: center; justify-content: center; scale: 1 .8; }   /* .8 undoes the links' 1.25x stretch so the icons keep their shape */
   html.burger-mode .nav-sheet .mi svg { display: block; width: 100%; height: auto; overflow: visible; }
+  html.burger-mode .nav-sheet .mi-arrow svg { width: auto; height: .42em; }   /* About: the Back arrow turned to point right, as tall as the envelope */
+  html.about-menu .header .group-right > a.nav-text { display: none; }   /* too cramped even with the toggle in the menu: About moves into the menu too */
+  html.burger-mode.about-menu .nav-sheet li:has(> :is(a[href="about.html"], a[href="/about"])) { display: list-item; }
 </style>
 </head>
 <body>
@@ -1231,7 +1234,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 <div class="nav-bar" aria-hidden="true"></div>
 <nav class="nav-sheet" id="nav-menu" aria-label="Menu" inert>
   <ul>
-    <li style="--i:0"><a href="about.html" class="trim">About</a></li>
+    <li style="--i:0"><a href="about.html" class="has-mi"><span class="mi mi-arrow" aria-hidden="true"><svg viewBox="0 0 9 13.722" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5 7.5 6.861l-6 5.361"/></svg></span><span class="trim">About</span></a></li>
     <li style="--i:1"><a href="mailto:dustindle@gmail.com" class="has-mi"><span class="mi" aria-hidden="true"><svg viewBox="0 0 30 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="28" height="20" rx="3"/><path d="M2.5 3 15 12.5 27.5 3"/></svg></span><span class="trim">Email</span></a></li>
     <li style="--i:2"><a href="https://www.linkedin.com/in/dustindle" target="_blank" rel="noopener" class="has-mi"><span class="mi" aria-hidden="true"><svg viewBox="0 0 30 30" fill="none"><rect x="1" y="1" width="28" height="28" rx="5" stroke="currentColor" stroke-width="2"/><text x="14.7" y="21.6" text-anchor="middle" font-size="20" font-weight="700" letter-spacing="-0.8" fill="currentColor">in</text></svg></span><span class="trim">LinkedIn</span></a></li>
     <li style="--i:3"><a href="https://www.are.na/dustin-le/index?profileId=dustin-le&amp;channelId=index" target="_blank" rel="noopener" class="has-mi"><span class="mi" aria-hidden="true"><svg viewBox="0 0 42.1915 24"><path fill="currentColor" d="M30.2795 1.14011C30.5052 0.0858218 32.0099 0.0858218 32.2356 1.14011L33.3957 6.56296C33.5188 7.13773 34.1088 7.48322 34.6702 7.30905L40.217 5.58542C41.2556 5.26282 41.9898 6.59569 41.1623 7.30124L36.8528 10.976C36.3958 11.3657 36.3831 12.067 36.8254 12.4731L41.5891 16.8471C42.3749 17.5689 41.6354 18.8547 40.6164 18.5385L34.6702 16.6919C34.1089 16.5176 33.5189 16.8623 33.3957 17.437L32.2356 22.8608C32.0098 23.9148 30.5054 23.9147 30.2795 22.8608L29.1184 17.437C28.9952 16.8624 28.4053 16.5175 27.844 16.6919L21.9241 18.5307C21.6821 18.6059 21.4567 18.5887 21.2629 18.5122C21.0647 18.5958 20.8317 18.6163 20.5813 18.5385L14.636 16.6919C14.0747 16.5175 13.4848 16.8624 13.3616 17.437L12.2004 22.8608C11.9746 23.9147 10.4702 23.9148 10.2444 22.8608L9.08422 17.437C8.96104 16.8624 8.37108 16.5176 7.80981 16.6919L1.88891 18.5307C0.868647 18.8472 0.129471 17.558 0.918204 16.8374L5.11645 13.0024C5.53955 12.6158 5.55145 11.9532 5.14281 11.5512L0.54711 7.03073C-0.200106 6.29544 0.54395 5.05191 1.54516 5.36276L7.80981 7.30905C8.37114 7.4832 8.96121 7.13772 9.08422 6.56296L10.2444 1.14011C10.47 0.0858216 11.9748 0.0858216 12.2004 1.14011L13.3547 6.53366C13.48 7.11883 14.088 7.46441 14.6545 7.27194L20.1399 5.40671C20.3954 5.31987 20.6349 5.33491 20.8381 5.41843C21.0491 5.31138 21.3046 5.27711 21.5803 5.36276L27.844 7.30905C28.4054 7.48345 28.9953 7.13781 29.1184 6.56296L30.2795 1.14011ZM16.7825 10.9731C16.3409 11.3669 16.336 12.0563 16.7717 12.4565L21.2483 16.5669L25.1516 13.0024C25.5745 12.6157 25.5865 11.9531 25.178 11.5512L20.8782 7.32175L16.7825 10.9731Z"/></svg></span><span class="trim">Are.na</span></a></li>
@@ -1456,11 +1459,11 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
         setIcons(1); resetGaps(); return false;
       };
       if (room() < max) r.classList.add('call-row', 'burger-mode');
-      r.classList.remove('tt-menu');   // hamburger mode: if the Light|Dark toggle makes the top row too cramped, it moves into the menu
+      r.classList.remove('tt-menu', 'about-menu');   // hamburger mode: if the Light|Dark toggle makes the top row too cramped, it moves into the menu
       if (r.classList.contains('burger-mode')) {
         const hb = header.getBoundingClientRect(), hcs = getComputedStyle(header), bg = document.querySelector('.burger').getBoundingClientRect(), br = document.querySelector('.header .brand').getBoundingClientRect();
         const ab = document.querySelector('.header .group-right').getBoundingClientRect();   // the row's first item (the toggle, left of About)
-        if (bg.top > br.bottom - 4 || bg.right > hb.right - parseFloat(hcs.paddingRight) + 1 || ab.left - br.right < 12) r.classList.add('tt-menu');   // needs at least 12px (the gap between the items) between "Dustin Le" and the toggle to stay up top
+        if (bg.top > br.bottom - 4 || bg.right > hb.right - parseFloat(hcs.paddingRight) + 1 || ab.left - br.right < 12) { r.classList.add('tt-menu'); const br2 = document.querySelector('.header .brand').getBoundingClientRect(), ab2 = document.querySelector('.header .group-right').getBoundingClientRect(), bg2 = document.querySelector('.burger').getBoundingClientRect(); if (bg2.top > br2.bottom - 4 || bg2.right > hb.right - parseFloat(hcs.paddingRight) + 1 || ab2.left - br2.right < 12) r.classList.add('about-menu'); }   // still too tight with the toggle gone: About goes into the menu too (2026-12-08)   // needs at least 12px (the gap between the items) between "Dustin Le" and the toggle to stay up top
       }   // no squeezing: if the full row doesn't fit at its normal size, use the hamburger   // 2026-12-07: straight to the hamburger (with the Light|Dark toggle beside it) instead of squeezing the links smaller first
     }
     if (!r.classList.contains('burger-mode') && navOpen()) setNav(false);
