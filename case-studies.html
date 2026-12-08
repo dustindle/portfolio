@@ -811,7 +811,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 </style>
 <style id="eight-num">  /* the loader 8 ball's number */
   .load-scene .eight-num { fill: #242424; }   /* the same color as the ball */
-  html[data-theme="light"] .load-scene .eight-num { fill: #262626; }
+  html[data-theme="light"] .load-scene .eight-num { fill: #141414; }
 </style>
 <style id="cue-line-wobble">  /* light mode: the cue ball's rolling outline (drawn by the loader script) replaces its plain outline, with the red mark on top; dark mode: white ball with the red mark */
   .load-scene .cue-line { display: none; fill: var(--gray); }
@@ -907,9 +907,10 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 <style id="eight-gray">  /* loader: the 8 ball a touch gray, so it reads apart from the black pocket */
   .load-scene .eight > circle:first-child { fill: #1e1e1e !important; stroke: none !important; }
   html:not([data-theme="light"]) .load-scene .eight > circle:first-child { fill: #242424 !important; }   /* dark mode: a touch lighter */
-  html[data-theme="light"] .load-scene .eight > circle:first-child { fill: #262626 !important; }   /* light mode: a touch lighter */
+  html[data-theme="light"] .load-scene .eight > circle:first-child { fill: #141414 !important; }   /* light mode: darker (was #262626 until 2026-12-08) */
   html[data-theme="light"]:not(#x) .load-scene .rim { stroke: none !important; }   /* light mode: no line around the pocket */
   html:not([data-theme="light"]):not(#x) .load-scene .rim { stroke: none !important; }   /* dark mode: no line around the pocket either (2026-12-08) */
+  html[data-theme="light"] .load-scene .pocket { fill: #3a3a3a; }   /* light mode: the hole is a lighter gray than the 8 ball (#141414) too (2026-12-08) */
   html:not([data-theme="light"]) .load-scene .pocket { fill: #3a3a3a; }   /* dark mode: the hole is a lighter gray than the 8 ball (#242424) so both read on black */
 </style>
 </head>
