@@ -1536,6 +1536,12 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   html[data-theme="light"] .load-scene :is(.cue, .cue-glow circle) { stroke: var(--gray); stroke-width: var(--cue-line, 1); }
   .load-scene .cue-glow { display: none; }   /* no shading on the cue ball, in either mode: flat white */
 </style>
+<style id="cue-line-wobble">  /* light mode: the cue ball's rolling outline (drawn by the loader script) replaces both its plain outline and the gray mark; dark mode: plain white ball */
+  .load-scene .cue-line { display: none; fill: var(--gray); }
+  html[data-theme="light"] .load-scene .cue-line { display: inline; }
+  html[data-theme="light"] .load-scene .cue { stroke: none !important; }
+  .load-scene .cue-dot { display: none; }   /* no gray mark in either mode (dark mode: removed 2026-12-08) */
+</style>
 <style id="pocket-fill">  /* the loader's pocket: solid black */
   .load-scene .ps-top { stop-color: #000; }
   .load-scene .cue-dot { fill: #e4e4e4; }   /* the cue ball's mark: light gray instead of red (2026-12-07; lightened from #d6d6d6 on 2026-12-08) */
@@ -1626,6 +1632,8 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   html:not([data-theme="light"]) .load-scene .eight > circle:first-child { fill: #242424 !important; }   /* dark mode: a touch lighter */
   html[data-theme="light"] .load-scene .eight > circle:first-child { fill: #262626 !important; }   /* light mode: a touch lighter */
   html[data-theme="light"]:not(#x) .load-scene .rim { stroke: none !important; }   /* light mode: no line around the pocket */
+  html:not([data-theme="light"]):not(#x) .load-scene .rim { stroke: none !important; }   /* dark mode: no line around the pocket either (2026-12-08) */
+  html:not([data-theme="light"]) .load-scene .pocket { fill: #3a3a3a; }   /* dark mode: the hole is a lighter gray than the 8 ball (#242424) so both read on black */
 </style>
 <style id="ov-cs-closer">  /* phones and tablets: the top View Full Case Study button sits closer to the meta info (was 56px phones / 44px tablets) */
   html:not(#x) .ov .full-cs.ov-cs { margin-top: 32px !important; }
@@ -1703,7 +1711,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     const VY = 36 * K + TRAVEL;                     // phones: pocket's centre line, down from contact
     const VTOP = -36 * K - APPROACH, VBOT = VY + 5 * K;   // phones: the shot's top and bottom
     const RUN = APPROACH;   // the cue ball starts on screen, its left edge on the left margin
-    let cueDot = null, dotTilt = '', cueShadow = null, eightShadow = null;   // desktop: a thin light gray glint near the cue ball's edge shows it rolling
+    let cueDot = null, dotTilt = '', cueShadow = null, eightShadow = null, cueLine = null;   // desktop: a thin light gray glint near the cue ball's edge shows it rolling
     if (K !== 1) {
       cueDot = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
       // up and right, near the rim (phones: the balls are drawn turned a quarter, so start a quarter back)
@@ -1747,13 +1755,26 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
       const mkShadow = (cx, cy, rx) => { const e = document.createElementNS(NS, 'ellipse'); e.setAttribute('class', 'ball-shadow'); e.setAttribute('cx', cx); e.setAttribute('cy', cy); e.setAttribute('rx', rx); e.setAttribute('ry', 4.8 * K); e.setAttribute('fill', 'url(#ball-shadow-g)'); back.before(e); return e; };
       cueShadow = mkShadow(-18 * K, 17.6 * K, 21 * K);
       eightShadow = mkShadow(0, 17.3 * K, 20.5 * K);
+      // light mode (2026-12-08): the cue ball's outline is a slightly uneven, hand-drawn-looking ring whose weight
+      // varies 70-100% around the ball and turns with it, so you can see it roll without the gray mark
+      cueLine = document.createElementNS('http://www.w3.org/2000/svg', 'path'); cueLine.setAttribute('class', 'cue-line'); cueLine.setAttribute('fill-rule', 'evenodd'); cue.after(cueLine);
     }
+    const drawCueLine = sw => {   // sw: the outline's full weight, in scene units
+      if (!cueLine) return;
+      const R0 = 18 * K + sw / 2, N = 180, out = [], inn = [];
+      for (let j = 0; j < N; j++) { const q = j / N * 2 * Math.PI;
+        const r = R0 * (1 + 0.021 * (0.55 * Math.sin(2 * q + 1.1) + 0.3 * Math.sin(3 * q + 2.3) + 0.15 * Math.sin(5 * q + 0.4)));   // a gently uneven circle
+        const w = sw * (0.85 + 0.15 * Math.cos(q - 0.6) + 0.03 * Math.sin(4 * q + 1.7));                                     // 70-100% of the full weight
+        out.push([-18 * K + r * Math.cos(q), r * Math.sin(q)]); inn.push([-18 * K + (r - w) * Math.cos(q), (r - w) * Math.sin(q)]); }
+      const d = pts => 'M' + pts.map(([x, y]) => x.toFixed(3) + ' ' + y.toFixed(3)).join('L') + 'Z';
+      cueLine.setAttribute('d', d(out) + d(inn.reverse()));
+    };
 
     // Desktop: the pocket and 8-ball outlines draw at the Case Studies pill's border width (on screen), in a darker gray
     const lineMatch = unit => {   // unit: screen px per scene unit (the scene's scale)
       const pill = document.querySelector('.toggle'), sw = pill ? parseFloat(getComputedStyle(pill).borderTopWidth) : 2;
       if (!unit) return;
-      scene.style.setProperty('--cue-line', sw / unit);   // light mode's cue-ball outline: the same on-screen width as the pill borders
+      scene.style.setProperty('--cue-line', sw / unit); drawCueLine(sw / unit);   // light mode's cue-ball outline: the same on-screen width as the pill borders
       scene.querySelectorAll('.rim, .eight > circle:first-child').forEach(el => { el.style.strokeWidth = sw / unit; el.style.stroke = '#2e2e2e'; });   // and halfway from the old gray to black
     };
     const fit = () => {
@@ -1843,6 +1864,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
       cue.style.opacity = oc;
       cueGlow.setAttribute('transform', ROT + `translate(${c} 0) rotate(${th * 180 / Math.PI} ${-18 * K} 0)`); cueGlow.style.opacity = oc;
       if (cueDot) { cueDot.setAttribute('transform', ROT + `translate(${c} 0) rotate(${th * 180 / Math.PI} ${-18 * K} 0)` + dotTilt); cueDot.style.opacity = oc; }
+      if (cueLine) { cueLine.setAttribute('transform', ROT + `translate(${c} 0) rotate(${th * 180 / Math.PI} ${-18 * K} 0)`); cueLine.style.opacity = oc; }
       eight.setAttribute('transform', ROT + `translate(${x} ${y}) rotate(${spin * 180 / Math.PI})`);
       eight.style.opacity = show ? o : 0;
       if (cueShadow) { cueShadow.setAttribute('transform', ROT + `translate(${c} 0)`); cueShadow.style.opacity = oc; }
