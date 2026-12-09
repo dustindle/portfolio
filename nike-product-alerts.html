@@ -1631,12 +1631,12 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 </style>
 <style id="eight-gray">  /* loader: the 8 ball a touch gray, so it reads apart from the black pocket */
   .load-scene .eight > circle:first-child { fill: #1e1e1e !important; stroke: none !important; }
-  html:not([data-theme="light"]) .load-scene .eight > circle:first-child { fill: #242424 !important; }   /* dark mode: a touch lighter */
+  html:not([data-theme="light"]) .load-scene .eight > circle:first-child { fill: #1a1a1a !important; }   /* dark mode: a touch darker (was #242424, 2026-12-08) */
   html[data-theme="light"] .load-scene .eight > circle:first-child { fill: #141414 !important; }   /* light mode: darker (was #262626 until 2026-12-08) */
   html[data-theme="light"]:not(#x) .load-scene .rim { stroke: none !important; }   /* light mode: no line around the pocket */
   html:not([data-theme="light"]):not(#x) .load-scene .rim { stroke: none !important; }   /* dark mode: no line around the pocket either (2026-12-08) */
   html[data-theme="light"] .load-scene .pocket { fill: #2a2a2a; }   /* light mode: the hole a touch darker (was #3a3a3a), still lighter than the 8 ball (#141414) (2026-12-08) */
-  html:not([data-theme="light"]) .load-scene .pocket { fill: #2f2f2f; }   /* (was #3a3a3a, 2026-12-08) dark mode: the hole is a lighter gray than the 8 ball (#242424) so both read on black */
+  html:not([data-theme="light"]) .load-scene .pocket { fill: #2f2f2f; }   /* (was #3a3a3a, 2026-12-08) dark mode: the hole is a lighter gray than the 8 ball (#1a1a1a) so both read on black */
 </style>
 <style id="ov-cs-closer">  /* phones and tablets: the top View Full Case Study button sits closer to the meta info (was 56px phones / 44px tablets) */
   html:not(#x) .ov .full-cs.ov-cs { margin-top: 32px !important; }
