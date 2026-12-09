@@ -886,7 +886,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 /* phone menu: the same toggle, 40% bigger, as the last row */
 .nav-sheet .theme-toggle { --u: 1.4px; margin-top: 8px; }
 /* switching modes: the whole page cross-fades briefly, and the fill slides across in the toggle */
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; animation-timing-function: ease-in-out; }   /* starts .1s into the .45s slide, so the page and the fill land together (2026-12-08; was .75s after the slide) */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; animation-timing-function: ease-in-out; }   /* the page finishes changing exactly as the fill lands (both .45s, starting together, 2026-12-08) */
 ::view-transition-group(tt-knob) { animation-duration: .45s; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
 ::view-transition-old(tt-knob), ::view-transition-new(tt-knob) { animation-duration: .45s; }
 </style>
@@ -2213,10 +2213,10 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
   .theme-toggle, .theme-toggle button { -webkit-tap-highlight-color: transparent; }
   ::view-transition-group(tt), ::view-transition-new(tt) { animation: none; }
   ::view-transition-old(tt) { display: none; }
-  html.tt-fade .theme-toggle { transition: border-color .35s ease-in-out; }   /* and its colors fade with the page instead of flipping at once */
-  html.tt-fade .theme-toggle .tt-knob { transition: transform .45s cubic-bezier(.65, 0, .35, 1), background-color .35s ease-in-out; }
-  html.tt-fade .theme-toggle .tt-on { transition: clip-path .45s cubic-bezier(.65, 0, .35, 1), color .35s ease-in-out; }
-  html.tt-fade .theme-toggle button { transition: color .35s ease-in-out; }
+  html.tt-fade .theme-toggle { transition: border-color .45s ease-in-out; }   /* and its colors fade with the page instead of flipping at once */
+  html.tt-fade .theme-toggle .tt-knob { transition: transform .45s cubic-bezier(.65, 0, .35, 1), background-color .45s ease-in-out; }
+  html.tt-fade .theme-toggle .tt-on { transition: clip-path .45s cubic-bezier(.65, 0, .35, 1), color .45s ease-in-out; }
+  html.tt-fade .theme-toggle button { transition: color .45s ease-in-out; }
   /* each word centred in its filled pill as you see it: the fill runs out under the 2px outline on the outer side, so the words sit .85u further out (2026-12-08) */
   .theme-toggle [data-theme-set="light"] .trim, .theme-toggle .tt-on > :last-child .trim { translate: calc(-0.042em + .85 * var(--u)) 0; }
   .theme-toggle [data-theme-set="dark"] .trim, .theme-toggle .tt-on > :first-child .trim { translate: calc(-0.055em - .85 * var(--u)) 0; }
@@ -2234,7 +2234,7 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
     if (!all.length) return;
     // on a theme switch: read the colors the elements are heading to, not where a color transition has them right now (e.g. black, mid-way from Light).
     // Only then: freezing transitions on the later re-runs (after clicks) would cut short the menus' opening animations.
-    var still = document.createElement('style'); if (freeze) { still.textContent = '*, *::before, *::after { transition: none !important; }'; document.head.appendChild(still); void document.body.offsetWidth; }
+    var still = document.createElement('style'); if (freeze) { still.textContent = ':not(.theme-toggle, .theme-toggle *), ::before, ::after { transition: none !important; }';   /* (not the toggle: its fill is mid-slide) */ document.head.appendChild(still); void document.body.offsetWidth; }
     // read everything first, then write: writing between reads made the browser recalculate the page's styles for every element (the lag on switching)
     var ops = [], n = all.length;
     function put(e, v, val, a, av) { ops.push(e, v, val, a, av); }
@@ -2333,7 +2333,7 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
         var pick = ev.target.closest('[data-theme-set]'); if (!pick) return; var t = pick.dataset.themeSet;
         clearTimeout(timer);
         var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (touch && document.startViewTransition && !still && t !== cur()) {   // phones: toggle and page switch together; the toggle sits out of the cross-fade and slides live
+        if (document.startViewTransition && !still && t !== cur()) {   // toggle and page switch together; the toggle sits out of the cross-fade and slides live (all screens since 2026-12-08: on desktop the cross-fade froze the half-slid fill, so the pill stuttered)
           g.style.viewTransitionName = 'tt'; h.classList.add('tt-fade');
           document.startViewTransition(function () { mark(t); apply(t); }).finished.finally(function () { g.style.viewTransitionName = ''; h.classList.remove('tt-fade'); });
           return;
