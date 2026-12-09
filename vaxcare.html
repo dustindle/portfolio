@@ -1617,15 +1617,16 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     html[data-theme="blue"]:not(#x) .theme-btn:not(#y):hover:not(:focus-visible) { color: #c5c5c5 !important; }
   }
 </style>
-<style id="page-cover">  /* page changes (2026-12-08): like the Case Studies dropdown. Tapping a link unrolls a cover in the page color down over the page,
-     the next page opens under it (its loader is the same color), and the loader rolls away upward the way the dropdown closes. */
-  :root { --cover-in: 600ms; }
-  .page-cover { position: fixed; inset: 0; z-index: 1001; background: var(--bg); clip-path: inset(0 0 100% 0); visibility: hidden; pointer-events: none; }
+<style id="page-cover">  /* page changes (2026-12-09): tapping a link fades a plain backdrop in the page color over the page, so the
+     hand-off to the next page's loader (same color) shows nothing in between. No drop, just a quick fade. */
+  :root { --cover-in: 180ms; }
+  .page-cover { position: fixed; inset: 0; z-index: 1001; background: var(--bg); opacity: 0; visibility: hidden; pointer-events: none; }
   html[data-theme="blue"] .page-cover { background: #0015ff; }
-  .loader:not(.done) ~ .page-cover.in, .page-cover.in { visibility: visible; clip-path: inset(0 0 0 0); pointer-events: auto; transition: clip-path var(--cover-in) var(--ease-out); }
-  .loader:not(#x) { clip-path: inset(0 0 0 0); transition: clip-path var(--drop-out) var(--ease-close); }
-  .loader.done:not(#x) { opacity: 1; clip-path: inset(0 0 100% 0); }
-  @media (prefers-reduced-motion: reduce) { .loader:not(#x) { transition: opacity 80ms linear; } .loader.done:not(#x) { opacity: 0; clip-path: none; } }
+  /* iPhone Safari: a fixed layer stops at the viewport edge, so the page showed through behind the translucent bottom toolbar
+     during a page change. A wide shadow in the same color reaches past every edge without changing the layout. */
+  .page-cover, .loader:not(#x) { box-shadow: 0 0 0 100vmax var(--bg); }
+  html[data-theme="blue"] .page-cover, html[data-theme="blue"]:not(#x) .loader:not(#y) { box-shadow: 0 0 0 100vmax #0015ff; }
+  .page-cover.in { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity var(--cover-in) ease-out; }
 </style>
 </head>
 <body>
@@ -1879,7 +1880,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
       dispatchEvent(new Event('loader:done'));
       loader.classList.add('done');
       loader.addEventListener('transitionend', e => { if (e.target === loader) cleanup(); });
-      setTimeout(cleanup, parseFloat(getComputedStyle(root).getPropertyValue('--drop-out')) + 200 || 1100);   // in case the roll-away never reports back
+      setTimeout(cleanup, 300);   // in case the fade never reports back
     }
     draw(0);
     loader.classList.add('drawn');   // the balls show only once they're sized and placed
