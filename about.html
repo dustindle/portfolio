@@ -1074,7 +1074,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   html[data-theme="light"]:not(#x) .full-cs a:is(:hover, :focus-visible) { color: #000 !important; box-shadow: inset 0 0 0 2px #000; }
   html:not([data-theme="light"]):not(#x) .full-cs a:is(:hover, :focus-visible) { color: #e2e2e2 !important; box-shadow: inset 0 0 0 2px #e2e2e2; }
   @media (min-width: 641px) {   /* desktop: text, line, and icon as heavy as the Case Studies button (525 text, 2px lines) */
-    html:not(#x) .full-cs a { font-weight: 525; }
+    html:not(#x) .full-cs a { font-weight: 525; font-size: 21px; letter-spacing: -0.04em; }   /* and the same 21px size and spacing (was 19.6px, -0.02em) */
     html:not(#x) .full-cs a > svg circle { stroke-width: 5.6; r: 23.2px; }   /* a 2px ring at the icon's 18.6px size, kept inside the box */
     html:not(#x) .full-cs a > svg path { stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }   /* the arrow thickened so its head is about 2px, like the ring */
   }
