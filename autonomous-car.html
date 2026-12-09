@@ -1640,6 +1640,16 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   html:not([data-theme="light"]):not(#x) .pdf { color: #e2e2e2 !important; }
   html[data-theme="light"]:not(#x) .pdf:is(:hover, :focus-visible) { color: #6e6e6e !important; }
   html:not([data-theme="light"]):not(#x) .pdf:is(:hover, :focus-visible) { color: #999 !important; }
+  @media (max-width: 640px) {   /* phones: the menu's View Full Case Study is a button again, matching the case study page's buttons (2026-12-08) */
+    html:not(#x) .pdf { padding: 14.64px 15px 14.64px 18px; border-radius: 500px; box-shadow: inset 0 0 0 2px #d7d7d7 !important; font-weight: 440; letter-spacing: -0.03em; line-height: 1; gap: .6em; }
+    html:not([data-theme="light"]):not(#x) .pdf { box-shadow: inset 0 0 0 2px #282828 !important; }
+    html:not(#x) .pdf .trim { text-decoration: none; }
+    html:not(#x) .pdf .dl-ic { width: 20px; height: 20px; }
+    html:not(#x) .pdf .dl-ic circle { stroke-width: 4; r: 24px; }
+    html:not(#x) .pdf .dl-ic path { stroke: none; }
+    html[data-theme="light"]:not(#x) .pdf:is(:hover, :focus-visible) { color: #000 !important; box-shadow: inset 0 0 0 2px #000 !important; }
+    html:not([data-theme="light"]):not(#x) .pdf:is(:hover, :focus-visible) { color: #e2e2e2 !important; box-shadow: inset 0 0 0 2px #e2e2e2 !important; }
+  }
 </style>
 <style id="title-phone-fit">  /* phones: this title is a touch smaller (at most 13.2% of its column, about 2% under the usual 12vw) so "Defining the driver" fits on its first line and it keeps the desktop's 4 lines (2026-12-08) */
   @media (max-width: 640px) { .ov { container-type: inline-size; } .ov h1:not(#x) { font-size: min(12vw, 13.2cqw); } }

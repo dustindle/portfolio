@@ -1472,6 +1472,16 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   html:not([data-theme="light"]):not(#x) .pdf { color: #e2e2e2 !important; }
   html[data-theme="light"]:not(#x) .pdf:is(:hover, :focus-visible) { color: #6e6e6e !important; }
   html:not([data-theme="light"]):not(#x) .pdf:is(:hover, :focus-visible) { color: #999 !important; }
+  @media (max-width: 640px) {   /* phones: the menu's View Full Case Study is a button again, matching the case study page's buttons (2026-12-08) */
+    html:not(#x) .pdf { padding: 14.64px 15px 14.64px 18px; border-radius: 500px; box-shadow: inset 0 0 0 2px #d7d7d7 !important; font-weight: 440; letter-spacing: -0.03em; line-height: 1; gap: .6em; }
+    html:not([data-theme="light"]):not(#x) .pdf { box-shadow: inset 0 0 0 2px #282828 !important; }
+    html:not(#x) .pdf .trim { text-decoration: none; }
+    html:not(#x) .pdf .dl-ic { width: 20px; height: 20px; }
+    html:not(#x) .pdf .dl-ic circle { stroke-width: 4; r: 24px; }
+    html:not(#x) .pdf .dl-ic path { stroke: none; }
+    html[data-theme="light"]:not(#x) .pdf:is(:hover, :focus-visible) { color: #000 !important; box-shadow: inset 0 0 0 2px #000 !important; }
+    html:not([data-theme="light"]):not(#x) .pdf:is(:hover, :focus-visible) { color: #e2e2e2 !important; box-shadow: inset 0 0 0 2px #e2e2e2 !important; }
+  }
 </style>
 <style id="drop-names-dark">  /* dark mode: the Case Studies menu's project names in the same light gray as the Case Studies button (were #999); hover steps back to #999, mirroring light mode (2026-12-08) */
   html:not([data-theme="light"]) .projects a:not(#x):not(:hover):not(:focus-visible) :is(.title, .num) { color: #e2e2e2 !important; }
