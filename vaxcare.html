@@ -1133,8 +1133,8 @@ a.ext:hover, a.ext:focus-visible, a.nav-text:hover, .icon:hover { color: #999 !i
   .meta dt, .sec h2 { color: var(--gray) !important; }
   .meta dd, .tail > .cs-more { color: #999 !important; }   /* meta values and the closing line read as body text: #999 */
 </style>
-<style id="about-last">  /* every width: About sits at the right end, after the icons */
-  .header .group-right > a:first-child { order: 9; }
+<style id="about-last">  /* every width: About sits at the left, before the icons (2026-12-08; was the right end) */
+  .header .group-right > a:first-child { order: -1; }
 </style>
 <style id="phone-image-first">  /* phones: the first screen sits above the title (desktop keeps the title first) */
   @media (max-width: 640px) {
@@ -1495,6 +1495,9 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     html[data-theme="light"]:not(#x) .pdf:is(:hover, :focus-visible) { color: #000 !important; box-shadow: inset 0 0 0 2px #000 !important; }
     html:not([data-theme="light"]):not(#x) .pdf:is(:hover, :focus-visible) { color: #e2e2e2 !important; box-shadow: inset 0 0 0 2px #e2e2e2 !important; }
   }
+  /* blue mode: the View Full Case Study buttons (page and menu) get a #0026C9 outline; white on hover like the other buttons (2026-12-08) */
+  html[data-theme="blue"]:not(#x):not(#y) :is(.full-cs a, .pdf) { box-shadow: inset 0 0 0 2px #0026c9 !important; color: #c5c5c5 !important; }
+  html[data-theme="blue"]:not(#x):not(#y) :is(.full-cs a, .pdf):is(:hover, :focus-visible) { box-shadow: inset 0 0 0 2px #fff !important; }
 </style>
 <style id="drop-names-dark">  /* dark mode: the Case Studies menu's project names in the same light gray as the Case Studies button (were #999); hover steps back to #999, mirroring light mode (2026-12-08) */
   html:not([data-theme="light"]) .projects a:not(#x):not(:hover):not(:focus-visible) :is(.title, .num) { color: #e2e2e2 !important; }
@@ -1530,8 +1533,8 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   html[data-theme="blue"]:not(#x) .load-scene .pocket { fill: #0a195d !important; }   /* the loader's hole: a deep navy */
 </style>
 <style id="toggle-three">  /* the Dark | Light | Blue toggle (2026-12-08): the same sliding pill, now in thirds; the fill and its glass copy of the words stop on each one */
-  .theme-toggle:not(#x) { grid-template-columns: repeat(3, 1fr); width: calc(171 * var(--u)); }
-  .theme-toggle:not(#x) .tt-knob { top: calc(-2 * var(--u)); bottom: calc(-2 * var(--u)); left: calc(-2 * var(--u)); width: calc((100% + 4 * var(--u)) / 3); transform: none; }   /* the fill covers the outline too (same color), so it reaches the very ends with no sliver of page showing */
+  .theme-toggle:not(#x) { grid-template-columns: repeat(3, 1fr); width: calc(195 * var(--u)); }
+  .theme-toggle:not(#x) .tt-knob { top: 0; bottom: 0; left: 0; width: calc(100% / 3); border-radius: 99px; transform: none;box-shadow: 0 0 0 calc(1 * var(--u)) var(--gray); }   /* a 1px rim in the outline's color closes the hairline seam where the fill's curve meets the outline's */   /* the fill: a pill touching the outline's inner edge on all four sides (2026-12-08) */
   html[data-theme="light"] .theme-toggle:not(#x):not([data-pos]) .tt-knob, .theme-toggle[data-pos="light"]:not(#x) .tt-knob { transform: translateX(100%); }
   html[data-theme="blue"] .theme-toggle:not(#x):not([data-pos]) .tt-knob, .theme-toggle[data-pos="blue"]:not(#x) .tt-knob { transform: translateX(200%); }
   .theme-toggle:not(#x) .tt-on { grid-template-columns: repeat(3, 1fr); clip-path: inset(0 66.6667% 0 0 round 99px); }
@@ -1539,8 +1542,67 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   html[data-theme="blue"] .theme-toggle:not(#x):not([data-pos]) .tt-on, .theme-toggle[data-pos="blue"]:not(#x) .tt-on { clip-path: inset(0 0 0 66.6667% round 99px); }
   /* word centring: Dark and Blue sit at the outer ends (the fill runs under the outline there), Light in the middle */
   .theme-toggle:not(#x) :is([data-theme-set="light"], .tt-on > :nth-child(2)) .trim { translate: -0.042em 0; }
-  .theme-toggle:not(#x) :is([data-theme-set="blue"], .tt-on > :nth-child(3)) .trim { translate: calc(-0.04em + .85 * var(--u)) 0; }
-  html.burger-mode .header .theme-toggle:not(#x) { width: calc(140 * var(--u)); }   /* phones: the full-size words in a slightly narrower pill, so it fits the top row on 390px+ phones (smaller ones get it in the menu) */
+  .theme-toggle:not(#x) :is([data-theme-set="dark"], .tt-on > :nth-child(1)) .trim { translate: calc(-0.055em + 1.5 * var(--u)) 0; }   /* Dark and Blue: nudged in from the rounded ends (2026-12-08) */
+  .theme-toggle:not(#x) :is([data-theme-set="blue"], .tt-on > :nth-child(3)) .trim { translate: calc(-0.04em - 1.5 * var(--u)) 0; }
+</style>
+<style id="theme-menu">  /* Theme Settings (2026-12-08): a settings icon (two little switches), just left of Case Studies on desktop and right of About on phones,
+     opens a full-page sheet with the Dark | Light | Blue toggle, like the Case Studies and hamburger sheets. The icon morphs to an X while it's open. */
+  .header .theme-menu { position: relative; order: 10; display: flex; align-items: center; flex: none; }
+  html.burger-mode .header .group-right > .theme-menu:not(#x) { display: flex; order: 10; }
+  html.tt-menu .header .theme-menu:not(#x) { display: none; }   /* (only if even the icon doesn't fit: the toggle is in the menu instead) */
+  .theme-btn:not(#x) { position: relative; display: flex; align-items: center; justify-content: center; width: calc(30 * var(--u)); height: calc(30 * var(--u)); padding: 0; border: 0; background: none;
+    cursor: pointer; transition: color .2s; -webkit-tap-highlight-color: transparent; }
+  .theme-btn:not(#x) svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .theme-btn:focus-visible { outline: none; }
+  /* the icon in the same color as the button outlines: light gray in dark mode, black in light, #c5c5c5 in blue */
+  .theme-btn:not(#x):not(#y) { color: #e2e2e2 !important; }
+  html[data-theme="light"] .theme-btn:not(#x):not(#y) { color: #000 !important; }
+  html[data-theme="blue"] .theme-btn:not(#x):not(#y) { color: #c5c5c5 !important; }
+  .theme-btn:not(#x):not(#y):is(:hover, :focus-visible) { color: #999 !important; }
+  html[data-theme="light"] .theme-btn:not(#x):not(#y):is(:hover, :focus-visible) { color: #8a8a8a !important; }
+  html[data-theme="blue"] .theme-btn:not(#x):not(#y):is(:hover, :focus-visible) { color: #fff !important; }
+  /* the morph to an X (the hamburger's X) */
+  .theme-btn svg { transition: opacity calc(var(--icon-dur) / 2) var(--ease-io), scale var(--icon-dur) var(--ease-io); }
+  .theme-btn i { position: absolute; left: 10%; right: 10%; top: 50%; height: calc(2 * var(--u)); margin-top: calc(-1 * var(--u)); border-radius: 99px; background: currentColor; opacity: 0; rotate: 0deg;
+    transition: rotate var(--icon-dur) var(--ease-io), opacity calc(var(--icon-dur) / 2) var(--ease-io); }
+  .theme-menu.open .theme-btn svg { opacity: 0; scale: .6; }
+  .theme-menu.open .theme-btn i { opacity: 1; rotate: 45deg; scale: 1.1 1; }
+  .theme-menu.open .theme-btn i + i { rotate: -45deg; }
+  /* the sheet: unrolls from under the header like the Case Studies sheet; "Theme Settings" and the toggle drop in */
+  .theme-pop:not(#x):not(#y) { position: fixed; z-index: 15; left: 0; right: 0; bottom: 0; top: calc(71 * var(--u)); width: auto;
+    display: flex; flex-direction: column; align-items: flex-start; gap: calc(28 * var(--u)); box-sizing: border-box; padding: calc(50.03 * var(--u)) calc(36 * var(--u)) 0;   /* "Theme Settings" level with the Case Studies menu's "4 Projects" */
+   
+    background: var(--bg) !important; clip-path: inset(0 0 100% 0); visibility: hidden;
+    transition: clip-path var(--drop-out) var(--ease-close), visibility 0s linear var(--drop-out); --pt: #e2e2e2; }
+  html.burger-mode .theme-pop .theme-toggle:not(#x):not(#y) { --u: 1px; }
+  .header > .theme-menu:not(#x) { order: 0; margin-left: calc(-44.7 * var(--u)); }   /* desktop, one row: right after Case Studies, on the right margin, as far from it as LinkedIn is from Are.na (15.3px) */
+  html.burger-mode .theme-pop:not(#x):not(#y) { --u: 1px; top: calc((var(--head-h) - 59) * 1px); padding: 10px 16px 0; gap: 24px; }   /* phones: under the top row, like the hamburger sheet */
+  html[data-theme="light"] .theme-pop:not(#x):not(#y) { --pt: #000; }
+  html[data-theme="blue"] .theme-pop:not(#x):not(#y) { --pt: #c5c5c5; background: #0015ff !important; }
+  .theme-menu.open .theme-pop:not(#x):not(#y) { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path var(--drop-in) var(--ease-out), visibility 0s; }
+  .theme-pop:not(#x) > * { opacity: 0; transform: translateY(-30px); transition: opacity var(--drop-out) var(--ease-close), transform var(--drop-out) var(--ease-close); }
+  .theme-menu.open .theme-pop:not(#x) > * { opacity: 1; transform: none;
+    transition: opacity var(--content-in) var(--ease-out) calc(var(--content-delay) + var(--i, 0) * var(--stagger)), transform var(--content-in) var(--ease-out) calc(var(--content-delay) + var(--i, 0) * var(--stagger)); }
+  .theme-pop:not(#x) > .theme-toggle { --i: 1; }
+  .theme-label { display: block; margin: 0; white-space: nowrap; }
+  .theme-pop .theme-label:not(#x):not(#y) { font-size: calc(21 * var(--u)); font-weight: 525; letter-spacing: -0.04em; line-height: .8; color: var(--pt) !important; }
+  /* the toggle at the size of the Book a Call button */
+  .theme-pop .theme-toggle:not(#x):not(#y) { width: calc(252 * var(--u)); height: calc(43.28 * var(--u)); border-width: calc(2 * var(--u)); }
+  .theme-pop .theme-toggle:not(#x):not(#y) :is(button, .tt-on > span) { font-size: calc(21 * var(--u)); font-weight: 525; letter-spacing: -0.04em; }
+  /* phones: while it's open the Book a Call / Case Studies row steps aside (like the hamburger sheet), then fades back */
+  html.burger-mode :is(.theme-open, .theme-leaving) .header .toggle { display: none; }
+  html.burger-mode .theme-back .header .toggle { animation: toggle-back .4s var(--ease-out); }
+  body.theme-open { overflow: hidden; }
+  /* touch screens: a tap leaves :hover stuck on what was tapped, so a closed Case Studies button (and the other header buttons) stayed highlighted; there they go back to normal */
+  @media (hover: none) {
+    html:not(#x) :is(.pill, .toggle, .icon):hover:not(:focus-visible) { border-color: var(--gray) !important; }
+    html[data-theme="blue"]:not(#x) :is(.pill, .toggle, .icon):hover:not(:focus-visible) { border-color: #c5c5c5 !important; }
+    html:not(#x) body:not(.nav-open) .burger:hover:not(:focus-visible) { color: var(--gray) !important; }
+    html[data-theme="blue"]:not(#x) body:not(.nav-open) .burger:hover:not(:focus-visible) { color: #c5c5c5 !important; }
+    html:not(#x) .theme-btn:not(#y):hover:not(:focus-visible) { color: #e2e2e2 !important; }
+    html[data-theme="light"]:not(#x) .theme-btn:not(#y):hover:not(:focus-visible) { color: #000 !important; }
+    html[data-theme="blue"]:not(#x) .theme-btn:not(#y):hover:not(:focus-visible) { color: #c5c5c5 !important; }
+  }
 </style>
 </head>
 <body>
@@ -1812,7 +1874,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
       <a href="https://www.linkedin.com/in/dustindle" target="_blank" rel="noopener" class="icon icon-box icon-li" aria-label="LinkedIn"><svg class="box-ln" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="5"/></svg><span class="trim">in</span></a>
       <a href="https://www.are.na/dustin-le/index?profileId=dustin-le&amp;channelId=index" target="_blank" rel="noopener" class="icon icon-arena" aria-label="Are.na"><img src="assets/cs/arena.svg" width="42.1915" height="24" alt=""></a>
       <a href="mailto:dustindle@gmail.com" class="icon icon-mail" aria-label="Copy email address"><svg viewBox="0 0 30 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="1" width="28" height="20" rx="3"/><path d="M2.5 3 15 12.5 27.5 3"/></svg></a>
-      <div class="theme-toggle" role="group" aria-label="Color mode"><span class="tt-knob" aria-hidden="true"></span><span class="tt-on" aria-hidden="true"><span><span class="trim">Dark</span></span><span><span class="trim">Light</span></span><span><span class="trim">Blue</span></span></span><button type="button" data-theme-set="dark" aria-pressed="true"><span class="trim">Dark</span></button><button type="button" data-theme-set="light" aria-pressed="false"><span class="trim">Light</span></button><button type="button" data-theme-set="blue" aria-pressed="false"><span class="trim">Blue</span></button></div>
+      <div class="theme-menu"><button type="button" class="theme-btn" aria-label="Theme settings" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M15.00 2.10 L15.34 2.11 L15.67 2.12 L16.01 2.16 L16.34 2.21 L16.67 2.29 L16.99 2.42 L17.29 2.64 L17.55 3.02 L17.73 3.64 L17.82 4.47 L17.87 5.30 L17.95 5.91 L18.08 6.30 L18.25 6.54 L18.44 6.71 L18.64 6.84 L18.84 6.95 L19.04 7.06 L19.25 7.18 L19.45 7.29 L19.65 7.41 L19.85 7.53 L20.05 7.65 L20.25 7.77 L20.47 7.88 L20.70 7.96 L20.99 7.98 L21.39 7.90 L21.97 7.66 L22.71 7.29 L23.47 6.96 L24.10 6.81 L24.56 6.83 L24.90 6.98 L25.17 7.19 L25.41 7.44 L25.62 7.70 L25.81 7.98 L26.00 8.26 L26.17 8.55 L26.34 8.85 L26.49 9.15 L26.63 9.45 L26.75 9.77 L26.85 10.09 L26.89 10.43 L26.85 10.80 L26.65 11.22 L26.20 11.68 L25.53 12.18 L24.84 12.64 L24.34 13.01 L24.07 13.32 L23.95 13.58 L23.90 13.83 L23.89 14.07 L23.89 14.30 L23.89 14.53 L23.90 14.77 L23.90 15.00 L23.90 15.23 L23.89 15.47 L23.89 15.70 L23.89 15.93 L23.90 16.17 L23.95 16.42 L24.07 16.68 L24.34 16.99 L24.84 17.36 L25.53 17.82 L26.20 18.32 L26.65 18.78 L26.85 19.20 L26.89 19.57 L26.85 19.91 L26.75 20.23 L26.63 20.55 L26.49 20.85 L26.34 21.15 L26.17 21.45 L26.00 21.74 L25.81 22.02 L25.62 22.30 L25.41 22.56 L25.17 22.81 L24.90 23.02 L24.56 23.17 L24.10 23.19 L23.47 23.04 L22.71 22.71 L21.97 22.34 L21.39 22.10 L20.99 22.02 L20.70 22.04 L20.47 22.12 L20.25 22.23 L20.05 22.35 L19.85 22.47 L19.65 22.59 L19.45 22.71 L19.25 22.82 L19.04 22.94 L18.84 23.05 L18.64 23.16 L18.44 23.29 L18.25 23.46 L18.08 23.70 L17.95 24.09 L17.87 24.70 L17.82 25.53 L17.73 26.36 L17.55 26.98 L17.29 27.36 L16.99 27.58 L16.67 27.71 L16.34 27.79 L16.01 27.84 L15.67 27.88 L15.34 27.89 L15.00 27.90 L14.66 27.89 L14.33 27.88 L13.99 27.84 L13.66 27.79 L13.33 27.71 L13.01 27.58 L12.71 27.36 L12.45 26.98 L12.27 26.36 L12.18 25.53 L12.13 24.70 L12.05 24.09 L11.92 23.70 L11.75 23.46 L11.56 23.29 L11.36 23.16 L11.16 23.05 L10.96 22.94 L10.75 22.82 L10.55 22.71 L10.35 22.59 L10.15 22.47 L9.95 22.35 L9.75 22.23 L9.53 22.12 L9.30 22.04 L9.01 22.02 L8.61 22.10 L8.03 22.34 L7.29 22.71 L6.53 23.04 L5.90 23.19 L5.44 23.17 L5.10 23.02 L4.83 22.81 L4.59 22.56 L4.38 22.30 L4.19 22.02 L4.00 21.74 L3.83 21.45 L3.66 21.15 L3.51 20.85 L3.37 20.55 L3.25 20.23 L3.15 19.91 L3.11 19.57 L3.15 19.20 L3.35 18.78 L3.80 18.32 L4.47 17.82 L5.16 17.36 L5.66 16.99 L5.93 16.68 L6.05 16.42 L6.10 16.17 L6.11 15.93 L6.11 15.70 L6.11 15.47 L6.10 15.23 L6.10 15.00 L6.10 14.77 L6.11 14.53 L6.11 14.30 L6.11 14.07 L6.10 13.83 L6.05 13.58 L5.93 13.32 L5.66 13.01 L5.16 12.64 L4.47 12.18 L3.80 11.68 L3.35 11.22 L3.15 10.80 L3.11 10.43 L3.15 10.09 L3.25 9.77 L3.37 9.45 L3.51 9.15 L3.66 8.85 L3.83 8.55 L4.00 8.26 L4.19 7.98 L4.38 7.70 L4.59 7.44 L4.83 7.19 L5.10 6.98 L5.44 6.83 L5.90 6.81 L6.53 6.96 L7.29 7.29 L8.03 7.66 L8.61 7.90 L9.01 7.98 L9.30 7.96 L9.53 7.88 L9.75 7.77 L9.95 7.65 L10.15 7.53 L10.35 7.41 L10.55 7.29 L10.75 7.18 L10.96 7.06 L11.16 6.95 L11.36 6.84 L11.56 6.71 L11.75 6.54 L11.92 6.30 L12.05 5.91 L12.13 5.30 L12.18 4.47 L12.27 3.64 L12.45 3.02 L12.71 2.64 L13.01 2.42 L13.33 2.29 L13.66 2.21 L13.99 2.16 L14.33 2.12 L14.66 2.11Z"/><circle cx="15" cy="15" r="4.2"/></svg><i></i><i></i></button><div class="theme-pop"><div class="theme-head"><p class="theme-label trim" aria-hidden="true">Theme Settings</p></div><div class="theme-toggle" role="group" aria-label="Site theme"><span class="tt-knob" aria-hidden="true"></span><span class="tt-on" aria-hidden="true"><span><span class="trim">Dark</span></span><span><span class="trim">Light</span></span><span><span class="trim">Blue</span></span></span><button type="button" data-theme-set="dark" aria-pressed="true"><span class="trim">Dark</span></button><button type="button" data-theme-set="light" aria-pressed="false"><span class="trim">Light</span></button><button type="button" data-theme-set="blue" aria-pressed="false"><span class="trim">Blue</span></button></div></div></div>
     </nav>
   </div>
   <i class="head-break" aria-hidden="true"></i>
@@ -2084,7 +2146,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     <li style="--i:1"><a href="mailto:dustindle@gmail.com" class="has-mi"><span class="mi" aria-hidden="true"><svg viewBox="0 0 30 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="28" height="20" rx="3"/><path d="M2.5 3 15 12.5 27.5 3"/></svg></span><span class="trim">Email</span></a></li>
     <li style="--i:2"><a href="https://www.linkedin.com/in/dustindle" target="_blank" rel="noopener" class="has-mi"><span class="mi" aria-hidden="true"><svg viewBox="0 0 30 30" fill="none"><rect x="1" y="1" width="28" height="28" rx="5" stroke="currentColor" stroke-width="2"/><text x="14.7" y="21.6" text-anchor="middle" font-size="20" font-weight="700" letter-spacing="-0.8" fill="currentColor">in</text></svg></span><span class="trim">LinkedIn</span></a></li>
     <li style="--i:3"><a href="https://www.are.na/dustin-le/index?profileId=dustin-le&amp;channelId=index" target="_blank" rel="noopener" class="has-mi"><span class="mi" aria-hidden="true"><svg viewBox="0 0 42.1915 24"><path fill="currentColor" d="M30.2795 1.14011C30.5052 0.0858218 32.0099 0.0858218 32.2356 1.14011L33.3957 6.56296C33.5188 7.13773 34.1088 7.48322 34.6702 7.30905L40.217 5.58542C41.2556 5.26282 41.9898 6.59569 41.1623 7.30124L36.8528 10.976C36.3958 11.3657 36.3831 12.067 36.8254 12.4731L41.5891 16.8471C42.3749 17.5689 41.6354 18.8547 40.6164 18.5385L34.6702 16.6919C34.1089 16.5176 33.5189 16.8623 33.3957 17.437L32.2356 22.8608C32.0098 23.9148 30.5054 23.9147 30.2795 22.8608L29.1184 17.437C28.9952 16.8624 28.4053 16.5175 27.844 16.6919L21.9241 18.5307C21.6821 18.6059 21.4567 18.5887 21.2629 18.5122C21.0647 18.5958 20.8317 18.6163 20.5813 18.5385L14.636 16.6919C14.0747 16.5175 13.4848 16.8624 13.3616 17.437L12.2004 22.8608C11.9746 23.9147 10.4702 23.9148 10.2444 22.8608L9.08422 17.437C8.96104 16.8624 8.37108 16.5176 7.80981 16.6919L1.88891 18.5307C0.868647 18.8472 0.129471 17.558 0.918204 16.8374L5.11645 13.0024C5.53955 12.6158 5.55145 11.9532 5.14281 11.5512L0.54711 7.03073C-0.200106 6.29544 0.54395 5.05191 1.54516 5.36276L7.80981 7.30905C8.37114 7.4832 8.96121 7.13772 9.08422 6.56296L10.2444 1.14011C10.47 0.0858216 11.9748 0.0858216 12.2004 1.14011L13.3547 6.53366C13.48 7.11883 14.088 7.46441 14.6545 7.27194L20.1399 5.40671C20.3954 5.31987 20.6349 5.33491 20.8381 5.41843C21.0491 5.31138 21.3046 5.27711 21.5803 5.36276L27.844 7.30905C28.4054 7.48345 28.9953 7.13781 29.1184 6.56296L30.2795 1.14011ZM16.7825 10.9731C16.3409 11.3669 16.336 12.0563 16.7717 12.4565L21.2483 16.5669L25.1516 13.0024C25.5745 12.6157 25.5865 11.9531 25.178 11.5512L20.8782 7.32175L16.7825 10.9731Z"/></svg></span><span class="trim">Are.na</span></a></li>
-    <li style="--i:4"><div class="theme-toggle" role="group" aria-label="Color mode"><span class="tt-knob" aria-hidden="true"></span><span class="tt-on" aria-hidden="true"><span><span class="trim">Dark</span></span><span><span class="trim">Light</span></span><span><span class="trim">Blue</span></span></span><button type="button" data-theme-set="dark" aria-pressed="true"><span class="trim">Dark</span></button><button type="button" data-theme-set="light" aria-pressed="false"><span class="trim">Light</span></button><button type="button" data-theme-set="blue" aria-pressed="false"><span class="trim">Blue</span></button></div></li>
+    <li style="--i:4"><div class="theme-toggle" role="group" aria-label="Site theme"><span class="tt-knob" aria-hidden="true"></span><span class="tt-on" aria-hidden="true"><span><span class="trim">Dark</span></span><span><span class="trim">Light</span></span><span><span class="trim">Blue</span></span></span><button type="button" data-theme-set="dark" aria-pressed="true"><span class="trim">Dark</span></button><button type="button" data-theme-set="light" aria-pressed="false"><span class="trim">Light</span></button><button type="button" data-theme-set="blue" aria-pressed="false"><span class="trim">Blue</span></button></div></li>
   </ul>
 </nav>
 
@@ -2321,7 +2383,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   sizePill();
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(sizePill);
   addEventListener('resize', sizePill);
-  if (window.ResizeObserver) new ResizeObserver(() => { if (!document.querySelector('.nav-open')) document.documentElement.style.setProperty('--head-h', header.offsetHeight); }).observe(header);   // keep --head-h right when the header changes height after load (the second row arriving late left the menus tucked under the buttons); not while the hamburger is open, which hides the second row
+  if (window.ResizeObserver) new ResizeObserver(() => { if (!document.querySelector('.nav-open, .theme-open')) document.documentElement.style.setProperty('--head-h', header.offsetHeight); }).observe(header);   // keep --head-h right when the header changes height after load (the second row arriving late left the menus tucked under the buttons); not while the hamburger is open, which hides the second row
 
 
 
@@ -2870,36 +2932,93 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
   var SKIP = '.saver, .moment, [role="img"], .scr, .hero-shot, .laptop, .tablet, .first-shot, figure, picture, video, canvas, img, .tb-scr, .chatter, .load-scene, .brand-mark, .pool-ball, .sp-ball, .pv, .stand';
   var ATTRS = ['data-bz', 'data-bg', 'data-fg', 'data-bs', 'data-bc', 'data-fill', 'data-stroke'], VARS = ['--bz-bg', '--bz-fg', '--bz-bs', '--bz-bsh', '--bz-bc', '--bz-fill', '--bz-stroke'];
   function gray(c) { var v = (c.match(/[\d.]+/g) || []).map(Number); return v.length >= 3 && (v[3] === undefined || v[3] > .5) && Math.abs(v[0] - v[1]) < 12 && Math.abs(v[1] - v[2]) < 12 ? v[0] : -1; }
-  function mark() {
+  function mark(freeze) {
     if (h.getAttribute('data-theme') !== 'blue' || !document.body) return;
     var all = document.body.querySelectorAll('*:not([data-bz])');
-    for (var i = 0; i < all.length; i++) {
+    if (!all.length) return;
+    // on a theme switch: read the colors the elements are heading to, not where a color transition has them right now (e.g. black, mid-way from Light).
+    // Only then: freezing transitions on the later re-runs (after clicks) would cut short the menus' opening animations.
+    var still = document.createElement('style'); if (freeze) { still.textContent = '*, *::before, *::after { transition: none !important; }'; document.head.appendChild(still); void document.body.offsetWidth; }
+    // read everything first, then write: writing between reads made the browser recalculate the page's styles for every element (the lag on switching)
+    var ops = [], n = all.length;
+    function put(e, v, val, a, av) { ops.push(e, v, val, a, av); }
+    try {
+    for (var i = 0; i < n; i++) {
       var e = all[i]; if (e.closest(SKIP)) continue;
       var c = getComputedStyle(e), bg = gray(c.backgroundColor), fg = gray(c.color), fill = false;
-      if (bg >= 0 && bg < 12) { e.style.setProperty('--bz-bg', B); e.setAttribute('data-bg', 'b'); }
-      else if (bg >= 12 && bg < 90) { e.style.setProperty('--bz-bg', BAR); e.setAttribute('data-bg', 'bar'); }
-      else if (bg >= 120) { e.style.setProperty('--bz-bg', T); e.setAttribute('data-bg', 't'); fill = true; }
-      if (e.closest('.tt-on') || fill) { e.style.setProperty('--bz-fg', B); e.setAttribute('data-fg', 'b'); }
-      else if (fg >= 0) { e.style.setProperty('--bz-fg', T); e.setAttribute('data-fg', 't'); }
-      if (c.boxShadow && c.boxShadow !== 'none') { e.style.setProperty('--bz-bs', c.boxShadow.replace(/rgba?\([^)]*\)/g, T)); e.style.setProperty('--bz-bsh', c.boxShadow.replace(/rgba?\([^)]*\)/g, W)); e.setAttribute('data-bs', ''); }
-      if (parseFloat(c.borderTopWidth) > 0 || parseFloat(c.borderRightWidth) > 0 || parseFloat(c.borderBottomWidth) > 0 || parseFloat(c.borderLeftWidth) > 0) { e.style.setProperty('--bz-bc', T); e.setAttribute('data-bc', ''); }
+      if (bg >= 0 && bg < 12) put(e, '--bz-bg', B, 'data-bg', 'b');
+      else if (bg >= 12 && bg < 90) put(e, '--bz-bg', BAR, 'data-bg', 'bar');
+      else if (bg >= 120) { put(e, '--bz-bg', T, 'data-bg', 't'); fill = true; }
+      if (e.closest('.tt-on') || fill) put(e, '--bz-fg', B, 'data-fg', 'b');
+      else if (fg >= 0) put(e, '--bz-fg', T, 'data-fg', 't');
+      if (c.boxShadow && c.boxShadow !== 'none') { put(e, '--bz-bs', c.boxShadow.replace(/rgba?\([^)]*\)/g, T), 'data-bs', ''); put(e, '--bz-bsh', c.boxShadow.replace(/rgba?\([^)]*\)/g, W), null); }
+      if (parseFloat(c.borderTopWidth) > 0 || parseFloat(c.borderRightWidth) > 0 || parseFloat(c.borderBottomWidth) > 0 || parseFloat(c.borderLeftWidth) > 0) put(e, '--bz-bc', T, 'data-bc', '');
       if (e instanceof SVGElement) {
         var f = gray(c.fill), k = gray(c.stroke);
-        if (f >= 0) { e.style.setProperty('--bz-fill', f < 60 ? B : T); e.setAttribute('data-fill', f < 60 ? 'b' : 't'); }
-        if (k >= 0) { e.style.setProperty('--bz-stroke', T); e.setAttribute('data-stroke', 't'); }
+        if (f >= 0) put(e, '--bz-fill', f < 60 ? B : T, 'data-fill', f < 60 ? 'b' : 't');
+        if (k >= 0) put(e, '--bz-stroke', T, 'data-stroke', 't');
       }
-      e.setAttribute('data-bz', '');
     }
+    } finally { if (freeze) still.remove(); }
+    for (var q = 0; q < ops.length; q += 5) { ops[q].style.setProperty(ops[q + 1], ops[q + 2]); if (ops[q + 3]) ops[q].setAttribute(ops[q + 3], ops[q + 4]); }
+    for (var z = 0; z < n; z++) all[z].setAttribute('data-bz', '');   // skipped ones too, so the re-runs after clicks have nothing left to look at
   }
   function clear() {
     document.querySelectorAll('[data-bz]').forEach(function (e) { ATTRS.forEach(function (a) { e.removeAttribute(a); }); VARS.forEach(function (v) { e.style.removeProperty(v); }); });
   }
-  window.blueTheme = function (t) { clear(); if (t === 'blue') mark(); };
+  window.blueTheme = function (t) { clear(); if (t === 'blue') mark(true); };
   var again = function () { try { mark(); } catch (err) {} };
   again();
   document.addEventListener('DOMContentLoaded', again); addEventListener('load', again);
   [300, 900, 2000, 4000].forEach(function (t) { setTimeout(again, t); });
   document.addEventListener('click', function () { setTimeout(again, 60); setTimeout(again, 700); setTimeout(again, 1500); }, true);
+})();
+</script>
+<script id="theme-menu-js">  /* the settings icon: on desktop the toggle simply shows in the nav; on phones the icon opens a full-page sheet with the toggle, like the hamburger's */
+(function () {
+  var root = document.body, timer;
+  // where the icon sits: just right of Case Studies (on the right margin) when the header is one row; in the nav otherwise
+  (function () {
+    var m = document.querySelector('.header .theme-menu'), cs = document.getElementById('cs-toggle'), nav = document.querySelector('.header .group-right');
+    if (!m || !cs || !nav) return;
+    function place() {
+      var oneRow = !document.documentElement.classList.contains('burger-mode') && getComputedStyle(cs).flexBasis !== '100%';
+      if (oneRow && m.previousElementSibling !== cs) cs.parentNode.insertBefore(m, cs.nextSibling);
+      else if (!oneRow && m.parentNode !== nav) nav.appendChild(m);
+    }
+    place(); addEventListener('resize', place); addEventListener('load', place);
+    new MutationObserver(place).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  })();
+  document.querySelectorAll('.header .theme-menu').forEach(function (m) {
+    var btn = m.querySelector('.theme-btn'), pop = m.querySelector('.theme-pop');
+    var isOpen = function () { return m.classList.contains('open'); };
+    function set(open) {
+      if (open === isOpen()) return;
+      clearTimeout(timer); root.classList.remove('theme-back');
+      root.classList.toggle('theme-leaving', !open);
+      if (!open) timer = setTimeout(function () {
+        root.classList.remove('theme-leaving'); root.classList.add('theme-back');
+        timer = setTimeout(function () { root.classList.remove('theme-back'); }, 450);
+      }, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--drop-out')) || 0);
+      if (open) {   // the sheet starts where the Case Studies sheet starts (phones: under the top row, set in CSS)
+        var dd = document.getElementById('cs-dropdown');
+        if (dd && !document.documentElement.classList.contains('burger-mode')) pop.style.top = getComputedStyle(dd).top; else pop.style.removeProperty('top');
+      }
+      m.classList.toggle('open', open); root.classList.toggle('theme-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? 'Close theme settings' : 'Theme settings');
+    }
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (!isOpen()) {   // only one sheet open at a time
+        var nav = document.getElementById('nav-toggle'); if (root.classList.contains('nav-open') && nav) nav.click();
+        var cs = document.querySelector('.header .toggle'); if (root.classList.contains('menu-open') && cs) cs.click();
+      }
+      set(!isOpen());
+    });
+    document.addEventListener('click', function (e) { if (!m.contains(e.target)) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { set(false); btn.focus(); } });
+  });
 })();
 </script>
 <script id="theme-toggle">  /* Light | Dark toggle: the fill slides over and the page cross-fades to the new mode, landing together; remembered between visits */
