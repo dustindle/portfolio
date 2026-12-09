@@ -1194,7 +1194,7 @@ a.ext:hover, a.ext:focus-visible, a.nav-text:hover, .icon:hover { color: #999 !i
     .pdf { top: auto; bottom: calc((36.48 - 14) * var(--u)); left: calc(36 * var(--u)); right: auto; }
     .drop-head, .drop-years { top: calc(50 * var(--u)); }   /* labels a little closer to the list (was 36.73) */
     .dropdown { --u0: var(--u); }   /* the header's unit, kept for the list (which rescales --u to the window) */
-    .projects { left: calc(36 * var(--u0)); top: calc(113 * var(--u0) - 8.12 * var(--u)); }   /* list starts at the 36px header margin, logos in line with "4 Projects" and the site logo; first name's capitals 48px under the labels at every width */
+    .projects { left: calc(36 * var(--u0)); top: calc(141 * var(--u0) - 8.12 * var(--u)); }   /* 28px lower for more white space under the "4 Projects" row (was 113, 2026-12-08) */   /* list starts at the 36px header margin, logos in line with "4 Projects" and the site logo; first name's capitals 48px under the labels at every width */
   }
 </style>
 <style id="theme-modes">
@@ -1452,18 +1452,14 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 <style id="full-cs-icon">  /* View Full Case Study: the arrow-in-a-circle icon a size up (was as tall as the capitals, .727em), still centred on them (2026-12-08) */
   .full-cs svg { width: .95em; height: .95em; translate: 0 calc((.95em - .727em) / 2); }
 </style>
-<style id="cs-btn-black">  /* View Full Case Study buttons: a secondary outlined button, the same 2px line as Book a Call in a soft gray (#d7d7d7 light, #282828 dark; the label identifies the button); the line darkens to the text color on hover (2026-12-08) */
-  html:not(#x) .full-cs a { background: none !important; box-shadow: inset 0 0 0 2px #d7d7d7; transition: box-shadow .2s, color .2s; }
-  html[data-theme="light"]:not(#x) .full-cs a { color: #000 !important; }
-  html:not([data-theme="light"]):not(#x) .full-cs a { color: #e2e2e2 !important; box-shadow: inset 0 0 0 2px #282828; }   /* dark mode: a dark gray; the label identifies the button, so the outline needs no 3:1 (2026-12-08) */
-  html[data-theme="light"]:not(#x) .full-cs a:is(:hover, :focus-visible) { color: #000 !important; box-shadow: inset 0 0 0 2px #000; }
-  html:not([data-theme="light"]):not(#x) .full-cs a:is(:hover, :focus-visible) { color: #e2e2e2 !important; box-shadow: inset 0 0 0 2px #e2e2e2; }
-  @media (max-width: 640px) {   /* the phone menu's filled View Full Case Study matches */
-    html:not(#x) .pdf { background: none !important; box-shadow: inset 0 0 0 2px #d7d7d7; }
-    html[data-theme="light"]:not(#x) .pdf { color: #000 !important; }
-    html:not([data-theme="light"]):not(#x) .pdf { color: #e2e2e2 !important; box-shadow: inset 0 0 0 2px #282828; }
-    html[data-theme="light"]:not(#x) .pdf:is(:hover, :focus-visible) { box-shadow: inset 0 0 0 2px #000; }
-    html:not([data-theme="light"]):not(#x) .pdf:is(:hover, :focus-visible) { box-shadow: inset 0 0 0 2px #e2e2e2; }
+<style id="cs-btn-black">  /* View Full Case Study buttons, on the page and in the Case Studies menu (desktop and phones): a secondary outlined button, the same 2px line as Book a Call in a soft gray (#d7d7d7 light, #282828 dark; the label identifies the button); the line darkens to the text color on hover (2026-12-08) */
+  html:not(#x) :is(.full-cs a, .pdf) { background: none !important; box-shadow: inset 0 0 0 2px #d7d7d7; transition: box-shadow .2s, color .2s; }
+  html[data-theme="light"]:not(#x) :is(.full-cs a, .pdf) { color: #000 !important; }
+  html:not([data-theme="light"]):not(#x) :is(.full-cs a, .pdf) { color: #e2e2e2 !important; box-shadow: inset 0 0 0 2px #282828; }
+  html[data-theme="light"]:not(#x) :is(.full-cs a, .pdf):is(:hover, :focus-visible) { color: #000 !important; box-shadow: inset 0 0 0 2px #000; }
+  html:not([data-theme="light"]):not(#x) :is(.full-cs a, .pdf):is(:hover, :focus-visible) { color: #e2e2e2 !important; box-shadow: inset 0 0 0 2px #e2e2e2; }
+  @media (min-width: 641px) {   /* desktop menu: back to a pill (it was a plain text link), its left edge where the project names start */
+    html:not(#x) .pdf { padding: calc(14 * var(--u)) calc(17 * var(--u)) calc(14 * var(--u)) calc(20 * var(--u)); border-radius: 500px; }
   }
 </style>
 </head>
