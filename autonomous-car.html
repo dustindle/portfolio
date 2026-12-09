@@ -1641,6 +1641,9 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   html[data-theme="light"]:not(#x) .pdf:is(:hover, :focus-visible) { color: #6e6e6e !important; }
   html:not([data-theme="light"]):not(#x) .pdf:is(:hover, :focus-visible) { color: #999 !important; }
 </style>
+<style id="title-phone-fit">  /* phones: this title is a touch smaller (at most 13.2% of its column, about 2% under the usual 12vw) so "Defining the driver" fits on its first line and it keeps the desktop's 4 lines (2026-12-08) */
+  @media (max-width: 640px) { .ov { container-type: inline-size; } .ov h1:not(#x) { font-size: min(12vw, 13.2cqw); } }
+</style>
 <style id="drop-names-dark">  /* dark mode: the Case Studies menu's project names in the same light gray as the Case Studies button (were #999); hover steps back to #999, mirroring light mode (2026-12-08) */
   html:not([data-theme="light"]) .projects a:not(#x):not(:hover):not(:focus-visible) :is(.title, .num) { color: #e2e2e2 !important; }
   html:not([data-theme="light"]) .projects a:not(#x):is(:hover, :focus-visible) :is(.title, .num) { color: #999 !important; }
@@ -1944,7 +1947,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 <div class="full-cs nav-cs"><a href="https://www.figma.com/proto/cVTmYfsqP8PnJpbdLNpRU0/Dustin-Le---Sr.-Product-Design-Portfolio?node-id=90-313&amp;scaling=scale-down&amp;content-scaling=fixed&amp;hide-ui=1" target="_blank" rel="noopener"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>View Full Case Study</a></div>
 <main class="cs">
   <section id="overview" class="ov">
-    <h1 class="trim"><b>Designing the experience</b> for VinFast&#8217;s flagship autonomous car.</h1>
+    <h1 class="trim"><b>Defining the driver experience</b> for VinFast&#8217;s flagship autonomous car.</h1>
     <div class="ov-row">
     <dl class="meta">
       <div><dt class="trim">Company</dt><dd class="trim">VinFast</dd></div>
