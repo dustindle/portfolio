@@ -2078,6 +2078,10 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   html[data-theme="light"]:not(#x) .pdf:is(:hover, :focus-visible) { color: #6e6e6e !important; }
   html:not([data-theme="light"]):not(#x) .pdf:is(:hover, :focus-visible) { color: #999 !important; }
 </style>
+<style id="drop-names-dark">  /* dark mode: the Case Studies menu's project names in the same light gray as the Case Studies button (were #999); hover steps back to #999, mirroring light mode (2026-12-08) */
+  html:not([data-theme="light"]) .projects a:not(#x):not(:hover):not(:focus-visible) :is(.title, .num) { color: #e2e2e2 !important; }
+  html:not([data-theme="light"]) .projects a:not(#x):is(:hover, :focus-visible) :is(.title, .num) { color: #999 !important; }
+</style>
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true">
@@ -3482,7 +3486,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 </script>
 <script>
   // ---- Nike hero screen: loading screen: the letters change in place until they land on SU26, then the draft floats in ----
-  // Holds 5s, then repeats. Like the VaxCare screens, the clock only runs while the laptop is mostly in view.
+  // Holds 5s, then repeats. The clock only runs while at least 30% of the laptop screen is in view.
   (() => {
     const sb = document.querySelector('.sb');
     if (!sb || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
@@ -3564,7 +3568,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
       if (on) { last = performance.now(); requestAnimationFrame(frame); }
     };
     sb.classList.add('go');
-    const watch = () => new IntersectionObserver(([en]) => set(en.intersectionRatio >= .6), { threshold: [0, .2, .4, .6, .8, 1] }).observe(sb);
+    const watch = () => new IntersectionObserver(([en]) => set(en.intersectionRatio >= .3), { threshold: [0, .1, .2, .3, .4, .6, .8, 1] }).observe(sb);   // runs once 30% of the screen shows: at the top of the page on a laptop only about half of it does, and at 60% it sat frozen on the black loading screen (2026-12-08)
     if (document.documentElement.classList.contains('loading')) addEventListener('loader:done', () => setTimeout(watch, 450), { once: true });
     else watch();
   })();

@@ -1680,6 +1680,10 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   html[data-theme="light"]:not(#x) .pdf:is(:hover, :focus-visible) { color: #6e6e6e !important; }
   html:not([data-theme="light"]):not(#x) .pdf:is(:hover, :focus-visible) { color: #999 !important; }
 </style>
+<style id="drop-names-dark">  /* dark mode: the Case Studies menu's project names in the same light gray as the Case Studies button (were #999); hover steps back to #999, mirroring light mode (2026-12-08) */
+  html:not([data-theme="light"]) .projects a:not(#x):not(:hover):not(:focus-visible) :is(.title, .num) { color: #e2e2e2 !important; }
+  html:not([data-theme="light"]) .projects a:not(#x):is(:hover, :focus-visible) :is(.title, .num) { color: #999 !important; }
+</style>
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true">
