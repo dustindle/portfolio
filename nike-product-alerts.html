@@ -1824,6 +1824,16 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     html[data-theme="blue"]:not(#x) .theme-btn:not(#y):hover:not(:focus-visible) { color: #c5c5c5 !important; }
   }
 </style>
+<style id="page-cover">  /* page changes (2026-12-08): like the Case Studies dropdown. Tapping a link unrolls a cover in the page color down over the page,
+     the next page opens under it (its loader is the same color), and the loader rolls away upward the way the dropdown closes. */
+  :root { --cover-in: 600ms; }
+  .page-cover { position: fixed; inset: 0; z-index: 1001; background: var(--bg); clip-path: inset(0 0 100% 0); visibility: hidden; pointer-events: none; }
+  html[data-theme="blue"] .page-cover { background: #0015ff; }
+  .loader:not(.done) ~ .page-cover.in, .page-cover.in { visibility: visible; clip-path: inset(0 0 0 0); pointer-events: auto; transition: clip-path var(--cover-in) var(--ease-out); }
+  .loader:not(#x) { clip-path: inset(0 0 0 0); transition: clip-path var(--drop-out) var(--ease-close); }
+  .loader.done:not(#x) { opacity: 1; clip-path: inset(0 0 100% 0); }
+  @media (prefers-reduced-motion: reduce) { .loader:not(#x) { transition: opacity 80ms linear; } .loader.done:not(#x) { opacity: 0; clip-path: none; } }
+</style>
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true">
@@ -2075,8 +2085,8 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
       const cleanup = () => { if (!loader.isConnected) return; loader.remove(); root.classList.remove('loading'); removeEventListener('resize', fit); };
       dispatchEvent(new Event('loader:done'));
       loader.classList.add('done');
-      loader.addEventListener('transitionend', cleanup, { once: true });
-      setTimeout(cleanup, 300);   // in case the fade never reports back
+      loader.addEventListener('transitionend', e => { if (e.target === loader) cleanup(); });
+      setTimeout(cleanup, parseFloat(getComputedStyle(root).getPropertyValue('--drop-out')) + 200 || 1100);   // in case the roll-away never reports back
     }
     draw(0);
     loader.classList.add('drawn');   // the balls show only once they're sized and placed
@@ -3495,6 +3505,24 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
     });
     mark(cur());
   })();
+</script>
+<script id="page-cover-js">  /* tapping a link to another page (or this one again): the cover unrolls first, then the page changes */
+(function () {
+  var cover = document.createElement('div'); cover.className = 'page-cover'; cover.setAttribute('aria-hidden', 'true'); document.body.appendChild(cover);
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches, going = false;
+  document.addEventListener('click', function (e) {
+    if (still || going || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    if ((a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+    var u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || !/^(https?|file):$/.test(u.protocol)) return;
+    if (u.pathname === location.pathname && u.search === location.search && u.hash) return;   // a jump within this page
+    e.preventDefault(); going = true;
+    cover.classList.add('in');
+    setTimeout(function () { location.href = a.href; }, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cover-in')) + 30 || 630);
+  });
+  addEventListener('pageshow', function () { going = false; cover.classList.remove('in'); });   // back/forward from the cache: no cover left over
+})();
 </script>
 </body>
 </html>
