@@ -1619,14 +1619,19 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 </style>
 <style id="page-cover">  /* page changes (2026-12-09): tapping a link fades a plain backdrop in the page color over the page, so the
      hand-off to the next page's loader (same color) shows nothing in between. No drop, just a quick fade. */
-  :root { --cover-in: 180ms; }
-  .page-cover { position: fixed; inset: 0; z-index: 1001; background: var(--bg); opacity: 0; visibility: hidden; pointer-events: none; }
+  :root { --cover-in: 60ms; }   /* how long the cover is up before the page changes */
+  .page-cover { position: fixed; top: -50vh; bottom: -50vh; left: -10vw; right: -10vw; z-index: 1001; background: var(--bg); opacity: 0; visibility: hidden; pointer-events: none; }
   html[data-theme="blue"] .page-cover { background: #0015ff; }
   /* iPhone Safari: a fixed layer stops at the viewport edge, so the page showed through behind the translucent bottom toolbar
      during a page change. A wide shadow in the same color reaches past every edge without changing the layout. */
   .page-cover, .loader:not(#x) { box-shadow: 0 0 0 100vmax var(--bg); }
   html[data-theme="blue"] .page-cover, html[data-theme="blue"]:not(#x) .loader:not(#y) { box-shadow: 0 0 0 100vmax #0015ff; }
-  .page-cover.in { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity var(--cover-in) ease-out; }
+  /* the new page: a backdrop in the page color sits behind the loader from the very first paint, reaching well past the screen
+     (Safari's bottom toolbar blinked), and holds until the loader is done, then fades out with it */
+  body::before { content: ""; position: fixed; top: -50vh; bottom: -50vh; left: -10vw; right: -10vw; z-index: 999; background: var(--bg); pointer-events: none; transition: opacity 80ms linear; }
+  html[data-theme="blue"] body::before { background: #0015ff; }
+  html.page-in body::before { opacity: 0; visibility: hidden; transition: opacity 80ms linear, visibility 0s 80ms; }
+  .page-cover.in { opacity: 1; visibility: visible; pointer-events: auto; }   /* on at once, fully opaque: during a fade the text showed through it (2026-12-09) */
 </style>
 </head>
 <body>
@@ -1879,6 +1884,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
       const cleanup = () => { if (!loader.isConnected) return; loader.remove(); root.classList.remove('loading'); removeEventListener('resize', fit); };
       dispatchEvent(new Event('loader:done'));
       loader.classList.add('done');
+      root.classList.add('page-in');   // the backdrop behind the loader goes with it
       loader.addEventListener('transitionend', e => { if (e.target === loader) cleanup(); });
       setTimeout(cleanup, 300);   // in case the fade never reports back
     }
