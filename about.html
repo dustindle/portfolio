@@ -1145,7 +1145,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 </style>
 <style id="toggle-three">  /* the Dark | Light | Blue toggle (2026-12-08): the same sliding pill, now in thirds; the fill and its glass copy of the words stop on each one */
   .theme-toggle:not(#x) { grid-template-columns: repeat(3, 1fr); width: calc(171 * var(--u)); }
-  .theme-toggle:not(#x) .tt-knob { width: calc(100% / 3); transform: none; }
+  .theme-toggle:not(#x) .tt-knob { top: calc(-2 * var(--u)); bottom: calc(-2 * var(--u)); left: calc(-2 * var(--u)); width: calc((100% + 4 * var(--u)) / 3); transform: none; }   /* the fill covers the outline too (same color), so it reaches the very ends with no sliver of page showing */
   html[data-theme="light"] .theme-toggle:not(#x):not([data-pos]) .tt-knob, .theme-toggle[data-pos="light"]:not(#x) .tt-knob { transform: translateX(100%); }
   html[data-theme="blue"] .theme-toggle:not(#x):not([data-pos]) .tt-knob, .theme-toggle[data-pos="blue"]:not(#x) .tt-knob { transform: translateX(200%); }
   .theme-toggle:not(#x) .tt-on { grid-template-columns: repeat(3, 1fr); clip-path: inset(0 66.6667% 0 0 round 99px); }
@@ -1154,9 +1154,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   /* word centring: Dark and Blue sit at the outer ends (the fill runs under the outline there), Light in the middle */
   .theme-toggle:not(#x) :is([data-theme-set="light"], .tt-on > :nth-child(2)) .trim { translate: -0.042em 0; }
   .theme-toggle:not(#x) :is([data-theme-set="blue"], .tt-on > :nth-child(3)) .trim { translate: calc(-0.04em + .85 * var(--u)) 0; }
-  /* phones: smaller words in a narrower pill, so it still fits in the top row */
-  html.burger-mode .header .theme-toggle:not(#x) { width: calc(119 * var(--u)); }   /* as wide as the old two-word toggle */
-  html.burger-mode .header .theme-toggle:not(#x) :is(button, .tt-on) { font-size: calc(12.5 * var(--u)); }
+  html.burger-mode .header .theme-toggle:not(#x) { width: calc(140 * var(--u)); }   /* phones: the full-size words in a slightly narrower pill, so it fits the top row on 390px+ phones (smaller ones get it in the menu) */
 </style>
 </head>
 <body class="about-page">
