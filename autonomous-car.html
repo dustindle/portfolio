@@ -2177,11 +2177,11 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     const CENTER = .46;   // the screen's middle sits 46% of the way down the window: a touch above true centre
     const want = Math.max(headBottom + 16, probe.offsetHeight * CENTER - shot.offsetHeight / 2);   // never tucked under the header
     let drop = Math.max(0, want - top);
-    const back = document.querySelector('.back');   // then 1.5x the space under the Back link (2026-12-08)
+    const back = document.querySelector('.back');   // then 1.75x the space under the Back link (2026-12-08)
     if (back && back.offsetParent) {
       let bTop = 0; for (let e = back; e; e = e.offsetParent) bTop += e.offsetTop;
       const gap = top + drop - (bTop + back.offsetHeight);
-      if (gap > 0) drop += gap * .5;
+      if (gap > 0) drop += gap * .75;
     }
     main.style.setProperty('--shot-drop', drop.toFixed(1) + 'px');
   };
