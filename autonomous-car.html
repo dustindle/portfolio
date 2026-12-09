@@ -1650,6 +1650,19 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     html[data-theme="light"]:not(#x) .pdf:is(:hover, :focus-visible) { color: #000 !important; box-shadow: inset 0 0 0 2px #000 !important; }
     html:not([data-theme="light"]):not(#x) .pdf:is(:hover, :focus-visible) { color: #e2e2e2 !important; box-shadow: inset 0 0 0 2px #e2e2e2 !important; }
   }
+  @media (min-width: 641px) { html:not(#x) .dropdown { overflow-y: auto; scrollbar-width: none; } html:not(#x) .pdf::after { content: ''; position: absolute; left: 0; top: 100%; width: 1px; height: 36px; } }   /* short windows: the menu scrolls so the button is never cut off */
+  @media (min-width: 641px) {   /* desktop: the menu's View Full Case Study is the page's outlined pill, at the bottom left of the menu, in line with the logos (2026-12-08) */
+    html:not(#x) .pdf { left: calc(36 * var(--u0, 1px)); right: auto; top: auto; bottom: 36px;
+      padding: 13px 17px 13px 20px; border-radius: 500px; font-size: 21px; font-weight: 525; letter-spacing: -0.04em; line-height: 1; gap: .6em;
+      box-shadow: inset 0 0 0 2px #d7d7d7 !important; }
+    html:not([data-theme="light"]):not(#x) .pdf { box-shadow: inset 0 0 0 2px #282828 !important; }
+    html:not(#x) .pdf .trim { text-decoration: none; }
+    html:not(#x) .pdf .dl-ic { width: .886em; height: .886em; }
+    html:not(#x) .pdf .dl-ic circle { stroke-width: 5.6; r: 23.2px; }
+    html:not(#x) .pdf .dl-ic path { stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+    html[data-theme="light"]:not(#x) .pdf:is(:hover, :focus-visible) { color: #000 !important; box-shadow: inset 0 0 0 2px #000 !important; }
+    html:not([data-theme="light"]):not(#x) .pdf:is(:hover, :focus-visible) { color: #e2e2e2 !important; box-shadow: inset 0 0 0 2px #e2e2e2 !important; }
+  }
 </style>
 <style id="title-phone-fit">  /* phones: this title is a touch smaller (at most 13.2% of its column, about 2% under the usual 12vw) so "Defining the driver" fits on its first line and it keeps the desktop's 4 lines (2026-12-08) */
   @media (max-width: 640px) { .ov { container-type: inline-size; } .ov h1:not(#x) { font-size: min(12vw, 13.2cqw); } }
@@ -2293,27 +2306,16 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(centerCount);
   addEventListener('resize', centerCount);
 
-  // desktop: View Full Case Study sits on the "4 Projects" row (centred on it), 42px after "4 Projects"
-  function placePdf() {
-    const pdf = drop.querySelector('.pdf'), count = drop.querySelector('.drop-count');
-    if (!pdf || !count) return;
-    if (innerWidth <= 640) { ['top', 'bottom', 'left', 'right'].forEach(p => pdf.style.removeProperty(p)); return; }
-    const box = pdf.offsetParent; if (!box) return;
-    // "4 Projects" is hidden at some tablet widths: then go by the label row (.drop-head), which sits at the same height (2026-12-08)
-    const shown = count.offsetParent !== null, ref = shown ? count : drop.querySelector('.drop-head');
-    let y = 0, e = ref; while (e && e !== box) { y += e.offsetTop; e = e.offsetParent; }
-    const refH = shown ? count.offsetHeight : 15;
-    pdf.style.bottom = 'auto';
-    pdf.style.right = 'auto';
-    const cr = count.getBoundingClientRect();
-    // its text starts where the project names do (2026-12-08; it used to sit 2em after "4 Projects")
-    const name = drop.querySelector('.projects .title'), rg = document.createRange();
-    let x = cr.right + parseFloat(getComputedStyle(count).fontSize) * 2;
-    if (name) { rg.selectNodeContents(name); const nr = rg.getBoundingClientRect(); if (nr.width) x = nr.left; }
-    if (shown) x = Math.max(x, cr.right + parseFloat(getComputedStyle(count).fontSize) * 1.5);   // never closer than 1.5em to "4 Projects" (narrow windows)
-    pdf.style.left = (x - box.getBoundingClientRect().left) + 'px';
-    pdf.style.top = (y + refH / 2 - pdf.offsetHeight / 2) + 'px';
+  function placePdf() {   // the button is placed by CSS at every width (desktop: bottom left of the menu, 2026-12-08); clear any old inline position
+    const pdf = drop.querySelector('.pdf'); if (!pdf) return;
+    ['top', 'bottom', 'left', 'right'].forEach(p => pdf.style.removeProperty(p));
+    if (innerWidth <= 640) return;
+    // short desktop windows: keep it at least 40px under the project list instead of overlapping it
+    const box = pdf.offsetParent, list = drop.querySelector('.projects'); if (!box || !list) return;
+    const b = box.getBoundingClientRect(), minTop = list.getBoundingClientRect().bottom - b.top + 40;
+    if (pdf.offsetTop < minTop) { pdf.style.top = minTop + 'px'; pdf.style.bottom = 'auto'; }   // the menu scrolls if that runs past the window
   }
+
   placePdf();
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(placePdf);
   addEventListener('resize', placePdf);
