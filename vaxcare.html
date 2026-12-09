@@ -860,7 +860,8 @@
      every page load: the shot always plays once, and replays while the page
      is still loading. */
   .loader {
-    position: fixed; inset: 0; z-index: 20; background: var(--bg);
+    position: fixed; inset: 0; z-index: 1000; background: var(--bg);   /* above everything: at z 20 the header (later in the page) drew over it for the first frame of a load (2026-12-08) */
+   
     transition: opacity 80ms linear;   /* near-instant hand-off to the page */
   }
   .loader.done { opacity: 0; pointer-events: none; }
@@ -1495,14 +1496,17 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     html[data-theme="light"]:not(#x) .pdf:is(:hover, :focus-visible) { color: #000 !important; box-shadow: inset 0 0 0 2px #000 !important; }
     html:not([data-theme="light"]):not(#x) .pdf:is(:hover, :focus-visible) { color: #e2e2e2 !important; box-shadow: inset 0 0 0 2px #e2e2e2 !important; }
   }
-  /* blue mode: the View Full Case Study buttons (page and menu) get a #0026C9 outline; white on hover like the other buttons (2026-12-08) */
+  /* blue mode: the View Full Case Study buttons (page and menu) get a #051145 outline; white on hover like the other buttons (2026-12-08) */
+  /* blue mode: the settings icon and the hamburger draw in their own color (set here), so nothing stays white once a tap's hover or focus is over */
+  html[data-theme="blue"]:not(#x) .burger { color: #c5c5c5; }
+  html[data-theme="blue"]:not(#x) :is(.burger:hover, .burger:focus-visible, .nav-open .burger) { color: #fff; }
   /* blue mode: the Dark | Light | Blue toggle in #C5C5C5 (outline, fill, words), the chosen word in blue on the fill; set here, not read by the blue script */
   html[data-theme="blue"]:not(#x):not(#y) .theme-toggle { border-color: #c5c5c5 !important; background: none !important; }
   html[data-theme="blue"]:not(#x):not(#y) .theme-toggle .tt-knob { background: #c5c5c5 !important; box-shadow: 0 0 0 calc(1 * var(--u)) #c5c5c5 !important; }
   html[data-theme="blue"]:not(#x):not(#y) .theme-toggle button, html[data-theme="blue"]:not(#x):not(#y) .theme-toggle button .trim { color: #c5c5c5 !important; }
   html[data-theme="blue"]:not(#x):not(#y) .theme-toggle button[aria-pressed="false"]:is(:hover, :focus-visible), html[data-theme="blue"]:not(#x):not(#y) .theme-toggle button[aria-pressed="false"]:is(:hover, :focus-visible) .trim { color: #fff !important; }
   html[data-theme="blue"]:not(#x):not(#y) .theme-toggle .tt-on, html[data-theme="blue"]:not(#x):not(#y) .theme-toggle .tt-on * { color: #0015ff !important; background: none !important; }
-  html[data-theme="blue"]:not(#x):not(#y) :is(.full-cs a, .pdf) { box-shadow: inset 0 0 0 2px #0026c9 !important; color: #c5c5c5 !important; }
+  html[data-theme="blue"]:not(#x):not(#y) :is(.full-cs a, .pdf) { box-shadow: inset 0 0 0 2px #051145 !important; color: #c5c5c5 !important; }
   html[data-theme="blue"]:not(#x):not(#y) :is(.full-cs a, .pdf):is(:hover, :focus-visible) { box-shadow: inset 0 0 0 2px #fff !important; }
 </style>
 <style id="drop-names-dark">  /* dark mode: the Case Studies menu's project names in the same light gray as the Case Studies button (were #999); hover steps back to #999, mirroring light mode (2026-12-08) */
@@ -1537,6 +1541,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   /* the loader's 8 ball: black */
   html[data-theme="blue"]:not(#x) .load-scene .eight > circle:first-child { fill: #000 !important; }
   html[data-theme="blue"]:not(#x) .load-scene .pocket { fill: #0a195d !important; }   /* the loader's hole: a deep navy */
+  html[data-theme="blue"]:not(#x) .loader { background: #0015ff !important; }   /* blue from the very first paint (it flashed black until the blue script ran) */
 </style>
 <style id="toggle-three">  /* the Dark | Light | Blue toggle (2026-12-08): the same sliding pill, now in thirds; the fill and its glass copy of the words stop on each one */
   .theme-toggle:not(#x) { grid-template-columns: repeat(3, 1fr); width: calc(195 * var(--u)); }
@@ -2935,7 +2940,7 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
      light grays to #C5C5C5). Screens, the chat bubbles, the balls, and the selector keep their own colors. Runs again after clicks, for menus that open later. */
 (function () {
   var h = document.documentElement, B = '#0015ff', T = '#c5c5c5', W = '#ffffff', BAR = '#4552df';
-  var SKIP = '.saver, .moment, [role="img"], .scr, .hero-shot, .laptop, .tablet, .first-shot, figure, picture, video, canvas, img, .tb-scr, .chatter, .load-scene, .brand-mark, .pool-ball, .sp-ball, .pv, .stand, .theme-toggle';   /* the toggle has its own blue-mode colors in CSS (its colors are mid-fade when this runs) */
+  var SKIP = '.saver, .moment, [role="img"], .scr, .hero-shot, .laptop, .tablet, .first-shot, figure, picture, video, canvas, img, .tb-scr, .chatter, .load-scene, .brand-mark, .pool-ball, .sp-ball, .pv, .stand, .theme-toggle, .theme-btn, .burger';   /* the toggle has its own blue-mode colors in CSS (its colors are mid-fade when this runs) */
   var ATTRS = ['data-bz', 'data-bg', 'data-fg', 'data-bs', 'data-bc', 'data-fill', 'data-stroke'], VARS = ['--bz-bg', '--bz-fg', '--bz-bs', '--bz-bsh', '--bz-bc', '--bz-fill', '--bz-stroke'];
   function gray(c) { var v = (c.match(/[\d.]+/g) || []).map(Number); return v.length >= 3 && (v[3] === undefined || v[3] > .5) && Math.abs(v[0] - v[1]) < 12 && Math.abs(v[1] - v[2]) < 12 ? v[0] : -1; }
   function mark(freeze) {
