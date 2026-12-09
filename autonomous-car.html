@@ -864,6 +864,8 @@
     transition: opacity 80ms linear;   /* near-instant hand-off to the page */
   }
   .loader.done { opacity: 0; pointer-events: none; }
+  .loader:not(.done) ~ * { visibility: hidden; }
+  .loader:not(.drawn) .load-scene { visibility: hidden; }   /* phones painted the scene once before the script had sized and placed the balls: two small balls stacked mid-screen for a frame, then a jump (2026-12-08) */   /* while it's up, nothing after it can show (phones drew the header over it for a frame on page loads); plain CSS, so it holds from the first paint (2026-12-08) */
   .load-scene {
     position: absolute; left: 50%; top: calc(50% - 6.5px);
     width: 580px; height: 120px; margin: -40px 0 0 -290px;   /* (0, 0) of the drawing = contact point */
@@ -2041,6 +2043,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
       setTimeout(cleanup, 300);   // in case the fade never reports back
     }
     draw(0);
+    loader.classList.add('drawn');   // the balls show only once they're sized and placed
     requestAnimationFrame(frame);
   })();
 </script>
