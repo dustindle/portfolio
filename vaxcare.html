@@ -14,7 +14,7 @@
   })();
 </script>
 <script id="theme-boot">  /* color mode (dark / light): applied before the page paints, so nothing flashes */
-  (function () { try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'blue') { var h = document.documentElement; h.setAttribute('data-theme', t); if (t === 'light') h.classList.add('alt-theme'); } } catch (e) {} })();
+  (function () { try { localStorage.removeItem('theme'); var t = sessionStorage.getItem('theme');   /* kept for this visit only (refreshes and page changes); a new visit starts dark */ if (t === 'light' || t === 'blue') { var h = document.documentElement; h.setAttribute('data-theme', t); if (t === 'light') h.classList.add('alt-theme'); } } catch (e) {} })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3060,7 +3060,7 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
     function apply(t) {
       if (t === 'dark') { h.removeAttribute('data-theme'); h.classList.remove('alt-theme'); } else { h.setAttribute('data-theme', t); h.classList.toggle('alt-theme', t === 'light'); }   // blue builds on dark, so no alt-theme
       if (window.blueTheme) window.blueTheme(t);
-      try { localStorage.setItem('theme', t); } catch (e) {}
+      try { sessionStorage.setItem('theme', t); } catch (e) {}
       if (window.setFavicon) window.setFavicon(t);
     }
     document.querySelectorAll('.theme-toggle').forEach(function (g) {
