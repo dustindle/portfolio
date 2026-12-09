@@ -1865,7 +1865,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     let busy = false;
     const loadPool = () => new Promise(res => {
       if (window.Pool) return res();
-      const js = document.createElement('script'); js.src = 'assets/pool.js?v=34'; js.onload = res; document.head.appendChild(js);
+      const js = document.createElement('script'); js.src = 'assets/pool.js?v=35'; js.onload = res; document.head.appendChild(js);
     });
     const wait = ms => new Promise(r => setTimeout(r, ms));
     const YELLOW = '#ffbf00', RED = '#fa1d19';   // the game's ball colors

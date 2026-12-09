@@ -469,7 +469,7 @@
       ctx.globalAlpha = f || b === cue || b === eight ? 1 : fadeIn;
       if (!b.ring) {   // a thin black outline, as on the balls in the About page's intro, so touching balls stay apart
         const ow = innerWidth <= 900 ? 1 : Math.max(1.5, r * 2 * .012);   // phones: a thinner outline
-        ctx.strokeStyle = LT ? '#fff' : '#000'; ctx.lineWidth = ow; ctx.beginPath(); ctx.arc(x, y, r + ow / 2, 0, 7); ctx.stroke();
+        ctx.strokeStyle = '#000'; ctx.lineWidth = ow;   /* black in both themes (light mode was white, 2026-12-08) */ ctx.beginPath(); ctx.arc(x, y, r + ow / 2, 0, 7); ctx.stroke();
       }
       ctx.fillStyle = b.color; ctx.beginPath(); ctx.arc(x, y, b.ring ? r - Math.max(1, s) / 2 : r, 0, 7); ctx.fill();
       if (b.ring && !LT) { ctx.strokeStyle = LINE; ctx.lineWidth = Math.max(1, s); ctx.stroke(); }   // (light mode: no outline, black on white reads)
