@@ -337,7 +337,7 @@
      776px at its old fixed size) spans about 75% of the width. Every part (number, logo, gaps, title)
      grows together because they're all sized in --u here. */
   @media (min-width: 641px) {
-    .projects { --u: calc(75vw / 776); }
+    .projects { --u: calc(min(75vw, 1080px) / 776); }   /* grows with the window up to its 1440px size, then stops (wide monitors made the names huge, 2026-12-09) */
     .projects .title { font-size: calc(75.6 * var(--u)); }   /* words 10% smaller (84 -> 75.6); logos and gaps stay */
     .projects .num { font-size: calc(32.13 * var(--u)); }
   }
@@ -1099,6 +1099,20 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   html.page-in body::before { opacity: 0; visibility: hidden; transition: opacity 80ms linear, visibility 0s 80ms; }
   .page-cover.in { opacity: 1; visibility: visible; pointer-events: auto; }   /* on at once, fully opaque: during a fade the text showed through it (2026-12-09) */
 </style>
+<style id="wide-cap">  /* wide monitors (2026-12-09): the homepage headline keeps its 1440px line length instead of stretching across the screen */
+  @media (min-width: 1441px) { .hero h1:not(#x) { right: auto; max-width: calc(1368 * var(--u)); } }
+</style>
+<style id="home-cs">  /* homepage: View Case Studies under the headline (2026-12-09), the same pill as Book a Call */
+  .home-cs { margin: 0; }
+  .home-cs a { gap: 10px; padding-right: calc(22 * var(--u)); }
+  .home-cs svg { width: 17px; height: 13.722px; margin: -1.5px; flex: none; }   /* the Back button's arrow, turned to point right */
+  @media (min-width: 641px) {
+    .hero .home-cs { position: absolute; left: calc(36 * var(--u)); bottom: calc(36 * var(--u)); }
+    .hero h1:not(#x) { bottom: calc((91 + 72) * var(--u)); }   /* the headline moves up to make room: 36px clear above the button */
+  }
+  @media (min-width: 901px) { .hero h1:not(#x) { bottom: calc((24.74 + 72 + 72) * var(--u)); } }
+  @media (max-width: 640px) { .hero .home-cs { margin-top: 32px; } }
+</style>
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true">
@@ -1398,6 +1412,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   <h1 class="trim">I help teams build apps people actually use by figuring out what their users need. Oh, and I&nbsp;make things pretty too.</h1>
   -->
   <h1 class="trim"><span class="hl-first">Product designer</span> for teams, agencies, and freelancers who need extra hands for projects&#8288;—from research to final&nbsp;designs.</h1>
+  <p class="home-cs"><a href="case-studies.html" class="pill"><span class="trim">View Case Studies</span><svg viewBox="0 0 17 13.722" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.5l6 5.361-6 5.361M15.5 6.861h-14"/></svg></a></p>
 </main>
 
 <!-- Available for Projects removed 2026-12-04; it was:
@@ -1602,7 +1617,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     // that room so it never drops below what it needs. Under 254px ("Case Studies" +
     // "Close" + ✕) it shows just the ✕; at 780px and under it moves to its own row.
     const room = inner - used, full = 254;
-    const w = Math.max(room * 2 / 3, Math.min(room, full));
+    const w = Math.min(Math.max(room * 2 / 3, Math.min(room, full)), 492);   // no wider than at 1440px, so wide monitors don't stretch it (2026-12-09)
     toggle.style.width = w + 'px';
     toggle.classList.toggle('tight', w < full);
   }
@@ -1900,7 +1915,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     const avail = hero.clientHeight - parseFloat(getComputedStyle(h).bottom) - (headBottom + GAP);
     // wrapping changes as the size changes, so try every size from big to small and keep the first that fits
     let best = 40;
-    for (let f = 400; f >= 40; f--) {
+    for (let f = 400; f >= 40; f--) {   // the headline can't run wider than it does at 1440px (see the max-width rule)
       h.style.setProperty('font-size', f + 'px', 'important');
       if (h.offsetHeight <= avail && h.scrollWidth <= h.clientWidth + 1) { best = f; break; }
     }
@@ -1913,6 +1928,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
       const w = lineWidths(), sc = Math.min(...w) / Math.max(...w);
       if (sc > score + .005) { score = sc; pick = f; }
     }
+    pick = Math.min(pick, 122);   // and no bigger than its 1440px size (same line breaks), so wide monitors don't blow it up (2026-12-09)
     h.style.setProperty('font-size', pick + 'px', 'important');
     // one fixed stretch on every screen, unless that would push the top closer than TOP to the header
     const room = h.offsetTop + h.offsetHeight - (headBottom + TOP);

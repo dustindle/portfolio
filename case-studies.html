@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap">
-<title>Dustin Le—Product Designer</title>
+<title>Case Studies—Dustin Le</title>
 <link rel="icon" href="assets/favicon.svg?v=6" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png?v=5" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=5">
@@ -337,7 +337,7 @@
      776px at its old fixed size) spans about 75% of the width. Every part (number, logo, gaps, title)
      grows together because they're all sized in --u here. */
   @media (min-width: 641px) {
-    .projects { --u: calc(75vw / 776); }
+    .projects { --u: calc(min(75vw, 1080px) / 776); }   /* grows with the window up to its 1440px size, then stops (wide monitors made the names huge, 2026-12-09) */
     .projects .title { font-size: calc(75.6 * var(--u)); }   /* words 10% smaller (84 -> 75.6); logos and gaps stay */
     .projects .num { font-size: calc(32.13 * var(--u)); }
   }
@@ -1099,6 +1099,15 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   html.page-in body::before { opacity: 0; visibility: hidden; transition: opacity 80ms linear, visibility 0s 80ms; }
   .page-cover.in { opacity: 1; visibility: visible; pointer-events: auto; }   /* on at once, fully opaque: during a fade the text showed through it (2026-12-09) */
 </style>
+<style id="wide-cap">  /* wide monitors (2026-12-09): the homepage headline keeps its 1440px line length instead of stretching across the screen */
+  @media (min-width: 1441px) { .hero h1:not(#x) { right: auto; max-width: calc(1368 * var(--u)); } }
+</style>
+<style id="cs-list-page">  /* the Case Studies page (2026-12-09): the Case Studies menu, laid out as a page of its own, always open, no animation */
+  .page-list.dropdown:not(#x) { z-index: 1; clip-path: none; visibility: visible; transition: none; }
+  .page-list :is(.drop-head, .projects li) { opacity: 1 !important; transform: none !important; transition: none; }
+  .page-list .drop-count { margin: 0; font: inherit; font-weight: inherit; }
+  .menu-open .page-list { visibility: hidden; }   /* the real menu, opened over it, covers it fully */
+</style>
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true">
@@ -1393,11 +1402,16 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   <button class="burger" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu"><i></i><i></i><i></i></button>
 </header>
 
-<main class="hero">
-  <!-- Previous headline, saved in case it comes back:
-  <h1 class="trim">I help teams build apps people actually use by figuring out what their users need. Oh, and I&nbsp;make things pretty too.</h1>
-  -->
-  <h1 class="trim"><span class="hl-first">Product designer</span> for teams, agencies, and freelancers who need extra hands for projects&#8288;—from research to final&nbsp;designs.</h1>
+<main class="cs-list-page">
+<section class="dropdown page-list" aria-labelledby="cs-list-h">
+  <div class="drop-head"><h1 class="drop-count nav-text trim" id="cs-list-h">Case Studies</h1></div>
+  <ul class="projects">
+    <li style="--i:1"><a href="nike-ai-sales-tool.html"><span class="num trim">1</span><img class="logo" src="assets/cs/nike.svg" width="60" height="60" alt=""><span class="title trim">Nike AI Sales Tool</span></a></li>
+    <li style="--i:2"><a href="nike-product-alerts.html"><span class="num trim">2</span><img class="logo" src="assets/cs/nike.svg" width="60" height="60" alt=""><span class="title trim">Nike Product Alerts</span></a></li>
+    <li style="--i:3"><a href="vaxcare.html"><span class="num trim">3</span><img class="logo" src="assets/cs/vaxcare.svg" width="60" height="60" alt=""><span class="title trim">Vaccine Inventory</span></a></li>
+    <li style="--i:4"><a href="autonomous-car.html"><span class="num trim">4</span><img class="logo" src="assets/cs/vinfast-v.png" width="60" height="60" alt=""><span class="title trim">Autonomous Car</span></a></li>
+  </ul>
+</section>
 </main>
 
 <!-- Available for Projects removed 2026-12-04; it was:
@@ -1602,7 +1616,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     // that room so it never drops below what it needs. Under 254px ("Case Studies" +
     // "Close" + ✕) it shows just the ✕; at 780px and under it moves to its own row.
     const room = inner - used, full = 254;
-    const w = Math.max(room * 2 / 3, Math.min(room, full));
+    const w = Math.min(Math.max(room * 2 / 3, Math.min(room, full)), 492);   // no wider than at 1440px, so wide monitors don't stretch it (2026-12-09)
     toggle.style.width = w + 'px';
     toggle.classList.toggle('tight', w < full);
   }
@@ -1900,7 +1914,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     const avail = hero.clientHeight - parseFloat(getComputedStyle(h).bottom) - (headBottom + GAP);
     // wrapping changes as the size changes, so try every size from big to small and keep the first that fits
     let best = 40;
-    for (let f = 400; f >= 40; f--) {
+    for (let f = 400; f >= 40; f--) {   // the headline can't run wider than it does at 1440px (see the max-width rule)
       h.style.setProperty('font-size', f + 'px', 'important');
       if (h.offsetHeight <= avail && h.scrollWidth <= h.clientWidth + 1) { best = f; break; }
     }
@@ -1913,6 +1927,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
       const w = lineWidths(), sc = Math.min(...w) / Math.max(...w);
       if (sc > score + .005) { score = sc; pick = f; }
     }
+    pick = Math.min(pick, 132);   // and no bigger than about its 1440px size, so wide monitors don't blow it up (2026-12-09)
     h.style.setProperty('font-size', pick + 'px', 'important');
     // one fixed stretch on every screen, unless that would push the top closer than TOP to the header
     const room = h.offsetTop + h.offsetHeight - (headBottom + TOP);
@@ -2099,6 +2114,19 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
     setTimeout(function () { location.href = a.href; }, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cover-in')) + 30 || 630);
   });
   addEventListener('pageshow', function () { going = false; cover.classList.remove('in'); });   // back/forward from the cache: no cover left over
+})();
+</script>
+<script id="cs-list-page-js">  /* the page's list follows the menu's layout: "Case Studies" at the same spot, and on phones the same name size */
+(() => {
+  const menu = document.getElementById('cs-dropdown'), page = document.querySelector('.page-list'); if (!menu || !page) return;
+  const sync = () => {
+    const a = menu.querySelector('.drop-count'), b = page.querySelector('.drop-count');
+    if (a && b) b.style.left = a.style.left;
+    const la = menu.querySelector('.projects'), lb = page.querySelector('.projects');
+    const v = la.style.getPropertyValue('--pfs'); if (v) lb.style.setProperty('--pfs', v); else lb.style.removeProperty('--pfs');
+  };
+  new MutationObserver(sync).observe(menu, { subtree: true, attributes: true, attributeFilter: ['style'] });
+  sync(); addEventListener('resize', () => requestAnimationFrame(sync)); document.fonts && document.fonts.ready.then(sync);
 })();
 </script>
 </body>

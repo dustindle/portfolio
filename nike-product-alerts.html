@@ -309,7 +309,7 @@
      776px at its old fixed size) spans about 75% of the width. Every part (number, logo, gaps, title)
      grows together because they're all sized in --u here. */
   @media (min-width: 641px) {
-    .projects { --u: calc(75vw / 776); }
+    .projects { --u: calc(min(75vw, 1080px) / 776); }   /* grows with the window up to its 1440px size, then stops (wide monitors made the names huge, 2026-12-09) */
     .projects .title { font-size: calc(75.6 * var(--u)); }   /* words 10% smaller (84 -> 75.6); logos and gaps stay */
     .projects .num { font-size: calc(32.13 * var(--u)); }
   }
@@ -2620,7 +2620,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     // that room so it never drops below what it needs. Under 254px ("Case Studies" +
     // "Close" + ✕) it shows just the ✕; at 780px and under it moves to its own row.
     const room = inner - used, full = 254;
-    const w = Math.max(room * 2 / 3, Math.min(room, full));
+    const w = Math.min(Math.max(room * 2 / 3, Math.min(room, full)), 492);   // no wider than at 1440px, so wide monitors don't stretch it (2026-12-09)
     toggle.style.width = w + 'px';
     toggle.classList.toggle('tight', w < full);
   }
