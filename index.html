@@ -1107,11 +1107,9 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   .home-cs a { gap: 10px; padding-right: calc(22 * var(--u)); }
   .home-cs svg { width: 17px; height: 13.722px; margin: -1.5px; flex: none; }   /* the Back button's arrow, turned to point right */
   @media (min-width: 641px) {
-    .hero .home-cs { position: absolute; left: calc(36 * var(--u)); bottom: calc(36 * var(--u)); }
-    .hero h1:not(#x) { bottom: calc((91 + 72) * var(--u)); }   /* the headline moves up to make room: 36px clear above the button */
+    .hero .home-cs { position: absolute; left: calc(36 * var(--u)); bottom: var(--cs-btn-b, 50%); }   /* above the headline (2026-12-09); the script below sets the spot */
   }
-  @media (min-width: 901px) { .hero h1:not(#x) { bottom: calc((24.74 + 72 + 72) * var(--u)); } }
-  @media (max-width: 640px) { .hero .home-cs { margin-top: 32px; } }
+  @media (max-width: 640px) { .hero .home-cs { margin-top: 32px; } .home-cs a.pill { display: flex; width: 100%; padding-top: calc(14 * var(--u)); padding-bottom: calc(14 * var(--u)); } }   /* phones: full width */
 </style>
 </head>
 <body>
@@ -2115,6 +2113,18 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
     setTimeout(function () { location.href = a.href; }, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cover-in')) + 30 || 630);
   });
   addEventListener('pageshow', function () { going = false; cover.classList.remove('in'); });   // back/forward from the cache: no cover left over
+})();
+</script>
+<script id="home-cs-js">  /* desktop: View Case Studies sits 36px above the headline's first line, wherever the headline lands */
+(() => {
+  const h = document.querySelector('.hero h1'), b = document.querySelector('.home-cs'), hero = document.querySelector('.hero'); if (!h || !b) return;
+  const place = () => {
+    if (innerWidth <= 640) { b.style.removeProperty('--cs-btn-b'); return; }
+    const top = h.getBoundingClientRect().top - hero.getBoundingClientRect().top;
+    b.style.setProperty('--cs-btn-b', (hero.clientHeight - top + parseFloat(getComputedStyle(hero).paddingLeft))   /* the same 36px as the side margin */ + 'px');
+  };
+  place(); addEventListener('resize', () => requestAnimationFrame(place)); document.fonts && document.fonts.ready.then(place);
+  new ResizeObserver(place).observe(h); new MutationObserver(place).observe(h, { attributes: true, attributeFilter: ['style'] });
 })();
 </script>
 </body>
