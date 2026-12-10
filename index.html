@@ -1111,6 +1111,9 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   }
   @media (max-width: 640px) { .hero .home-cs { margin-top: 32px; } .home-cs a.pill { display: flex; width: 100%; padding-top: calc(14 * var(--u)); padding-bottom: calc(14 * var(--u)); } }   /* phones: full width */
 </style>
+<style id="menu-head-on-back">  /* Case Studies menu, desktop: "4 Projects" sits where the Back link sits on the case study pages, and the list moves up with it (2026-12-09) */
+  @media (min-width: 901px) { #cs-dropdown :is(.drop-count, .projects) { translate: 0 var(--menu-dy, 0px); } }
+</style>
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true">
@@ -1786,7 +1789,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   // Driven by the Web Animations API so the start state can never be skipped,
   // and held until the window is actually in front so you don't miss it.
   (() => {
-    const els = [...document.querySelectorAll('.header, .back, .cs-nav, .hero h1, .ov > *, .cs > .at:not(.ov), .home-foot')];
+    const els = [...document.querySelectorAll('.header, .back, .cs-nav, .hero h1, .home-cs, .ov > *, .cs > .at:not(.ov), .home-foot')];   // .home-cs: View Case Studies floats in with the headline (2026-12-09)
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window) || !els.length) return;
     const hasLoader = !!document.getElementById('loader');
     els.forEach(el => el.classList.add('rise'));
@@ -1794,7 +1797,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     const u = () => 1;
     function play(el, delay) {
       const opts = { delay, fill: 'both' };
-      const k = el.matches('.hero h1') ? 1.25 : 1;   // homepage text floats in 25% slower
+      const k = el.matches('.hero h1, .home-cs') ? 1.25 : 1;   // homepage text floats in 25% slower
       const fadeOnly = el.matches('.header, .back, .cs-nav, .home-foot');   // navigation + bottom row fade, content floats
       const a = el.animate(fadeOnly ? [{ translate: '0 0' }, { translate: '0 0' }] : [{ translate: `0 ${-60 * u()}px` }, { translate: '0 0' }],
                            { ...opts, duration: 1900 * k, easing: 'cubic-bezier(.19, 1, .22, 1)' });
@@ -1816,7 +1819,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
       // fixed pieces (header, nav, bottom row) are always on screen: play them right away.
       // The bottom row sits inside the observer's bottom margin, so it would never trigger.
       els.forEach(el => {
-        if (getComputedStyle(el).position === 'fixed') play(el, firstDelay.get(el) ?? 0);
+        if (getComputedStyle(el).position === 'fixed' || el.matches('.home-cs')) play(el, firstDelay.get(el) ?? 0);   // the homepage button sits low on phones, inside the observer's bottom margin
         else io.observe(el);
       });
     }
@@ -2125,6 +2128,21 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
   };
   place(); addEventListener('resize', () => requestAnimationFrame(place)); document.fonts && document.fonts.ready.then(place);
   new ResizeObserver(place).observe(h); new MutationObserver(place).observe(h, { attributes: true, attributeFilter: ['style'] });
+})();
+</script>
+<script id="menu-head-on-back-js">  /* desktop: Back's spot is 107px down, lower under the two-row header (901-1060px) */
+(() => {
+  const drop = document.getElementById('cs-dropdown'); if (!drop) return;
+  const head = drop.querySelector('.drop-head'), c = drop.querySelector('.drop-count'); if (!head || !c) return;
+  const place = () => {
+    if (innerWidth <= 900) { drop.style.removeProperty('--menu-dy'); return; }
+    const hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head-h')) || 75;
+    const target = innerWidth <= 1060 ? 107 + hh - 75 : 107;
+    const top = drop.getBoundingClientRect().top + head.offsetTop + c.offsetTop;   // offsets ignore the closed menu's drop-in shift
+    drop.style.setProperty('--menu-dy', (target - top) + 'px');
+  };
+  place(); addEventListener('resize', () => requestAnimationFrame(place)); document.fonts && document.fonts.ready.then(place);
+  new MutationObserver(() => requestAnimationFrame(place)).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'class'] });
 })();
 </script>
 </body>

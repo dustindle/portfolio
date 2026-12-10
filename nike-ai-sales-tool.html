@@ -2238,6 +2238,9 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   html.page-in body::before { opacity: 0; visibility: hidden; transition: opacity 80ms linear, visibility 0s 80ms; }
   .page-cover.in { opacity: 1; visibility: visible; pointer-events: auto; }   /* on at once, fully opaque: during a fade the text showed through it (2026-12-09) */
 </style>
+<style id="menu-head-on-back">  /* Case Studies menu, desktop: "4 Projects" sits where the Back link sits on the case study pages, and the list moves up with it (2026-12-09) */
+  @media (min-width: 901px) { #cs-dropdown :is(.drop-count, .projects) { translate: 0 var(--menu-dy, 0px); } }
+</style>
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true">
@@ -4469,6 +4472,21 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
     setTimeout(function () { location.href = a.href; }, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cover-in')) + 30 || 630);
   });
   addEventListener('pageshow', function () { going = false; cover.classList.remove('in'); });   // back/forward from the cache: no cover left over
+})();
+</script>
+<script id="menu-head-on-back-js">  /* desktop: Back's spot is 107px down, lower under the two-row header (901-1060px) */
+(() => {
+  const drop = document.getElementById('cs-dropdown'); if (!drop) return;
+  const head = drop.querySelector('.drop-head'), c = drop.querySelector('.drop-count'); if (!head || !c) return;
+  const place = () => {
+    if (innerWidth <= 900) { drop.style.removeProperty('--menu-dy'); return; }
+    const hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head-h')) || 75;
+    const target = innerWidth <= 1060 ? 107 + hh - 75 : 107;
+    const top = drop.getBoundingClientRect().top + head.offsetTop + c.offsetTop;   // offsets ignore the closed menu's drop-in shift
+    drop.style.setProperty('--menu-dy', (target - top) + 'px');
+  };
+  place(); addEventListener('resize', () => requestAnimationFrame(place)); document.fonts && document.fonts.ready.then(place);
+  new MutationObserver(() => requestAnimationFrame(place)).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'class'] });
 })();
 </script>
 </body>

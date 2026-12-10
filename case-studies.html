@@ -1102,11 +1102,28 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 <style id="wide-cap">  /* wide monitors (2026-12-09): the homepage headline keeps its 1440px line length instead of stretching across the screen */
   @media (min-width: 1441px) { .hero h1:not(#x) { right: auto; max-width: calc(1368 * var(--u)); } }
 </style>
-<style id="cs-list-page">  /* the Case Studies page (2026-12-09): the Case Studies menu, laid out as a page of its own, always open, no animation */
+<style id="cs-list-page">  /* the Case Studies page (2026-12-09): the Case Studies menu's list as a page of its own, always open, no animation, with Back */
   .page-list.dropdown:not(#x) { z-index: 1; clip-path: none; visibility: visible; transition: none; }
   .page-list :is(.drop-head, .projects li) { opacity: 1 !important; transform: none !important; transition: none; }
-  .page-list .drop-count { margin: 0; font: inherit; font-weight: inherit; }
+  .page-list .drop-head:not(#x) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* no visible title (it stays for screen readers) */
   .menu-open .page-list { visibility: hidden; }   /* the real menu, opened over it, covers it fully */
+  /* Back, as on the case study pages; the list sits where it does in the menu, under it */
+  .back { position: fixed; z-index: 5; left: 36px; top: 107px; display: flex; align-items: center; gap: 12px; }
+  .back svg { width: 17px; height: 13.722px; margin: -1.5px; flex: none; }
+  .back:hover { color: var(--white); }
+  @media (min-width: 901px) and (max-width: 1060px) {
+    .back:not(#x) { top: calc(107px + var(--head-h) * 1px - 75px); }   /* two-row header here: Back starts lower, as on the case study pages */
+  }
+  @media (max-width: 900px) {
+    html .back:not(#x) { position: absolute; left: 16px; top: calc(var(--head-h) * 1px + 28px); }
+    html .back:not(#x) svg { margin-left: -.5px; }
+  }
+  @media (max-width: 640px) {
+    .page-list .projects:not(#x) { top: calc(28px + 14px + 32px); }   /* phones: 32px under Back */
+  }
+</style>
+<style id="menu-head-on-back">  /* Case Studies menu, desktop: "4 Projects" sits where the Back link sits on the case study pages, and the list moves up with it (2026-12-09) */
+  @media (min-width: 901px) { #cs-dropdown :is(.drop-count, .projects), .page-list .projects { translate: 0 var(--menu-dy, 0px); } }
 </style>
 </head>
 <body>
@@ -1403,6 +1420,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 </header>
 
 <main class="cs-list-page">
+<a href="./" class="back nav-text"><svg viewBox="0 0 17 13.722" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 1.5 1.5 6.861l6 5.361M1.5 6.861h14"/></svg><span class="trim">Back</span></a>
 <section class="dropdown page-list" aria-labelledby="cs-list-h">
   <div class="drop-head"><h1 class="drop-count nav-text trim" id="cs-list-h">Case Studies</h1></div>
   <ul class="projects">
@@ -2121,12 +2139,27 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
   const menu = document.getElementById('cs-dropdown'), page = document.querySelector('.page-list'); if (!menu || !page) return;
   const sync = () => {
     const a = menu.querySelector('.drop-count'), b = page.querySelector('.drop-count');
-    if (a && b) b.style.left = a.style.left;
     const la = menu.querySelector('.projects'), lb = page.querySelector('.projects');
     const v = la.style.getPropertyValue('--pfs'); if (v) lb.style.setProperty('--pfs', v); else lb.style.removeProperty('--pfs');
   };
   new MutationObserver(sync).observe(menu, { subtree: true, attributes: true, attributeFilter: ['style'] });
   sync(); addEventListener('resize', () => requestAnimationFrame(sync)); document.fonts && document.fonts.ready.then(sync);
+})();
+</script>
+<script id="menu-head-on-back-js">  /* desktop: Back's spot is 107px down, lower under the two-row header (901-1060px) */
+(() => {
+  const drop = document.getElementById('cs-dropdown'); if (!drop) return;
+  const head = drop.querySelector('.drop-head'), c = drop.querySelector('.drop-count'); if (!head || !c) return;
+  const place = () => {
+    if (innerWidth <= 900) { drop.style.removeProperty('--menu-dy'); const pl = document.querySelector('.page-list'); pl && pl.style.removeProperty('--menu-dy'); return; }
+    const hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head-h')) || 75;
+    const target = innerWidth <= 1060 ? 107 + hh - 75 : 107;
+    const top = drop.getBoundingClientRect().top + head.offsetTop + c.offsetTop;   // offsets ignore the closed menu's drop-in shift
+    drop.style.setProperty('--menu-dy', (target - top) + 'px');
+    const pl = document.querySelector('.page-list'); if (pl) pl.style.setProperty('--menu-dy', (target - top) + 'px');   // this page's list moves up with the menu's, so the two match
+  };
+  place(); addEventListener('resize', () => requestAnimationFrame(place)); document.fonts && document.fonts.ready.then(place);
+  new MutationObserver(() => requestAnimationFrame(place)).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'class'] });
 })();
 </script>
 </body>
