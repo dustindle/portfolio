@@ -3510,5 +3510,21 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
   new MutationObserver(() => requestAnimationFrame(place)).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'class'] });
 })();
 </script>
+<script id="back-previous">
+  // Back (2026-12-09): returns to the page they came from on this site, scrolled where they left it
+  // (Case Studies, About, another case study, the homepage). Someone who landed here first, from a
+  // shared link or a new tab, has nothing on the site to go back to, so it takes them home (its href).
+  (function () {
+    const back = document.querySelector('a.back');
+    if (!back) return;
+    let fromSite = false;
+    try { fromSite = !!document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1; } catch (e) {}
+    back.addEventListener('click', e => {
+      if (!fromSite || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      history.back();
+    });
+  })();
+</script>
 </body>
 </html>
