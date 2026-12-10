@@ -1108,6 +1108,12 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   html .page-list .projects li:not(.rise):not(#x), html .page-list .drop-head:not(#x) { opacity: 1; }   /* shown, except while waiting to float in */
   .page-list .drop-head:not(#x) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* no visible title (it stays for screen readers) */
   .menu-open .page-list { visibility: hidden; }   /* the real menu, opened over it, covers it fully */
+  /* phones: Open Full Case Study at the bottom, the same button as in the menu (2026-12-09); desktop doesn't show it */
+  .page-list .page-pdf:not(#x) { display: none; }
+  @media (max-width: 640px) {
+    .page-list .page-pdf:not(#x) { display: flex; transform: none !important; transition: none; }
+    html .page-list .page-pdf:not(.rise):not(#x) { opacity: 1; }
+  }
   /* Back, as on the case study pages; the list sits where it does in the menu, under it */
   .back { position: fixed; z-index: 5; left: 36px; top: 107px; display: flex; align-items: center; gap: 12px; }
   .back svg { width: 17px; height: 13.722px; margin: -1.5px; flex: none; }
@@ -1125,6 +1131,12 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 </style>
 <style id="menu-head-on-back">  /* Case Studies menu, desktop: "4 Projects" sits where the Back link sits on the case study pages, and the list moves up with it (2026-12-09) */
   @media (min-width: 901px) { #cs-dropdown :is(.drop-count, .projects), .page-list .projects { translate: 0 var(--menu-dy, 0px); } }
+  /* phones and narrow windows: "4 Projects" shows too, where Back sits (28px under the header, 16px in), and the list starts 32px under it, as on the Case Studies page (2026-12-09) */
+  @media (max-width: 900px) {
+    html #cs-dropdown .drop-head:not(#x) { top: 28px; padding-left: 16px; }
+    html #cs-dropdown .drop-count:not(#x) { display: block; left: 16px !important; top: 0; }
+  }
+  @media (max-width: 640px) { html #cs-dropdown .projects:not(#x) { top: calc(28px + 14px + 32px); } }
 </style>
 </head>
 <body>
@@ -1430,6 +1442,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     <li style="--i:3"><a href="vaxcare.html"><span class="num trim">3</span><img class="logo" src="assets/cs/vaxcare.svg" width="60" height="60" alt=""><span class="title trim">Vaccine Inventory</span></a></li>
     <li style="--i:4"><a href="autonomous-car.html"><span class="num trim">4</span><img class="logo" src="assets/cs/vinfast-v.png" width="60" height="60" alt=""><span class="title trim">Autonomous Car</span></a></li>
   </ul>
+  <a href="https://www.figma.com/proto/cVTmYfsqP8PnJpbdLNpRU0/Dustin-Le---Sr.-Product-Design-Portfolio?node-id=90-15&amp;scaling=scale-down&amp;content-scaling=fixed&amp;hide-ui=1" target="_blank" rel="noopener" class="pdf nav-text page-pdf"><svg class="dl-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg><span class="trim">Open Full Case Study</span></a>
 </section>
 </main>
 
@@ -1806,7 +1819,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   // Driven by the Web Animations API so the start state can never be skipped,
   // and held until the window is actually in front so you don't miss it.
   (() => {
-    const els = [...document.querySelectorAll('.header, .back, .cs-nav, .hero h1, .page-list .projects li, .ov > *, .cs > .at:not(.ov), .home-foot')];   // the project rows float in one after another, like the other pages' text (2026-12-09)
+    const els = [...document.querySelectorAll('.header, .back, .cs-nav, .hero h1, .page-list .projects li, .page-pdf, .ov > *, .cs > .at:not(.ov), .home-foot')];   // the project rows float in one after another, like the other pages' text (2026-12-09)
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window) || !els.length) return;
     const hasLoader = !!document.getElementById('loader');
     els.forEach(el => el.classList.add('rise'));
