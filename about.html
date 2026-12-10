@@ -1512,12 +1512,19 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
       setTimeout(cleanup, 300);   // in case the fade never reports back
     }
     draw(0);
-    // Only when the page is really loading (2026-12-09): a page that's ready within 400ms (cached, fast connection)
+    // Otherwise only when the page is really loading (2026-12-09): a page that's ready within 400ms (cached, fast connection)
     // skips the shot and simply appears; past that, the balls show and the shot plays as before.
     const GRACE = 400, t0 = performance.now();
     const go = () => { loader.classList.add('drawn'); requestAnimationFrame(frame); };   // the balls show only once they're sized and placed
+    // The first page of a visit, and any refresh, always plays the shot (2026-12-09); after that, pages only show it if they're slow
+    let first = false;
+    try {
+      const nav = performance.getEntriesByType('navigation')[0];
+      first = !sessionStorage.getItem('loader-seen') || (nav && nav.type === 'reload');
+      sessionStorage.setItem('loader-seen', '1');
+    } catch (e) {}
     (function wait() {
-      if (demo) return go();
+      if (demo || first) return go();
       if (ready) return reveal();
       if (performance.now() - t0 >= GRACE) return go();
       requestAnimationFrame(wait);
