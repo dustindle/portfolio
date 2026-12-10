@@ -2494,8 +2494,16 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
       setTimeout(cleanup, 300);   // in case the fade never reports back
     }
     draw(0);
-    loader.classList.add('drawn');   // the balls show only once they're sized and placed
-    requestAnimationFrame(frame);
+    // Only when the page is really loading (2026-12-09): a page that's ready within 400ms (cached, fast connection)
+    // skips the shot and simply appears; past that, the balls show and the shot plays as before.
+    const GRACE = 400, t0 = performance.now();
+    const go = () => { loader.classList.add('drawn'); requestAnimationFrame(frame); };   // the balls show only once they're sized and placed
+    (function wait() {
+      if (demo) return go();
+      if (ready) return reveal();
+      if (performance.now() - t0 >= GRACE) return go();
+      requestAnimationFrame(wait);
+    })();
   })();
 </script>
 
