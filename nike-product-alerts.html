@@ -127,7 +127,8 @@
     color: var(--gray); white-space: nowrap; transition: color .2s;
   }
   /* logo (Figma 1000:2024): 22px white ball with a tilted red oval, 12px before "Dustin Le" */
-  .brand { display: inline-flex; align-items: center; gap: calc(8 * var(--u)); }   /* ball to "Dustin Le" (was 12; tightened 2026-12-07) */
+  .brand { display: inline-flex; align-items: center; gap: calc(12 * var(--u)); }   /* 2026-12-09: 8 felt cramped */
+  @media (min-width: 641px) { .brand { gap: calc(14 * var(--u)); } }   /* ball to "Dustin Le" (was 12; tightened 2026-12-07) */
   .brand-mark { width: calc(30.78 * var(--u)); height: calc(30.78 * var(--u)); flex: none; display: block; }   /* phones: as tall as the LinkedIn box (30px - 5%) */
   @media (min-width: 641px) { .brand-mark { width: calc(32.79 * var(--u)); height: calc(32.79 * var(--u)); } }   /* desktop: 20% bigger again */
   /* hovering Dustin Le or the ball rocks the cue ball slightly in place */
@@ -1849,6 +1850,18 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   }
   @media (max-width: 640px) { html #cs-dropdown .projects:not(#x) { top: calc(28px + 14px + 32px); } }
 </style>
+<style id="center-wide">  /* very wide screens (2026-12-09): up to 2100px the site stretches as it always has (MacBooks included);
+     past that it stays 2100px wide and sits centered, like YouTube. --g is the empty space on each side;
+     positioned pieces move in by it with margins (which add to their left/right) */
+  @media (min-width: 2101px) {
+    :root { --g: calc((100vw - 2100px) / 2); --col: calc(2100px - var(--cs-left, 442px) - 48px); }   /* --col: the case study column as at 2100 */
+    html:not(#x) .header { padding-left: calc(36px + var(--g)); padding-right: calc(36px + var(--g)); }   /* nav items sit in the column too (the bar's background still spans the window) */
+    html:not(#x) :is(.back, .cs-nav, .nav-cs, .hero h1, .hero .home-cs, .home-foot, #cs-dropdown .pdf, .page-list .page-pdf) { margin-left: var(--g); }
+    html:not(#x) :is(.dropdown .drop-head, .dropdown .projects) { margin-left: var(--g); margin-right: var(--g); }
+    html:not(#x) main.about { margin-left: var(--g); margin-right: var(--g); }
+    html:not(#x) main.cs { margin-left: calc(var(--g) / 1.458333); margin-right: calc(var(--g) / 1.458333); }   /* main.cs is zoomed by 2100/1440, which scales its margins too */
+  }
+</style>
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true">
@@ -2590,7 +2603,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   // Wider than 1440: the whole right column (gap, text, screens) scales up with the window,
   // laid out exactly as at 1440, instead of leaving the extra room empty.
   const csMain = document.querySelector('main.cs');
-  const scaleCol = () => { const w = document.documentElement.clientWidth; if (csMain) csMain.style.zoom = w > 1440 ? w / 1440 : ''; };
+  const scaleCol = () => { const w = document.documentElement.clientWidth; if (csMain) csMain.style.zoom = w > 1440 ? Math.min(w, 2100) / 1440 : '';   /* scales up to 2100, then stays put and centers (center-wide) */ };
   scaleCol(); addEventListener('resize', scaleCol);
   const col = document.querySelector('.cs > *');
   const placeLine = () => col && document.documentElement.style.setProperty('--line-left', Math.max(0, col.getBoundingClientRect().left - 12 - 84) + 'px');
