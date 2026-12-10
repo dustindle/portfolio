@@ -1371,7 +1371,7 @@ a.ext:hover, a.ext:focus-visible, a.nav-text:hover, .icon:hover { color: #999 !i
 <style id="phone-ov-bar">  /* phones: meta values only (no labels), and a bar under View Full Case Study with the usual 60px above and below */
   @media (max-width: 640px) {
     main.cs .meta dt { display: none; }
-    main.cs .ov .meta { padding-top: 16px; }   /* meta line 16px further from the title (padding, since the title's stretch margin swallows a bigger margin) */
+    main.cs .ov .meta { padding-top: 0; }   /* title to meta the same 32px as meta to View Full Case Study (2026-12-09; was 16px more) */   /* meta line 16px further from the title (padding, since the title's stretch margin swallows a bigger margin) */
     main.cs .ov::after { content: ""; display: block; height: 1.5px; background: #1c1c1c; border-radius: 99px; margin-top: 36px; }   /* button to bar (was 60px) */
     main.cs > .ov + * { margin-top: 60px !important; }
   }
