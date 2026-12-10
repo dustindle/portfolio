@@ -1104,7 +1104,8 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 </style>
 <style id="cs-list-page">  /* the Case Studies page (2026-12-09): the Case Studies menu's list as a page of its own, always open, no animation, with Back */
   .page-list.dropdown:not(#x) { z-index: 1; clip-path: none; visibility: visible; transition: none; }
-  .page-list :is(.drop-head, .projects li) { opacity: 1 !important; transform: none !important; transition: none; }
+  .page-list :is(.drop-head, .projects li) { transform: none !important; transition: none; }
+  html .page-list .projects li:not(.rise):not(#x), html .page-list .drop-head:not(#x) { opacity: 1; }   /* shown, except while waiting to float in */
   .page-list .drop-head:not(#x) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* no visible title (it stays for screen readers) */
   .menu-open .page-list { visibility: hidden; }   /* the real menu, opened over it, covers it fully */
   /* Back, as on the case study pages; the list sits where it does in the menu, under it */
@@ -1805,7 +1806,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   // Driven by the Web Animations API so the start state can never be skipped,
   // and held until the window is actually in front so you don't miss it.
   (() => {
-    const els = [...document.querySelectorAll('.header, .back, .cs-nav, .hero h1, .ov > *, .cs > .at:not(.ov), .home-foot')];
+    const els = [...document.querySelectorAll('.header, .back, .cs-nav, .hero h1, .page-list .projects li, .ov > *, .cs > .at:not(.ov), .home-foot')];   // the project rows float in one after another, like the other pages' text (2026-12-09)
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window) || !els.length) return;
     const hasLoader = !!document.getElementById('loader');
     els.forEach(el => el.classList.add('rise'));
