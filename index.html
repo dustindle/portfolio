@@ -1103,15 +1103,6 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 <style id="wide-cap">  /* wide monitors (2026-12-09): the homepage headline keeps its 1440px line length instead of stretching across the screen */
   @media (min-width: 1441px) { .hero h1:not(#x) { right: auto; max-width: calc(1368 * var(--u)); } }
 </style>
-<style id="home-cs">  /* homepage: View Case Studies under the headline (2026-12-09), the same pill as Book a Call */
-  .home-cs { margin: 0; }
-  .home-cs a { gap: 10px; padding-right: calc(22 * var(--u)); }
-  .home-cs svg { width: 17px; height: 13.722px; margin: -1.5px; flex: none; }   /* the Back button's arrow, turned to point right */
-  @media (min-width: 641px) {
-    .hero .home-cs { position: absolute; left: calc(36 * var(--u)); bottom: var(--cs-btn-b, 50%); }   /* above the headline (2026-12-09); the script below sets the spot */
-  }
-  @media (max-width: 640px) { .hero .home-cs { margin-top: 32px; } .home-cs a.pill { display: flex; width: 100%; padding-top: calc(14 * var(--u)); padding-bottom: calc(14 * var(--u)); } }   /* phones: full width */
-</style>
 <style id="menu-head-on-back">  /* Case Studies menu, desktop: "4 Projects" sits where the Back link sits on the case study pages, and the list moves up with it (2026-12-09) */
   @media (min-width: 901px) { #cs-dropdown :is(.drop-count, .projects) { translate: 0 var(--menu-dy, 0px); } }
   /* phones and narrow windows: "4 Projects" shows too, where Back sits (28px under the header, 16px in), and the list starts 32px under it, as on the Case Studies page (2026-12-09) */
@@ -1439,7 +1430,6 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   <h1 class="trim">I help teams build apps people actually use by figuring out what their users need. Oh, and I&nbsp;make things pretty too.</h1>
   -->
   <h1 class="trim"><span class="hl-first">Product designer</span> for teams, agencies, and freelancers who need extra hands for projects&#8288;—from research to final&nbsp;designs.</h1>
-  <p class="home-cs"><a href="case-studies.html" class="pill"><span class="trim">View Case Studies</span><svg viewBox="0 0 17 13.722" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.5l6 5.361-6 5.361M15.5 6.861h-14"/></svg></a></p>
 </main>
 
 <!-- Available for Projects removed 2026-12-04; it was:
@@ -2142,18 +2132,6 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
     setTimeout(function () { location.href = a.href; }, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cover-in')) + 30 || 630);
   });
   addEventListener('pageshow', function () { going = false; cover.classList.remove('in'); });   // back/forward from the cache: no cover left over
-})();
-</script>
-<script id="home-cs-js">  /* desktop: View Case Studies sits 36px above the headline's first line, wherever the headline lands */
-(() => {
-  const h = document.querySelector('.hero h1'), b = document.querySelector('.home-cs'), hero = document.querySelector('.hero'); if (!h || !b) return;
-  const place = () => {
-    if (innerWidth <= 640) { b.style.removeProperty('--cs-btn-b'); return; }
-    const top = h.getBoundingClientRect().top - hero.getBoundingClientRect().top;
-    b.style.setProperty('--cs-btn-b', (hero.clientHeight - top + parseFloat(getComputedStyle(hero).paddingLeft))   /* the same 36px as the side margin */ + 'px');
-  };
-  place(); addEventListener('resize', () => requestAnimationFrame(place)); document.fonts && document.fonts.ready.then(place);
-  new ResizeObserver(place).observe(h); new MutationObserver(place).observe(h, { attributes: true, attributeFilter: ['style'] });
 })();
 </script>
 <script id="menu-head-on-back-js">  /* desktop: Back's spot is 107px down, lower under the two-row header (901-1060px) */
