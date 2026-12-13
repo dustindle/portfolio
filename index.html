@@ -109,7 +109,7 @@
   }
   /* Case Studies pill: 2/3 of the room left after the two groups (width set in JS),
      against the right margin; the About → email group centres between its neighbours. */
-  @media (min-width: 1061px) {
+  @media (min-width: 881px) {
     .header .toggle { flex: none; }
     .header .group-right { margin-inline: auto; }
   }
@@ -473,7 +473,7 @@
      right, with About last; the Case Studies pill gets the second row. The menu sheet
      and its bar start below that taller header. The headline rests at the bottom,
      36px above the "Available for Projects" row. */
-  @media (max-width: 1060px) {   /* below 781px the Case Studies pill can't shrink any more, so it takes its own row */
+  @media (max-width: 880px) {   /* below 881px "Case Studies" no longer fits on the top row, so it moves down beside Book a Call */
     :root { --head-h: 117; }
     .header { flex-wrap: wrap; row-gap: 16px; }   /* Case Studies sits 16px under the top row */
     .header .group-left { order: 1; }
@@ -880,7 +880,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   html.burger-mode .nav-sheet li:has(> :is(a[href="about.html"], a[href="/about"])),   /* /about: the live site rewrites links to clean addresses (2026-12-08) */
   html.burger-mode:not(.tt-menu) .nav-sheet li:has(> .theme-toggle) { display: none; }
   /* 901-1060px: the header has two rows here now, so the case study Back link and section nav start lower to clear it */
-  @media (min-width: 901px) and (max-width: 1060px) {
+  @media (min-width: 901px) and (max-width: 880px) {
     .back { top: calc(107px + var(--head-h) * 1px - 75px); }
     .cs-nav { top: calc(152.14px + var(--head-h) * 1px - 75px); }
   }
@@ -1692,10 +1692,20 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   // Case Studies pill width: 2/3 of what it would fill if it took all the spare room
   const header = document.querySelector('.header');
   function sizePill() {
-    if (innerWidth <= 1060) { toggle.style.width = ''; toggle.classList.remove('tight'); return; }
+    if (innerWidth <= 880) { toggle.style.width = ''; toggle.classList.remove('tight'); const g0 = header.querySelector(':scope > .theme-menu, .group-right > .theme-menu'); if (g0) g0.style.marginLeft = ''; return; }
     const cs = getComputedStyle(header);
     const inner = header.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    const used = document.querySelector('.group-left').offsetWidth + document.querySelector('.group-right').offsetWidth + 2 * parseFloat(cs.columnGap);
+    // the settings icon rides just right of the pill (15.3px), so it takes room too; when it's tight the gaps
+    // between the groups close up (from 60px down to 24px) before "Case Studies" would stop fitting
+    const gear = header.querySelector(':scope > .theme-menu');
+    header.style.columnGap = ''; if (gear) gear.style.marginLeft = '';
+    const GAP = parseFloat(getComputedStyle(header).columnGap), MIN = 200, gw = gear ? gear.offsetWidth + 15.3 : 0;
+    const base = document.querySelector('.group-left').offsetWidth + document.querySelector('.group-right').offsetWidth + gw;
+    let gap = GAP;
+    if (inner - base - 2 * gap < MIN) gap = Math.max(24, (inner - base - MIN) / 2);
+    if (gap !== GAP) header.style.columnGap = gap + 'px';
+    if (gear) gear.style.marginLeft = (15.3 - gap) + 'px';   // always 15.3px right of the pill, whatever the gap
+    const used = base + 2 * gap;
     // 2/3 of the spare room, as on wide screens; as the window narrows it takes more of
     // that room so it never drops below what it needs. Under 254px ("Case Studies" +
     // "Close" + ✕) it shows just the ✕; at 780px and under it moves to its own row.
@@ -1714,7 +1724,8 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     const setIcons = s => icons.forEach(i => { if (s === 1) { i.style.removeProperty('--icon-u'); i.style.removeProperty('--u'); return; }
       i.style.setProperty('--icon-u', .855 * s + 'px'); if (!i.matches('.icon-li, .icon-ig, .icon-mail')) i.style.setProperty('--u', .855 * s + 'px'); });
     r.classList.remove('burger-mode', 'call-row'); mark.style.width = mark.style.height = ''; document.querySelector('.group-right').style.gap = ''; header.style.columnGap = ''; toggle.style.marginLeft = ''; document.querySelector('.brand').style.columnGap = ''; setIcons(1);
-    if (innerWidth <= 1060) {
+    if (innerWidth <= 880) {
+      r.classList.add('call-row');   // two rows: Book a Call moves down beside Case Studies
       const cs = getComputedStyle(header), inner = header.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       const max = mark.getBoundingClientRect().width;
       const group = document.querySelector('.group-right'), brand = document.querySelector('.brand'), MIN = 16, FLOOR = 12;   // ball: shrink to 16, then tighten gaps, then go down to 12, then shrink icons
@@ -1946,9 +1957,9 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   })();
 </script>
 <script>
-// ---- Homepage headline, tablets and desktop: find the biggest size that fits under the header, set the type a bit
-// smaller than that (at whichever size gives the most even lines), and draw it STRETCH times taller from its baseline,
-// 48px up from the bottom. Reruns on resize and once the font loads.
+// ---- Homepage headline, tablets and desktop: the same five lines as at 1440px at every width, the type scaled to the
+// width, drawn STRETCH times taller from its baseline, 48px up from the bottom. If it doesn't fit under the header, the
+// page grows and scrolls instead of cutting it off. Reruns on resize, once the font loads, and once the pictures load.
 (() => {
   const h = document.querySelector('.hero h1'), hero = document.querySelector('.hero'), head = document.querySelector('.header');
   if (!h || !hero || !head) return;
@@ -1980,7 +1991,20 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     const r = v.getBoundingClientRect(), ox = l.left + l.width / 2 - r.left, oy = (l.top + l.height / 2 - r.top) / k;
     v.style.transformOrigin = ox + 'px ' + oy + 'px'; v.style.transform = 'scale(1.35)';
   };   /* objects in the headline read it to stay unstretched */   /* test page */
+  // words per line, e.g. "4,4,4,3,3"
+  const lineKey = () => { const walk = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), r = document.createRange(), out = []; let t, top = null, n = 0;
+    while ((t = walk.nextNode())) { const re = /\S+/g; let m; while ((m = re.exec(t.data))) { r.setStart(t, m.index); r.setEnd(t, m.index + m[0].length); const q = r.getClientRects()[0]; if (!q) continue;
+      if (top === null || Math.abs(q.top - top) > q.height / 2) { if (top !== null) out.push(n); top = q.top; n = 0; } n++; } }
+    out.push(n); return out.join(','); };
+  // nothing in the headline (my photo reaches above the letters) may tuck under the header: if it would, the page
+  // grows taller and pushes the headline down, and you scroll to see the rest
+  const makeRoom = () => {
+    const parts = [h, ...h.querySelectorAll('.hl-obj')].map(e => e.getBoundingClientRect().top + scrollY);
+    const deficit = head.getBoundingClientRect().bottom + TOP - Math.min(...parts);
+    if (deficit > .5) hero.style.minHeight = Math.ceil(hero.offsetHeight + deficit) + 'px';
+  };
   const fit = () => {
+    hero.style.removeProperty('min-height');
     h.style.removeProperty('scale'); h.style.removeProperty('line-height');
     h.style.removeProperty('transform-origin');
     const headBottom = head.offsetTop + head.offsetHeight;
@@ -2003,30 +2027,18 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
       }
       const room = h.offsetTop + h.offsetHeight - (headBottom + TOP);
       h.style.scale = '1 ' + Math.min(STRETCH, room / h.offsetHeight).toFixed(4); unstretchGif(Math.min(STRETCH, room / h.offsetHeight));
+      makeRoom();
       return;
     }
-    const avail = hero.clientHeight - parseFloat(getComputedStyle(h).bottom) - (headBottom + GAP);
-    // wrapping changes as the size changes, so try every size from big to small and keep the first that fits
-    let best = 40;
-    for (let f = 400; f >= 40; f--) {   // the headline can't run wider than it does at 1440px (see the max-width rule)
-      h.style.setProperty('font-size', f + 'px', 'important');
-      if (h.offsetHeight <= avail && h.scrollWidth <= h.clientWidth + 1) { best = f; break; }
-    }
-    h.style.setProperty('font-size', best + 'px', 'important');
-    // of the sizes from 92% down to 78% of that, use the one whose lines come out most even (the shortest line is
-    // as close to the longest as possible); on a tie the bigger size wins
-    let pick = Math.round(best * .92), score = -1;
-    for (let f = Math.round(best * .92); f >= Math.round(best * .78); f--) {
-      h.style.setProperty('font-size', f + 'px', 'important');
-      const w = lineWidths(), sc = Math.min(...w) / Math.max(...w);
-      if (sc > score + .005) { score = sc; pick = f; }
-    }
-    pick = Math.min(pick, 122);   // and no bigger than its 1440px size (same line breaks), so wide monitors don't blow it up (2026-12-09)
-    h.style.setProperty('font-size', pick + 'px', 'important');
-    // one fixed stretch on every screen, unless that would push the top closer than TOP to the header
-    const room = h.offsetTop + h.offsetHeight - (headBottom + TOP);
-    const k = Math.min(STRETCH, room / h.offsetHeight);
-    h.style.scale = '1 ' + k.toFixed(4); unstretchGif(k);
+    // tablets and desktop: the same five lines as at 1440px, the text just gets smaller as the window narrows.
+    // At 1440px the headline is 1368px wide at 122px, so the size follows the width; if a rounding hair changes a
+    // line break, step down a touch until the lines match again.
+    const RATIO = 1368 / 122, LINES = '4,4,4,3,3';
+    let f = Math.min(122, Math.floor(h.clientWidth / RATIO * 4) / 4);
+    h.style.setProperty('font-size', f + 'px', 'important');
+    for (let n = 0; n < 40 && lineKey() !== LINES; n++) { f -= .25; h.style.setProperty('font-size', f + 'px', 'important'); }
+    h.style.scale = '1 ' + STRETCH; unstretchGif(STRETCH);
+    makeRoom();
   };
   fit(); addEventListener('resize', () => requestAnimationFrame(fit)); document.fonts && document.fonts.ready.then(fit);
   // the pictures in the headline change the line breaks, so fit again once they've loaded (first visits load them after the first fit)
@@ -2124,7 +2136,7 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
     var m = document.querySelector('.header .theme-menu'), cs = document.getElementById('cs-toggle'), nav = document.querySelector('.header .group-right');
     if (!m || !cs || !nav) return;
     function place() {
-      var oneRow = !document.documentElement.classList.contains('burger-mode') && getComputedStyle(cs).flexBasis !== '100%';
+      var oneRow = !document.documentElement.classList.contains('burger-mode') && !document.documentElement.classList.contains('call-row') && getComputedStyle(cs).flexBasis !== '100%';
       if (oneRow && m.previousElementSibling !== cs) cs.parentNode.insertBefore(m, cs.nextSibling);
       else if (!oneRow && m.parentNode !== nav) nav.appendChild(m);
     }
@@ -2220,7 +2232,7 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
   const place = () => {
     if (innerWidth <= 900) { drop.style.removeProperty('--menu-dy'); return; }
     const hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head-h')) || 75;
-    const target = innerWidth <= 1060 ? 107 + hh - 75 : 107;
+    const target = innerWidth <= 880 ? 107 + hh - 75 : 107;
     const top = drop.getBoundingClientRect().top + head.offsetTop + c.offsetTop;   // offsets ignore the closed menu's drop-in shift
     drop.style.setProperty('--menu-dy', (target - top) + 'px');
   };

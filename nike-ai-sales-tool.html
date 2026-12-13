@@ -113,7 +113,7 @@
   }
   /* Case Studies pill: 2/3 of the room left after the two groups (width set in JS),
      against the right margin; the About → email group centres between its neighbours. */
-  @media (min-width: 1061px) {
+  @media (min-width: 881px) {
     .header .toggle { flex: none; }
     .header .group-right { margin-inline: auto; }
   }
@@ -920,7 +920,7 @@
      right, with About last; the Case Studies pill gets the second row. The menu sheet
      and its bar start below that taller header. The headline rests at the bottom,
      36px above the "Available for Projects" row. */
-  @media (max-width: 1060px) {   /* below 781px the Case Studies pill can't shrink any more, so it takes its own row */
+  @media (max-width: 880px) {   /* below 881px "Case Studies" no longer fits on the top row, so it moves down beside Book a Call */
     :root { --head-h: 117; }
     .header { flex-wrap: wrap; row-gap: 16px; }   /* Case Studies sits 16px under the top row */
     .header .group-left { order: 1; }
@@ -1980,7 +1980,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   html.burger-mode .nav-sheet li:has(> :is(a[href="about.html"], a[href="/about"])),   /* /about: the live site rewrites links to clean addresses (2026-12-08) */
   html.burger-mode:not(.tt-menu) .nav-sheet li:has(> .theme-toggle) { display: none; }
   /* 901-1060px: the header has two rows here now, so the case study Back link and section nav start lower to clear it */
-  @media (min-width: 901px) and (max-width: 1060px) {
+  @media (min-width: 901px) and (max-width: 880px) {
     .back { top: calc(107px + var(--head-h) * 1px - 75px); }
     .cs-nav { top: calc(152.14px + var(--head-h) * 1px - 75px); }
   }
@@ -3138,10 +3138,20 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   // Case Studies pill width: 2/3 of what it would fill if it took all the spare room
   const header = document.querySelector('.header');
   function sizePill() {
-    if (innerWidth <= 1060) { toggle.style.width = ''; toggle.classList.remove('tight'); return; }
+    if (innerWidth <= 880) { toggle.style.width = ''; toggle.classList.remove('tight'); const g0 = header.querySelector(':scope > .theme-menu, .group-right > .theme-menu'); if (g0) g0.style.marginLeft = ''; return; }
     const cs = getComputedStyle(header);
     const inner = header.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    const used = document.querySelector('.group-left').offsetWidth + document.querySelector('.group-right').offsetWidth + 2 * parseFloat(cs.columnGap);
+    // the settings icon rides just right of the pill (15.3px), so it takes room too; when it's tight the gaps
+    // between the groups close up (from 60px down to 24px) before "Case Studies" would stop fitting
+    const gear = header.querySelector(':scope > .theme-menu');
+    header.style.columnGap = ''; if (gear) gear.style.marginLeft = '';
+    const GAP = parseFloat(getComputedStyle(header).columnGap), MIN = 200, gw = gear ? gear.offsetWidth + 15.3 : 0;
+    const base = document.querySelector('.group-left').offsetWidth + document.querySelector('.group-right').offsetWidth + gw;
+    let gap = GAP;
+    if (inner - base - 2 * gap < MIN) gap = Math.max(24, (inner - base - MIN) / 2);
+    if (gap !== GAP) header.style.columnGap = gap + 'px';
+    if (gear) gear.style.marginLeft = (15.3 - gap) + 'px';   // always 15.3px right of the pill, whatever the gap
+    const used = base + 2 * gap;
     // 2/3 of the spare room, as on wide screens; as the window narrows it takes more of
     // that room so it never drops below what it needs. Under 254px ("Case Studies" +
     // "Close" + ✕) it shows just the ✕; at 780px and under it moves to its own row.
@@ -3160,7 +3170,8 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     const setIcons = s => icons.forEach(i => { if (s === 1) { i.style.removeProperty('--icon-u'); i.style.removeProperty('--u'); return; }
       i.style.setProperty('--icon-u', .855 * s + 'px'); if (!i.matches('.icon-li, .icon-ig, .icon-mail')) i.style.setProperty('--u', .855 * s + 'px'); });
     r.classList.remove('burger-mode', 'call-row'); mark.style.width = mark.style.height = ''; document.querySelector('.group-right').style.gap = ''; header.style.columnGap = ''; toggle.style.marginLeft = ''; document.querySelector('.brand').style.columnGap = ''; setIcons(1);
-    if (innerWidth <= 1060) {
+    if (innerWidth <= 880) {
+      r.classList.add('call-row');   // two rows: Book a Call moves down beside Case Studies
       const cs = getComputedStyle(header), inner = header.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       const max = mark.getBoundingClientRect().width;
       const group = document.querySelector('.group-right'), brand = document.querySelector('.brand'), MIN = 16, FLOOR = 12;   // ball: shrink to 16, then tighten gaps, then go down to 12, then shrink icons
@@ -4411,7 +4422,7 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
     var m = document.querySelector('.header .theme-menu'), cs = document.getElementById('cs-toggle'), nav = document.querySelector('.header .group-right');
     if (!m || !cs || !nav) return;
     function place() {
-      var oneRow = !document.documentElement.classList.contains('burger-mode') && getComputedStyle(cs).flexBasis !== '100%';
+      var oneRow = !document.documentElement.classList.contains('burger-mode') && !document.documentElement.classList.contains('call-row') && getComputedStyle(cs).flexBasis !== '100%';
       if (oneRow && m.previousElementSibling !== cs) cs.parentNode.insertBefore(m, cs.nextSibling);
       else if (!oneRow && m.parentNode !== nav) nav.appendChild(m);
     }
@@ -4507,7 +4518,7 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
   const place = () => {
     if (innerWidth <= 900) { drop.style.removeProperty('--menu-dy'); return; }
     const hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head-h')) || 75;
-    const target = innerWidth <= 1060 ? 107 + hh - 75 : 107;
+    const target = innerWidth <= 880 ? 107 + hh - 75 : 107;
     const top = drop.getBoundingClientRect().top + head.offsetTop + c.offsetTop;   // offsets ignore the closed menu's drop-in shift
     drop.style.setProperty('--menu-dy', (target - top) + 'px');
   };
