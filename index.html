@@ -735,7 +735,9 @@ html[data-theme="light"] .shot { background: linear-gradient(var(--deg, 120.6deg
 html[data-theme="light"] .shot.old { background: linear-gradient(118.46deg, #fbfbfb 1.13%, #c6c6c6 100.95%) padding-box, linear-gradient(118.46deg, #d4f0fc 0%, #79bfdf 45%, #3b84a9 100%) border-box; }
 html[data-theme="light"] :is(.lt-lid, .lt-base) img { filter: brightness(2.1) contrast(.8); }   /* the laptop: silver instead of space gray */
 html[data-theme="light"] .lt-notch { background: #8f8f8f; }
-html[data-theme="light"] .tablet { background: #ececec; }   /* the tablet: a light bezel */
+html[data-theme="light"] .tablet { background: #ececec; }
+.hero h1 .hl-hand { filter: contrast(1.12) brightness(.95); }   /* deeper shadows, to sit with my photo */
+html[data-theme="light"] .hero h1 .hl-hand { filter: contrast(1.15) saturate(1.05); }   /* the hand: a touch more contrast on white */   /* the tablet: a light bezel */
 html[data-theme="light"] .tablet::after { border-color: #d2d2d2; }
 html[data-theme="light"] .pv::before, html[data-theme="light"] .pv-bezel { background: #ececec; }   /* the big screen: light frame around the slides */
 html[data-theme="light"] .pv::after { border-color: #d2d2d2; }
@@ -1124,20 +1126,68 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     html:not(#x) main.cs { margin-left: calc(var(--g) / 1.458333); margin-right: calc(var(--g) / 1.458333); }   /* main.cs is zoomed by 2100/1440, which scales its margins too */
   }
 </style>
-<style id="headline-pictures">  /* pictures in the headline (2026-12-12): sit on the baseline like words, at a set height (--h, in em, as it
-     looks on screen). The headline is drawn --k times taller (the fit script sets --k), so each picture is laid out --k times
-     taller and drawn 1/--k as tall from its bottom edge; the negative top margin keeps the line spacing as it was. */
+
+<style id="home-gif-test">  /* test page (2026-12-12): turning head in the headline, the Nike quote below it */
+  /* realistic objects sitting in the headline, like words: drawn on the baseline at a set height (--h, in em, as it
+     looks on screen). The headline is drawn --k times taller, so each object is laid out --k times taller and drawn
+     1/--k as tall from its bottom edge; the negative top margin keeps the line spacing as it was. */
   .hero h1 { --k: 1.25; }
   .hl-obj { --h: .76; display: inline-block; vertical-align: baseline; width: auto;
             height: calc(var(--h) * 1em * var(--k)); margin-top: calc(.6em - var(--h) * 1em * var(--k));
-            transform-origin: 50% 100%; scale: 1 calc(1 / var(--k));
-            margin-left: .24em; margin-right: .05em; }   /* same gap on both sides: a word space (about .19em) follows each picture */
-  .nowrap-obj { white-space: nowrap; }   /* keeps a picture with its words */
-  .hl-me     { --h: 1.1; }    /* reaches a little above the letters */
-  @media (max-width: 640px) { .hl-me { --h: 1.14; } }   /* phones: a bit bigger */
-  .hl-hand   { --h: .86; }    /* fingers reach a little above the letters */
-  .hl-pad    { --h: .92; }    /* sticky pad with an orange pencil beside it */
-  .hl-laptop { --h: .74; }    /* front-facing laptop, blue screen and pixel cursor, about as tall as the capitals */
+            transform-origin: 50% 100%; scale: 1 calc(1 / var(--k)); }
+  .hl-gif  { --h: 1.26; }   /* like the hand: reaches a little above the letters */   /* like the hand: reaches a little above the letters */
+  @media (max-width: 640px) { .hl-gif { --h: 1.3; } }   /* phones: after "I'm a product", as big as fits on that line */
+  /* same gap on both sides of every picture (0.24em, the gap after the photo).
+     Pictures sit right after a word with no space, so the left gap is all margin;
+     a word space (about .19em) follows each one, so the right margin only adds .05em. */
+  .hero h1 .hl-obj { margin-left: .24em; margin-right: .05em; }
+  .hero h1 .hl-laptop { margin-left: .15em; }   /* the laptop a little closer to "designs" */
+  @media (min-width: 641px) {                                /* desktop: tighter around me (half the gap) and the hand */
+    .hero h1 .hl-gif  { margin-left: .12em; margin-right: -.10em; }
+    .hero h1 .hl-hand { margin-left: .16em; margin-right: 0; }
+    .hero h1 .hl-laptop { --h: .72; translate: 0 .11em; }   /* a little smaller, base raised, top where it was */
+  }
+  @media (max-width: 640px) {                                /* phones: me a little into the letters on both sides, tucked behind them */
+    .hero h1 .hl-gif { margin-left: .16em; margin-right: 0; position: relative; z-index: -1; scale: 1.27 calc(1.27 / var(--k)); transform-origin: 100% 100%; translate: .12em .75em; }   /* dropped one line: its bottom lines up with "for" */   /* drawn bigger than its spot in the line, growing up from the baseline */
+    .hero h1 .hl-hand { margin-left: .17em; margin-right: 0; }
+    .hero h1 .hl-sticky { margin-right: -.2em; translate: 0 .32em; }   /* less room before "to"; centered between the lines above and below */   /* a little less room around the hand */
+  }
+   /* phones: it wraps to the start of a line, so it stays letter height and clears the line above */
+  /* magnifying glass lying on "details": the lens shows the word enlarged. .mag-at is a zero-size point on the baseline at
+     the end of the word; everything is placed from it in em. The headline is stretched --k times taller, so heights are
+     divided by --k here and come out right on screen. The lens box is the glass circle of magnifier-clear.png
+     (630 x 627 px, circle centre 173.7, 175, radius 162). */
+  .mag-word { white-space: nowrap; }
+  .mag-at { position: relative; display: inline-block; width: 0; height: 0; vertical-align: baseline; margin-right: 1.05em; }   /* room for the magnifier after the word */
+  .mag { --w: 1.3em; position: absolute; pointer-events: none;
+         width: var(--w); height: calc(var(--w) * .9952 / var(--k));
+         left: calc(.27em - var(--w) * .2757);                          /* lens just after the word; its edge only grazes the s */
+         top: calc((-.4em - var(--w) * .2775) / var(--k)); }            /* lens centre .4em above the baseline */
+  .mag img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .mag-lens { position: absolute; left: 1.857%; top: 2.07%; width: 51.43%; height: 51.67%; border-radius: 50%; overflow: hidden;
+              background: var(--bg); }
+  html[data-theme="blue"] .mag-lens { background: #0015ff; }
+  .mag-view { position: absolute; left: 0; top: 0; white-space: nowrap; }   /* lined up with the word and enlarged by the script */
+    .nowrap-obj { white-space: nowrap; }   /* keeps an object with its word and the comma after it */
+  .hl-laptop { --h: .78; margin-left: .1em; translate: 0 .17em; }   /* front-facing laptop, blue screen and cursor, about as tall as the capitals */
+  .hl-mag2 { --h: .78; margin-left: .06em; margin-right: .02em; translate: 0 .1em; }   /* handle dips a little below the baseline, lens peeks a little above the letters */
+  .hl-scope { --h: .95; margin-left: .06em; margin-right: .02em; }   /* tall: the tube reaches above the letters */
+  .hl-thread { --h: .76; margin-left: .08em; margin-right: .03em; }   /* needle reaches a little above the letters like the hand */
+  .hl-drop { --h: .58; margin-left: .07em; margin-right: .01em; }   /* drop of sweat, a bit taller than the lowercase letters */
+  .hl-ear  { --h: .8; margin-left: .1em; margin-right: .02em; }
+  .hl-sticky { --h: 1.11; margin-left: .1em; margin-right: .02em; translate: 0 .24em; }   /* stack of sticky notes, nudged below the baseline so it covers less of the line above */
+  .hero h1 .hl-sticky { margin-left: .1em; }   /* tucks the notes a little closer to "research" */
+  .hl-hand { --h: .96; margin-left: .07em; margin-right: 0; translate: 0 .14em; }   /* a bit bigger, dipping slightly into the line below */
+  .home-more { padding: 120px 36px 160px; color: var(--gray); }
+  @media (max-width: 640px) { .home-more { padding: 72px 16px 120px; } }
+  @media (min-width: 2101px) { .home-more { margin-left: var(--g); margin-right: var(--g); } }
+  .home-more figure, .home-more blockquote { margin: 0; }
+  .home-more p { font-size: min(112.94px, 7.843vw); font-weight: 500; line-height: .754; letter-spacing: -0.04em; font-optical-sizing: auto;
+                 transform-origin: left top; scale: 1 1.25; max-width: 1368px; }   /* same type as the About page: stretched 1.25x like the headline */
+  @media (max-width: 640px) { .home-more p { font-size: 32px; } }
+  .home-more cite { display: block; margin-top: .3em; font-style: italic; font-weight: 550; color: #e2e2e2; }
+  .home-more cite .nb { white-space: nowrap; }
+  .home-more .hang { display: inline-block; margin-left: -.36em; width: .36em; }
 </style>
 </head>
 <body>
@@ -1444,8 +1494,9 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   <!-- Previous headline, saved in case it comes back:
   <h1 class="trim">I help teams build apps people actually use by figuring out what their users need. Oh, and I&nbsp;make things pretty too.</h1>
   -->
-  <h1 class="trim"><span class="hl-first"><span class="nowrap-obj">I’m<img class="hl-obj hl-me" src="face-loader/head-photo-smile.png" alt="" aria-hidden="true"> a</span> product designer</span> for teams, agencies, and freelancers who need extra hands<img class="hl-obj hl-hand" src="face-loader/hand.png" alt="" aria-hidden="true"> from research<img class="hl-obj hl-pad" src="face-loader/pad-pencil.png" alt="" aria-hidden="true"> to final&nbsp;<span class="nowrap-obj">designs<img class="hl-obj hl-laptop" src="face-loader/laptop4-cursor.png" alt="" aria-hidden="true"></span></h1>
+  <h1 class="trim"><span class="hl-first"><span class="nowrap-obj">I’m<img class="hl-obj hl-gif" src="face-loader/head-forest-wide.png" alt="" aria-hidden="true"> a</span> <span class="nowrap-obj">product<span class="gif-slot"></span></span> designer</span> for teams, agencies, and freelancers who need extra hands<img class="hl-obj hl-hand" src="face-loader/hand.png" alt="" aria-hidden="true"> from <span class="nowrap-obj">research<img class="hl-obj hl-sticky" src="face-loader/note-stack2.png" alt="" aria-hidden="true"></span> to final&nbsp;<span class="nowrap-obj">designs<img class="hl-obj hl-laptop" src="face-loader/laptop4-cursor.png" alt="" aria-hidden="true"></span></h1>
 </main>
+
 
 <!-- Available for Projects removed 2026-12-04; it was:
 <div class="home-foot bottom-row nav-text">
@@ -1919,6 +1970,16 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     }
     return L.map(x => x.r - x.l);
   };
+  const unstretchGif = k => { h.style.setProperty('--k', k.toFixed(4)); requestAnimationFrame(() => magnify(k)); };
+  const magnify = k => {   /* the copy of "details" in the lens: put it exactly over the word, then enlarge it around the lens centre */
+    const w = h.querySelector('.mag-word > .mag-w'), v = h.querySelector('.mag-view'), c = v && v.firstElementChild, L = h.querySelector('.mag-lens');
+    if (!w || !v) return;
+    v.style.transform = 'none'; v.style.left = '0px'; v.style.top = '0px';
+    const a = w.getBoundingClientRect(), b = c.getBoundingClientRect(), l = L.getBoundingClientRect();
+    v.style.left = (a.left - b.left) + 'px'; v.style.top = ((a.top - b.top) / k) + 'px';
+    const r = v.getBoundingClientRect(), ox = l.left + l.width / 2 - r.left, oy = (l.top + l.height / 2 - r.top) / k;
+    v.style.transformOrigin = ox + 'px ' + oy + 'px'; v.style.transform = 'scale(1.35)';
+  };   /* objects in the headline read it to stay unstretched */   /* test page */
   const fit = () => {
     h.style.removeProperty('scale'); h.style.removeProperty('line-height');
     h.style.removeProperty('transform-origin');
@@ -1941,7 +2002,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
         }
       }
       const room = h.offsetTop + h.offsetHeight - (headBottom + TOP);
-      h.style.scale = '1 ' + Math.min(STRETCH, room / h.offsetHeight).toFixed(4); h.style.setProperty('--k', Math.min(STRETCH, room / h.offsetHeight).toFixed(4));
+      h.style.scale = '1 ' + Math.min(STRETCH, room / h.offsetHeight).toFixed(4); unstretchGif(Math.min(STRETCH, room / h.offsetHeight));
       return;
     }
     const avail = hero.clientHeight - parseFloat(getComputedStyle(h).bottom) - (headBottom + GAP);
@@ -1965,7 +2026,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     // one fixed stretch on every screen, unless that would push the top closer than TOP to the header
     const room = h.offsetTop + h.offsetHeight - (headBottom + TOP);
     const k = Math.min(STRETCH, room / h.offsetHeight);
-    h.style.scale = '1 ' + k.toFixed(4); h.style.setProperty('--k', k.toFixed(4));   /* the pictures in it read --k to stay unstretched */
+    h.style.scale = '1 ' + k.toFixed(4); unstretchGif(k);
   };
   fit(); addEventListener('resize', () => requestAnimationFrame(fit)); document.fonts && document.fonts.ready.then(fit);
 })();
@@ -2162,6 +2223,507 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
   };
   place(); addEventListener('resize', () => requestAnimationFrame(place)); document.fonts && document.fonts.ready.then(place);
   new MutationObserver(() => requestAnimationFrame(place)).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'class'] });
+})();
+</script>
+
+<script>
+/* Phones: my photo moves to the end of the first line, after "I'm a product"; desktop keeps it after "I'm". */
+(function () {
+  var mq = window.matchMedia('(max-width: 640px)');
+  function place() {
+    var me = document.querySelector('.hero h1 .hl-gif'), slot = document.querySelector('.gif-slot');
+    var home = document.querySelector('.hl-first > .nowrap-obj');
+    if (!me || !slot || !home) return;
+    if (mq.matches) { if (me.parentNode !== slot) slot.appendChild(me); }
+    else if (me.parentNode !== home) home.insertBefore(me, home.childNodes[1] || null);
+  }
+  place(); mq.addEventListener('change', place);
+})();
+</script>
+<script>
+/* Laptop screen: 8-bit versions of my projects, scrolling down past one after another, forever. */
+(function () {
+  var img = document.querySelector('.hl-laptop');
+  if (!img) return;
+  var cur = new Image(); cur.src = 'face-loader/cursor-pixel.png';
+  var base = new Image(); base.src = img.getAttribute('src');
+  var SCENES = ['car', 'nikeai', 'alerts', 'vax'].map(function (n) { var i = new Image(); i.src = 'face-loader/pixel-' + n + '.png'; return i; });
+  var W = 485, H = 304, S = { x: 51, y: 5, w: 384, h: 253 }, R = 2;
+  var GW = 96, GH = 64;                                      // the 8-bit grid the whole screen is drawn on
+  var STEP = 3600, REST = 2400, GLIDE = 2000;                // each project: rest, then scroll to the next
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cv, ctx, shell, started = false, grids = [];
+  var G = document.createElement('canvas'); G.width = GW; G.height = GH; var g = G.getContext('2d', { willReadFrequently: true });
+
+  function ease(t) { t = t < 0 ? 0 : t > 1 ? 1 : t; return t * t * (3 - 2 * t); }
+  function ready() {
+    if (started || !base.complete || !cur.complete || !base.naturalWidth || !cur.naturalWidth) return;
+    if (SCENES.some(function (i) { return !i.complete || !i.naturalWidth; })) return;
+    started = true;
+    shell = document.createElement('canvas'); shell.width = W * R; shell.height = H * R;
+    var b = shell.getContext('2d'); b.scale(R, R); b.drawImage(base, 0, 0, W, H);
+    SCENES.forEach(function (im) {                           // each scene as raw grid pixels, centered on black
+      var c = document.createElement('canvas'); c.width = GW; c.height = GH; var x = c.getContext('2d');
+      x.fillStyle = '#0a0a0e'; x.fillRect(0, 0, GW, GH); x.imageSmoothingEnabled = false;
+      var t = document.createElement('canvas'); t.width = 96; t.height = 60; var tx = t.getContext('2d');
+      tx.imageSmoothingEnabled = false; tx.drawImage(im, 0, 0, 96, 60);
+      var p = tx.getImageData(0, 0, 96, 60).data, x0 = 96, x1 = 0, y0 = 60, y1 = 0;   // where the art actually is
+      for (var yy = 0; yy < 60; yy++) for (var xx = 0; xx < 96; xx++) {
+        var k = (yy * 96 + xx) * 4;
+        if (p[k] + p[k + 1] + p[k + 2] > 45) { x0 = Math.min(x0, xx); x1 = Math.max(x1, xx); y0 = Math.min(y0, yy); y1 = Math.max(y1, yy); }
+      }
+      x.drawImage(t, Math.round((GW - (x1 + x0 + 1)) / 2), Math.round((GH - (y1 + y0 + 1)) / 2) + 2);   // centered, a hair low
+      grids.push(x.getImageData(0, 0, GW, GH).data);
+    });
+    cv = document.createElement('canvas'); cv.width = W * R; cv.height = H * R;
+    cv.className = img.className; cv.setAttribute('aria-hidden', 'true');
+    ctx = cv.getContext('2d');
+    img.replaceWith(cv);
+    reduce ? draw(0) : requestAnimationFrame(function loop(t) { draw(t); requestAnimationFrame(loop); });
+  }
+  function rim() {                                          // brushed-aluminum rim around the lid
+    var gr = ctx.createLinearGradient(49, 2, 437, 262);
+    gr.addColorStop(0, '#f4f5f7'); gr.addColorStop(.3, '#a3a6ab'); gr.addColorStop(.55, '#e3e5e8');
+    gr.addColorStop(.8, '#8e9197'); gr.addColorStop(1, '#cfd2d6');
+    ctx.beginPath(); ctx.moveTo(50.3, 262); ctx.lineTo(50.3, 13); ctx.arcTo(50.3, 3.3, 61, 3.3, 10);
+    ctx.lineTo(426, 3.3); ctx.arcTo(435.7, 3.3, 435.7, 13, 10); ctx.lineTo(435.7, 262);
+    ctx.lineWidth = 2.6; ctx.strokeStyle = gr; ctx.stroke();
+    ctx.lineWidth = .7; ctx.strokeStyle = 'rgba(255,255,255,.55)';
+    ctx.beginPath(); ctx.moveTo(49.4, 250); ctx.lineTo(49.4, 13); ctx.arcTo(49.4, 2.4, 61, 2.4, 11); ctx.lineTo(426, 2.4); ctx.stroke();
+  }
+  function noise(x, y) { var v = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return v - Math.floor(v); }
+  var TAP = { x: 54, y: 34 }, lapI = 0, lapAt = 0;                                 // where the cursor clicks the project
+  function draw(now) {
+    // the projects sit one above the next in a long strip that scrolls down forever: rest on one,
+    // glide to the next, and after the last comes the first again
+    if (window._hlLapGo) { window._hlLapGo = false; if (!lapAt) lapAt = now; }   // the turn-taker says scroll now
+    if (lapAt && now - lapAt >= GLIDE) { lapI++; lapAt = 0; }
+    var n = grids.length, i = lapI % n;
+    var off = Math.round((i + (lapAt ? ease((now - lapAt) / GLIDE) : 0)) * GH), q = g.createImageData(GW, GH), d = q.data;
+    for (var y = 0; y < GH; y++) {
+      var row = (off + y) % (n * GH), src = grids[Math.floor(row / GH)], r0 = (row % GH) * GW * 4, o = y * GW * 4;
+      for (var k = 0; k < GW * 4; k++) d[o + k] = src[r0 + k];
+    }
+    g.putImageData(q, 0, 0);
+    var pressed = false;
+
+    ctx.setTransform(R, 0, 0, R, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    var lightMode = document.documentElement.getAttribute('data-theme') === 'light';
+    if (lightMode) ctx.filter = 'brightness(1.4) contrast(.92)';     // light mode: silver instead of space gray
+    ctx.drawImage(shell, 0, 0, W, H);
+    ctx.filter = 'none';
+    rim();
+    ctx.save(); ctx.beginPath(); ctx.roundRect(S.x, S.y, S.w, S.h, [9, 9, 0, 0]); ctx.clip();
+    ctx.imageSmoothingEnabled = false; ctx.drawImage(G, S.x, S.y, S.w, S.h);
+    ctx.restore();
+    // pixel cursor resting on the screen
+    var u = S.w / GW, z = 2.2 * (pressed ? .9 : 1);
+    ctx.drawImage(cur, S.x + TAP.x * u - 1, S.y + TAP.y * u - 1, 12 * z, 21 * z);
+    ctx.imageSmoothingEnabled = true;
+  }
+  base.onload = cur.onload = ready; SCENES.forEach(function (i) { i.onload = ready; }); ready();
+})();
+</script>
+<script>
+/* My photo, slowly: a mustache grows in one hair at a time over a minute, holds a moment,
+   then it falls out one hair at a time back to how it started, and around again. The lenses darken
+   over 10 seconds and then move through colors every few seconds. */
+(function () {
+  var img = document.querySelector('.hl-gif');
+  if (!img) return;
+  var photo = new Image(); photo.src = img.getAttribute('src');
+  var LENSES = [[134, 268, 43], [281, 273, 45]];           // lens centers and radii in the original photo
+  var OX = 130;                                            // the wide photo adds 130px of shoulder on the left
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- mustache: hairs rooted between the nose and the upper lip, combed down and out from the middle
+  var GROW = 60000, HAIR_IN = 8000, MID = 209, COUNT = 1500;
+  var WHITE0 = GROW + 2000, WHITE_SPAN = 16000, WHITE_IN = 3000;   // some hairs go white after it fills in
+  var OUT0 = GROW + 6000, OUT_SPAN = 58000, HAIR_OUT = 6000;      // then it falls out, one hair at a time
+  var CYCLE = OUT0 + OUT_SPAN + 4000;                              // short rest clean-shaven, then again
+  var TOP = [[128,398],[140,385],[165,374],[190,368],[210,366],[232,368],[258,373],[282,381],[302,393],[312,410]];
+  var LIP = [[312,418],[300,413],[280,407],[260,404],[235,401],[210,402],[185,403],[168,405],[150,411],[133,418]];
+  var POLY = TOP.concat(LIP);
+  var seed = 5; function rand() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  function inside(x, y) {
+    for (var c = false, i = 0, j = POLY.length - 1; i < POLY.length; j = i++) {
+      var a = POLY[i], b = POLY[j];
+      if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c;
+    }
+    return c;
+  }
+  function yAt(line, x) {                                   // height of a curve at x
+    for (var i = 1; i < line.length; i++) {
+      var a = line[i - 1], b = line[i];
+      if ((x - a[0]) * (x - b[0]) <= 0) return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0] || 1);
+    }
+    return line[0][1];
+  }
+  var hairs = [];
+  while (hairs.length < COUNT) {
+    var x = 126 + rand() * 190, y = 362 + rand() * 60;
+    if (!inside(x, y)) continue;
+    var side = (x - MID) / 100;                              // -1 left .. +1 right
+    var top = yAt(TOP, x), lip = yAt(LIP, x), v = Math.max(0, Math.min(1, (y - top) / (lip - top)));
+    if (rand() > (0.25 + 0.75 * v) * (1 - 0.65 * Math.pow(Math.abs(side), 3))) continue;   // thinner at the top and the ends
+    var ang = Math.PI / 2 - side * 0.75 + (rand() - .5) * 0.5;
+    hairs.push({ x: x, y: y, a: ang, len: 4 + rand() * 6 + v * 3, bend: (rand() - .5) * 0.6,
+                 w: .7 + rand() * .7, o: .18 + rand() * .3 + v * .12,
+                 born: Math.pow(rand(), 0.6) * (GROW - HAIR_IN),     // starts sparse, fills in later
+                 white: Infinity,
+                 die: OUT0 + rand() * (OUT_SPAN - HAIR_OUT) });
+  }
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function grown(h, c) { return clamp((c - h.born) / HAIR_IN) * (1 - clamp((c - h.die) / HAIR_OUT)); }
+  function gray(h, c) { return clamp((c - h.white) / WHITE_IN); }
+  function still(h, a, b) {                                 // looks the same for the whole window a..b
+    return h.born + HAIR_IN <= a && h.die >= b && (h.white >= b || h.white + WHITE_IN <= a);
+  }
+
+  // ---- lens colors: clear, 10s to blue, then green, red, dark (the 4th change), pink, purple, orange, clear, and around again (about a minute)
+  // [seconds, tint r,g,b, tint strength, black]
+  var KEYS = [[0,255,255,255,0,0],
+              [10,40,90,255,.5,.04],[14,40,90,255,.5,.04],        // blue
+              [17,40,190,90,.5,.04],[21,40,190,90,.5,.04],        // green
+              [24,235,45,40,.5,.04],[28,235,45,40,.5,.04],        // red
+              [31,255,255,255,0,.55],[35,255,255,255,0,.55],      // dark
+              [38,255,80,170,.5,.04],[42,255,80,170,.5,.04],      // pink
+              [45,140,60,230,.5,.04],[49,140,60,230,.5,.04],      // purple
+              [52,255,130,20,.5,.04],[56,255,130,20,.5,.04],      // orange
+              [59,255,255,255,0,0],[63,255,255,255,0,0]];         // clear
+  var LOOP = KEYS[KEYS.length - 1][0];
+  function lens(s) {
+    s = s % LOOP;
+    for (var i = 1; i < KEYS.length && KEYS[i][0] < s; i++);
+    var a = KEYS[i - 1], b = KEYS[i] || a, f = b[0] > a[0] ? (s - a[0]) / (b[0] - a[0]) : 0;
+    f = f * f * (3 - 2 * f);
+    return a.slice(1).map(function (v, k) { return v + (b[k + 1] - v) * f; });
+  }
+
+  var mask = new Image(); mask.src = 'face-loader/lens-bg-mask.png';
+  var seen, bgSeen = '';
+  function paintSeen(bg) {                                 // dark sites read as near black, light ones as light, through the amber glass
+    var v = (bg.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number);
+    var lum = (v[0] * .3 + v[1] * .59 + v[2] * .11) / 255, k = lum < .5 ? .3 : .94, amber = [1, .85, .6];
+    seen = seen || document.createElement('canvas');
+    seen.width = mask.naturalWidth; seen.height = mask.naturalHeight;
+    var c = seen.getContext('2d');
+    c.drawImage(mask, 0, 0); c.globalCompositeOperation = 'source-in';
+    c.fillStyle = 'rgb(' + v.map(function (x, i) { return Math.round(x * k * amber[i]); }).join(',') + ')';
+    c.fillRect(0, 0, seen.width, seen.height);
+  }
+  var cv, ctx, W, H, done, dctx, moving = [], from = -1, until = -1, t0 = 0, started = false;
+  // expressions, taking turns every 7 seconds: both brows lift a hair; the brows knit down and in while the
+  // eyes narrow, like I'm focused; the left brow alone goes up. Done by nudging pixels of the photo, nothing drawn on top.
+  var FACE = { x0: 238, y0: 150, w: 290, h: 140, mid: 340 };
+  var EYES = [[280, 255, 32, 15], [418, 258, 34, 15]];       // eye centers and sizes behind the lenses
+  function env(u, a, h, b) { if (u < 0 || u > a + h + b) return 0; if (u < a) return sm(u / a); if (u < a + h) return 1; return 1 - sm((u - a - h) / b); }
+  function sm(t) { t = t < 0 ? 0 : t > 1 ? 1 : t; return t * t * (3 - 2 * t); }
+  var KINDS = ['up', 'focus', 'left'], nextAt = 5000, turn = 0, cur = null;   // they take turns, one every 7 seconds
+  function expression(ms) {
+    if (ms >= nextAt) { cur = { at: nextAt, kind: KINDS[turn] }; turn = (turn + 1) % KINDS.length; nextAt += 7000; }
+    var x = { up: 0, focus: 0, left: 0 };
+    if (cur) {
+      var u = ms - cur.at;
+      x[cur.kind] = cur.kind === 'focus' ? env(u, 400, 1600, 600) : env(u, 350, 500, 450);
+    }
+    return x;
+  }
+  function face(up, focus, left) {
+    var F = FACE, src = F.src, out = F.out.data, w = F.w, h = F.h;
+    for (var y = 0; y < h; y++) {
+      var Y = y + F.y0;
+      for (var x = 0; x < w; x++) {
+        var X = x + F.x0;
+        var yb = 200 + (X - 275) * 6 / 145;                         // the brow line, a little lower on the right
+        var p = Y < yb ? sm((Y - (yb - 50)) / 50) : 1 - sm((Y - yb) / 13);   // forehead to brow moves; stops at the frames
+        var fxe = sm(x / 22) * sm((w - x) / 22);
+        p *= fxe;
+        var lside = 1 - sm((X - F.mid + 10) / 30);                  // the left brow only (as you look at it)
+        var sx = X, sy = Y + p * (up * 6 - focus * 4.5 + left * 7 * lside);   // up: lift; focused: down; left: one brow up
+        var dc = X - F.mid; sx += p * focus * 4 * (dc > 0 ? 1 : -1) * Math.min(1, Math.abs(dc) / 35);   // and in toward the nose
+        for (var e = 0; e < 2; e++) {                               // focused: eyes narrow a touch
+          var E = EYES[e], q = ((X - E[0]) / E[2]) * ((X - E[0]) / E[2]) + ((Y - E[1]) / E[3]) * ((Y - E[1]) / E[3]);
+          if (q < 1) { var g = (1 - q) * (1 - q); sy = E[1] + (sy - E[1]) * (1 + .7 * focus * g); }
+        }
+        var lx = sx - F.x0, ly = sy - F.y0, k = (y * w + x) * 4;
+        var x0 = Math.max(0, Math.min(w - 2, Math.floor(lx))), y0 = Math.max(0, Math.min(h - 2, Math.floor(ly)));
+        var ax = Math.max(0, Math.min(1, lx - x0)), ay = Math.max(0, Math.min(1, ly - y0));
+        var i00 = (y0 * w + x0) * 4, i10 = i00 + 4, i01 = i00 + w * 4, i11 = i01 + 4;
+        for (var c = 0; c < 4; c++) {
+          out[k + c] = (src[i00 + c] * (1 - ax) + src[i10 + c] * ax) * (1 - ay) + (src[i01 + c] * (1 - ax) + src[i11 + c] * ax) * ay;
+        }
+      }
+    }
+    ctx.putImageData(F.out, F.x0, F.y0);
+  }
+  function ready() {
+    if (started || !photo.complete || !photo.naturalWidth) return;
+    started = true;
+    W = photo.naturalWidth; H = photo.naturalHeight;
+    cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    cv.className = img.className; cv.setAttribute('aria-hidden', 'true');
+    ctx = cv.getContext('2d');
+    done = document.createElement('canvas'); done.width = W; done.height = H; dctx = done.getContext('2d');
+    // brows and eyes: the patch of face that moves, kept untouched to sample from
+    var fc = document.createElement('canvas'); fc.width = W; fc.height = H; var fx = fc.getContext('2d', { willReadFrequently: true });
+    fx.drawImage(photo, 0, 0);
+    FACE.src = fx.getImageData(FACE.x0, FACE.y0, FACE.w, FACE.h).data;
+    FACE.out = ctx.createImageData(FACE.w, FACE.h);
+    img.replaceWith(cv);
+    if (reduce) { ctx.drawImage(photo, 0, 0); return; }
+    requestAnimationFrame(function loop(t) { if (!t0) t0 = t; draw(t - t0); requestAnimationFrame(loop); });
+  }
+  function hair(c, h, g, w) {                               // g = how grown, w = how white (0..1)
+    if (g <= 0) return;
+    var L = h.len * g, ex = h.x + Math.cos(h.a) * L, ey = h.y + Math.sin(h.a) * L;
+    var mx = h.x + Math.cos(h.a + h.bend) * L * .5, my = h.y + Math.sin(h.a + h.bend) * L * .5;
+    c.beginPath(); c.moveTo(h.x, h.y); c.quadraticCurveTo(mx, my, ex, ey);
+    c.lineWidth = h.w;
+    c.strokeStyle = 'rgba(' + (38 + 190 * w | 0) + ',' + (28 + 196 * w | 0) + ',' + (22 + 196 * w | 0) + ',' + (h.o + .35 * w) + ')';
+    c.stroke();
+  }
+  function draw(ms) {
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+    ctx.clearRect(0, 0, W, H);
+    ctx.drawImage(photo, 0, 0);
+    var xp = expression(ms);
+    if (xp.up || xp.focus || xp.left) face(xp.up, xp.focus, xp.left);
+    // mustache
+    var c = ms % CYCLE;
+    dctx.lineCap = ctx.lineCap = 'round';
+    if (c < from || c >= until) {                           // every half second, bake the hairs that won't change
+      from = c; until = c + 500; moving = [];
+      dctx.setTransform(1, 0, 0, 1, 0, 0); dctx.clearRect(0, 0, W, H); dctx.setTransform(1, 0, 0, 1, OX, 0);
+      hairs.forEach(function (h) {
+        if (still(h, from, until)) hair(dctx, h, 1, gray(h, from));
+        else if (h.born < until && h.die + HAIR_OUT > from) moving.push(h);
+      });
+    }
+    ctx.drawImage(done, 0, 0);
+    ctx.save(); ctx.translate(OX, 0);
+    moving.forEach(function (h) { hair(ctx, h, grown(h, c), gray(h, c)); });
+    // lenses
+    // the page's own background, seen through the left lens past the side of my face
+    var bg = getComputedStyle(document.body).backgroundColor;
+    if (bg !== bgSeen && mask.complete && mask.naturalWidth) { bgSeen = bg; paintSeen(bg); }
+    if (seen) ctx.drawImage(seen, -OX, 0);
+    var L = lens(ms / 1000 * 1.25);
+    LENSES.forEach(function (c) {
+      ctx.save(); ctx.beginPath(); ctx.arc(c[0], c[1], c[2] + 2, 0, 7); ctx.clip();
+      if (L[3] > .01) { ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = L[3];
+        ctx.fillStyle = 'rgb(' + (L[0] | 0) + ',' + (L[1] | 0) + ',' + (L[2] | 0) + ')'; ctx.fillRect(c[0] - 60, c[1] - 60, 120, 120); }
+      if (L[4] > .01) { ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = L[4];
+        ctx.fillStyle = '#000'; ctx.fillRect(c[0] - 60, c[1] - 60, 120, 120); }
+      ctx.restore();
+    });
+    ctx.restore();
+  }
+  photo.onload = ready; ready();
+})();
+</script>
+<script>
+/* Sticky notes: new ones keep landing, scattered, until about 100 pile up; then the pile clears and starts again. */
+(function () {
+  var img = document.querySelector('.hl-sticky');
+  if (!img) return;
+  // ten kinds of real-paper imperfection, shaded in gray and tinted per note; they take turns, so ten notes
+  // in a row never repeat a kind. All of them are yellow.
+  var KINDS = ['curl-bottom', 'peel-top-right', 'wavy', 'dog-ear', 'fold-middle', 'cupped', 'curl-left', 'wrinkle', 'lift-bottom-left', 'crumpled'];
+  var NOTES = KINDS.map(function (k) { var i = new Image(); i.src = 'face-loader/notereal-' + k + '.png'; return i; });
+  var YELLOW = 0;
+  function tinted(kind) { return NOTES[kind]; }
+  var W = 438, H = 418, SIZE = 220;                     // canvas matches the old stack picture
+  var EVERY = 4000, DROP = 1, MAX = 100, CLEAR = 600;  // ms between notes, drop-in, pile size, fade-out
+  var SX = (W - SIZE) / 2 - 8, SY = (H - SIZE) / 2 - 8; // how far a note can land from center
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var made = 0, cv, ctx, pile, pctx, count = 0, nextAt = 5000, falling = null,   /* first note at 5s, after the hand */ clearing = 0, seed = 11;
+  function rand() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  function make(mid) {                                  // random spot and tilt, always fully inside the picture; mid = near the center
+    var rot = (rand() * 2 - 1) * 0.4;
+    var e = SIZE / 2 * (Math.abs(Math.cos(rot)) + Math.abs(Math.sin(rot)));
+    var l = e + 6, r = W - e - 22, t = e + 6, b = H - e - 24;   // extra room right and below for the shadow
+    var fx = rand(), fy = rand();
+    if (mid) { fx = .3 + fx * .4; fy = .35 + fy * .3; }
+    return { x: l + fx * Math.max(0, r - l), y: t + fy * Math.max(0, b - t), rot: rot, kind: made % KINDS.length, doodle: made % DOODLES.length, ds: 1 + Math.floor(rand() * 1e6), col: (made++, YELLOW) };
+  }
+  // ---- doodles: quick pen sketches on each note, a little shaky like real handwriting. They take turns too.
+  // ---- doodles: each note has a quick pen sketch of an arrow going from one thing to another, a little shaky
+  // like real handwriting. 20 versions, and they take turns, so 20 notes in a row never repeat one.
+  // [from shape, to shape, arrow style, layout]
+  var DOODLES = [
+    ['box', 'circle', 'curve', 'lr'],     ['word', 'box', 'straight', 'tb'],   ['circle', 'screen', 'loop', 'lr'],
+    ['dot', 'word', 'curve', 'du'],       ['screen', 'check', 'zigzag', 'lr'], ['person', 'box', 'curve', 'dd'],
+    ['triangle', 'circle', 'dashed', 'tb'], ['word', 'cloud', 'loop', 'du'],   ['box', 'box', 'straight', 'lr'],
+    ['cloud', 'word', 'curve', 'rl'],     ['circle', 'diamond', 'zigzag', 'dd'], ['check', 'person', 'dashed', 'lr'],
+    ['diamond', 'box', 'curve', 'tb'],    ['dot', 'circle', 'loop', 'dd'],     ['word', 'word', 'curve', 'tb'],
+    ['person', 'screen', 'straight', 'du'], ['box', 'cloud', 'zigzag', 'rl'],  ['screen', 'circle', 'dashed', 'dd'],
+    ['triangle', 'word', 'loop', 'lr'],   ['cloud', 'check', 'curve', 'du']];
+  var SPOTS = { lr: [[-46, -18], [46, 18]], rl: [[46, -18], [-46, 18]], tb: [[-18, -46], [18, 46]],
+                dd: [[-44, -44], [44, 44]], du: [[-44, 44], [44, -44]] };
+  function doodle(c, n) {
+    var sd = n.ds;
+    function r() { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }
+    function j(v) { return v + (r() - .5) * 5; }               // hand wobble
+    function line(pts) { c.beginPath(); c.moveTo(j(pts[0][0]), j(pts[0][1])); for (var i = 1; i < pts.length; i++) c.lineTo(j(pts[i][0]), j(pts[i][1])); c.stroke(); }
+    function wavy(x0, x1, y, amp) {                             // a line of "handwriting"
+      c.beginPath(); c.moveTo(x0, y);
+      for (var x = x0; x < x1; x += 7) c.quadraticCurveTo(x + 3.5, y + (r() - .5) * amp * 2 - amp * .4, x + 7, y + (r() - .5) * amp);
+      c.stroke();
+    }
+    function ring(cx, cy, rx, ry, turns) {
+      c.beginPath();
+      for (var a = 0; a <= Math.PI * 2 * turns; a += .25) { var k = 1 + (r() - .5) * .08 + a * .01; c.lineTo(cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k); }
+      c.stroke();
+    }
+    function shape(kind, x, y) {                               // draws it, returns how far the arrow should stop from its center
+      switch (kind) {
+        case 'box': line([[x - 20, y - 16], [x + 20, y - 16], [x + 20, y + 16], [x - 20, y + 16], [x - 20, y - 16]]); return 24;
+        case 'circle': ring(x, y, 19, 18, 1.05); return 25;
+        case 'dot': c.beginPath(); c.arc(x, y, 7, 0, 7); c.fill(); return 15;
+        case 'word': wavy(x - 24, x + 24, y, 5); return 22;
+        case 'screen': line([[x - 22, y - 18], [x + 22, y - 18], [x + 22, y + 18], [x - 22, y + 18], [x - 22, y - 18]]); line([[x - 22, y - 8], [x + 22, y - 8]]); return 26;
+        case 'check': line([[x - 15, y - 15], [x + 15, y - 15], [x + 15, y + 15], [x - 15, y + 15], [x - 15, y - 15]]); line([[x - 9, y], [x - 2, y + 8], [x + 12, y - 12]]); return 22;
+        case 'triangle': line([[x, y - 20], [x + 20, y + 15], [x - 20, y + 15], [x, y - 20]]); return 24;
+        case 'diamond': line([[x, y - 21], [x + 21, y], [x, y + 21], [x - 21, y], [x, y - 21]]); return 25;
+        case 'cloud': c.beginPath(); c.arc(x - 12, y + 3, 10, Math.PI * .5, Math.PI * 1.5); c.arc(x - 2, y - 8, 11, Math.PI, Math.PI * 1.9); c.arc(x + 12, y + 1, 10, Math.PI * 1.4, Math.PI * .5); c.closePath(); c.stroke(); return 24;
+        case 'person': ring(x, y - 10, 9, 9, 1.05); c.beginPath(); c.arc(x, y + 20, 17, Math.PI * 1.1, Math.PI * 1.9); c.stroke(); return 24;
+      }
+      return 22;
+    }
+    function arrow(style, x0, y0, x1, y1) {
+      var dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+      var bend = (r() < .5 ? 1 : -1) * L * .28, ex = x1, ey = y1, tx = ux, ty = uy;
+      c.beginPath(); c.moveTo(x0, y0);
+      if (style === 'straight') c.lineTo(j(x1), j(y1));
+      else if (style === 'curve' || style === 'dashed') {
+        if (style === 'dashed') c.setLineDash([9, 8]);
+        var mx = (x0 + x1) / 2 + nx * bend, my = (y0 + y1) / 2 + ny * bend;
+        c.quadraticCurveTo(mx, my, x1, y1); tx = x1 - mx; ty = y1 - my; var tl = Math.hypot(tx, ty); tx /= tl; ty /= tl;
+      } else if (style === 'loop') {                            // a little curl along the way
+        var a = .45, px = x0 + dx * a, py = y0 + dy * a, R = 11;
+        c.lineTo(px, py);
+        c.bezierCurveTo(px + ux * R * 2 + nx * R * 2, py + uy * R * 2 + ny * R * 2, px - ux * R + nx * R * 2.4, py - uy * R + ny * R * 2.4, px + ux * 6, py + uy * 6);
+        c.lineTo(x1, y1);
+      } else if (style === 'zigzag') {
+        for (var z = 1; z < 6; z++) { var f = z / 6, w = (z % 2 ? 1 : -1) * 7; c.lineTo(x0 + dx * f + nx * w, y0 + dy * f + ny * w); }
+        c.lineTo(x1, y1);
+      }
+      c.stroke(); c.setLineDash([]);
+      var hx = -tx * 13, hy = -ty * 13;                         // the arrowhead
+      line([[ex + hx - ty * 9, ey + hy + tx * 9], [ex, ey], [ex + hx + ty * 9, ey + hy - tx * 9]]);
+    }
+    c.save();
+    c.rotate((r() - .5) * .25);
+    c.globalCompositeOperation = 'multiply';
+    r();
+    c.strokeStyle = c.fillStyle = '#111'; c.lineWidth = 4.5 + r() * 1.5;   // black pen
+    c.lineCap = c.lineJoin = 'round';
+    c.globalAlpha = .82;
+    var D = DOODLES[n.doodle], P = SPOTS[D[3]], A = P[0], B = P[1];
+    var ra = shape(D[0], A[0], A[1]), rb = shape(D[1], B[0], B[1]);
+    var dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+    arrow(D[2], A[0] + ux * (ra + 4), A[1] + uy * (ra + 4), B[0] - ux * (rb + 6), B[1] - uy * (rb + 6));
+    c.restore();
+  }
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+  function put(c, n, e, alpha) {                         // draw one note, e = how settled (0..1)
+    c.save();
+    c.globalAlpha = alpha;
+    c.translate(n.x, n.y - 16 * (1 - e)); c.rotate(n.rot * (0.6 + 0.4 * e));
+    var s = 1 + 0.12 * (1 - e); c.scale(s, s);
+    var lt = document.documentElement.getAttribute('data-theme') === 'light';   // light mode: a softer shadow
+    c.shadowColor = lt ? 'rgba(0,0,0,.18)' : 'rgba(0,0,0,.35)'; c.shadowBlur = lt ? 6 : 8; c.shadowOffsetX = 2; c.shadowOffsetY = lt ? 3 : 4;
+    var im = tinted(n.kind, n.col);
+    if (lt) c.filter = 'brightness(1.07)';                 // light mode: the paper a touch brighter
+    c.drawImage(im, -SIZE / 2, -SIZE / 2, SIZE, SIZE);
+    c.shadowColor = 'transparent'; c.filter = 'none';
+    doodle(c, n);
+    c.restore();
+  }
+  var started = false;
+  function ready() {
+    if (started || NOTES.some(function (n) { return !n.complete || !n.naturalWidth; })) return;
+    started = true;
+    cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    cv.className = img.className; cv.setAttribute('aria-hidden', 'true');
+    ctx = cv.getContext('2d');
+    pile = document.createElement('canvas'); pile.width = W; pile.height = H; pctx = pile.getContext('2d');
+    img.replaceWith(cv);
+    for (var i = 0; i < (reduce ? 6 : 3); i++) { put(pctx, make(true), 1, 1); count++; }   // start with a few, near the middle
+    if (reduce) { ctx.drawImage(pile, 0, 0); return; }
+    requestAnimationFrame(function loop(t) { draw(t); requestAnimationFrame(loop); });
+  }
+  function draw(now) {
+    if (clearing) {                                       // pile fades away, then starts over
+      var f = (now - clearing) / CLEAR;
+      ctx.clearRect(0, 0, W, H);
+      if (f < 1) { ctx.globalAlpha = 1 - f; ctx.drawImage(pile, 0, 0); ctx.globalAlpha = 1; return; }
+      pctx.clearRect(0, 0, W, H); count = 0; clearing = 0; nextAt = now; return;
+    }
+    if (!falling && window._hlStickyGo) { window._hlStickyGo = false; falling = { n: make(), born: now }; }   // the turn-taker says drop one
+    ctx.clearRect(0, 0, W, H);
+    ctx.drawImage(pile, 0, 0);
+    if (falling) {
+      var d = Math.min(1, (now - falling.born) / DROP);
+      if (d < 1) put(ctx, falling.n, 1, 1);           // lands as-is, no fade
+      else {
+        put(pctx, falling.n, 1, 1); ctx.clearRect(0, 0, W, H); ctx.drawImage(pile, 0, 0);
+        count++; falling = null; nextAt = now + EVERY - DROP;
+        if (count >= MAX) clearing = now + 900;           // let the full pile sit a beat first
+      }
+    }
+    if (clearing && now < clearing) { /* hold */ }
+  }
+  NOTES.forEach(function (n) { n.onload = ready; }); ready();
+})();
+</script>
+<script>
+/* Waving hand: three slightly different moves that take turns, then repeat.
+   All subtle: 1, a gentle wave; 2, a slightly quicker wave; 3, a tiny lift with one tilt, like saying hi. */
+(function () {
+  var img = document.querySelector('.hl-hand');
+  if (!img || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var MOVES = [
+    { dur: 3200, f: function (t, e) { return { r: 2.5 * e * Math.sin(t * Math.PI * 4) }; } },
+    { dur: 2600, f: function (t, e) { return { r: 2.2 * e * Math.sin(t * Math.PI * 6) }; } },
+    { dur: 2000, f: function (t, e) { return { r: -2 * Math.sin(Math.PI * t), y: -3 * Math.sin(Math.PI * Math.min(1, t * 1.6)) * (t < .625 ? 1 : 0) }; } }
+  ];
+  var turn = 0, busy = false;
+  function wave() {
+    if (busy) return;
+    busy = true;
+    var m = MOVES[turn], t0 = performance.now(); turn = (turn + 1) % MOVES.length;
+    requestAnimationFrame(function step(now) {
+      var t = (now - t0) / m.dur;
+      if (t >= 1) { img.style.rotate = ''; img.style.transform = ''; busy = false; return; }
+      var v = m.f(t, Math.sin(Math.PI * t));               // eases in and out
+      img.style.rotate = v.r.toFixed(2) + 'deg';
+      img.style.transform = v.y ? 'translateY(' + v.y.toFixed(2) + '%)' : '';
+      requestAnimationFrame(step);
+    });
+  }
+  window._hlWave = wave;
+})();
+
+/* The hand, the stickies, and the laptop. The first time through they go in order: hand, sticky, laptop.
+   After that each keeps its own rhythm: the laptop scrolls at a steady, unhurried pace (every 7 seconds: a 2 second glide, then each project sits about 5), the stickies come at random, sometimes two right after each other, sometimes a slow
+   gap, and the hand waves now and then. They can overlap. */
+(function () {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function hand() { window._hlWave && window._hlWave(); setTimeout(hand, 6000 + Math.random() * 5000); }
+  function sticky() {
+    window._hlStickyGo = true;
+    var r = Math.random();
+    setTimeout(sticky, r < .3 ? 450 + Math.random() * 350       // a quick second one
+                     : r < .75 ? 1800 + Math.random() * 1500    // the usual
+                     : 3500 + Math.random() * 2000);            // a slow gap
+  }
+  function laptop() { window._hlLapGo = true; setTimeout(laptop, 7000); }
+  setTimeout(hand, 3000);
+  setTimeout(sticky, 5500);
+  setTimeout(laptop, 8000);
 })();
 </script>
 </body>
