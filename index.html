@@ -2307,7 +2307,7 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
     ctx.beginPath(); ctx.moveTo(49.4, 250); ctx.lineTo(49.4, 13); ctx.arcTo(49.4, 2.4, 61, 2.4, 11); ctx.lineTo(426, 2.4); ctx.stroke();
   }
   function noise(x, y) { var v = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return v - Math.floor(v); }
-  var TAP = { x: 54, y: 34 }, lapI = 0, lapAt = 0;                                 // where the cursor clicks the project
+  var TAP = { x: 85, y: 48 }, lapI = 0, lapAt = 0;   // the cursor rests in the bottom-right corner of the screen, out of the way
   function draw(now) {
     // the projects sit one above the next in a long strip that scrolls down forever: rest on one,
     // glide to the next, and after the last comes the first again
