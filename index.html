@@ -2029,6 +2029,9 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     h.style.scale = '1 ' + k.toFixed(4); unstretchGif(k);
   };
   fit(); addEventListener('resize', () => requestAnimationFrame(fit)); document.fonts && document.fonts.ready.then(fit);
+  // the pictures in the headline change the line breaks, so fit again once they've loaded (first visits load them after the first fit)
+  h.querySelectorAll('img').forEach(i => { if (!i.complete) i.addEventListener('load', () => requestAnimationFrame(fit), { once: true }); });
+  addEventListener('load', () => requestAnimationFrame(fit), { once: true });
 })();
 </script>
 <script id="drop-unfocus">  /* coming back to a page (Back button), don't leave a dropdown link focused */
