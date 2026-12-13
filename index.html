@@ -595,7 +595,7 @@
   /* the case study you're on: the same dark gray circle as the section nav, in the margin left of its number; its name stays white */
   .projects a[aria-current="page"] .num, .projects a[aria-current="page"] .title { color: var(--white); }   /* the case study you're on: bright white */
   .projects:has(a[aria-current="page"]) a:not([aria-current="page"]):not(:hover):not(:focus-visible) :is(.num, .title) { color: #999; }   /* the others step back, so the current one stands out (no dot) */
-  @media (min-width: 641px) { .hl-first { display: block; } }   /* desktop: "Product designer" on a line of its own (phones are too narrow for it) */
+  @media (min-width: 641px) { .hl-first { display: block; } }   /* desktop: "I’m [photo] a product designer" on a line of its own (phones are too narrow for it) */
 </style>
 <style id="theme-light-gray">
 /* Color theme (2026-12-04): text that used to be #999 gray is now light gray (#e2e2e2), body text a step softer,
@@ -1124,6 +1124,21 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     html:not(#x) main.cs { margin-left: calc(var(--g) / 1.458333); margin-right: calc(var(--g) / 1.458333); }   /* main.cs is zoomed by 2100/1440, which scales its margins too */
   }
 </style>
+<style id="headline-pictures">  /* pictures in the headline (2026-12-12): sit on the baseline like words, at a set height (--h, in em, as it
+     looks on screen). The headline is drawn --k times taller (the fit script sets --k), so each picture is laid out --k times
+     taller and drawn 1/--k as tall from its bottom edge; the negative top margin keeps the line spacing as it was. */
+  .hero h1 { --k: 1.25; }
+  .hl-obj { --h: .76; display: inline-block; vertical-align: baseline; width: auto;
+            height: calc(var(--h) * 1em * var(--k)); margin-top: calc(.6em - var(--h) * 1em * var(--k));
+            transform-origin: 50% 100%; scale: 1 calc(1 / var(--k));
+            margin-left: .24em; margin-right: .05em; }   /* same gap on both sides: a word space (about .19em) follows each picture */
+  .nowrap-obj { white-space: nowrap; }   /* keeps a picture with its words */
+  .hl-me     { --h: 1.1; }    /* reaches a little above the letters */
+  @media (max-width: 640px) { .hl-me { --h: 1.14; } }   /* phones: a bit bigger */
+  .hl-hand   { --h: .86; }    /* fingers reach a little above the letters */
+  .hl-pad    { --h: .92; }    /* sticky pad with an orange pencil beside it */
+  .hl-laptop { --h: .74; }    /* front-facing laptop, blue screen and pixel cursor, about as tall as the capitals */
+</style>
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true">
@@ -1429,7 +1444,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   <!-- Previous headline, saved in case it comes back:
   <h1 class="trim">I help teams build apps people actually use by figuring out what their users need. Oh, and I&nbsp;make things pretty too.</h1>
   -->
-  <h1 class="trim"><span class="hl-first">Product designer</span> for teams, agencies, and freelancers who need extra hands for projects&#8288;—from research to final&nbsp;designs.</h1>
+  <h1 class="trim"><span class="hl-first"><span class="nowrap-obj">I’m<img class="hl-obj hl-me" src="face-loader/head-photo-smile.png" alt="" aria-hidden="true"> a</span> product designer</span> for teams, agencies, and freelancers who need extra hands<img class="hl-obj hl-hand" src="face-loader/hand.png" alt="" aria-hidden="true"> from research<img class="hl-obj hl-pad" src="face-loader/pad-pencil.png" alt="" aria-hidden="true"> to final&nbsp;<span class="nowrap-obj">designs<img class="hl-obj hl-laptop" src="face-loader/laptop4-cursor.png" alt="" aria-hidden="true"></span></h1>
 </main>
 
 <!-- Available for Projects removed 2026-12-04; it was:
@@ -1926,7 +1941,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
         }
       }
       const room = h.offsetTop + h.offsetHeight - (headBottom + TOP);
-      h.style.scale = '1 ' + Math.min(STRETCH, room / h.offsetHeight).toFixed(4);
+      h.style.scale = '1 ' + Math.min(STRETCH, room / h.offsetHeight).toFixed(4); h.style.setProperty('--k', Math.min(STRETCH, room / h.offsetHeight).toFixed(4));
       return;
     }
     const avail = hero.clientHeight - parseFloat(getComputedStyle(h).bottom) - (headBottom + GAP);
@@ -1950,7 +1965,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     // one fixed stretch on every screen, unless that would push the top closer than TOP to the header
     const room = h.offsetTop + h.offsetHeight - (headBottom + TOP);
     const k = Math.min(STRETCH, room / h.offsetHeight);
-    h.style.scale = '1 ' + k.toFixed(4);
+    h.style.scale = '1 ' + k.toFixed(4); h.style.setProperty('--k', k.toFixed(4));   /* the pictures in it read --k to stay unstretched */
   };
   fit(); addEventListener('resize', () => requestAnimationFrame(fit)); document.fonts && document.fonts.ready.then(fit);
 })();
