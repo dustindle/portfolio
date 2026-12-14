@@ -1151,7 +1151,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     .hero h1 .hl-gif { margin-left: .16em; margin-right: 0; position: relative; z-index: -1; scale: 1.37 calc(1.37 / var(--k)); transform-origin: 75% 100%; translate: .12em .75em; }   /* 2026-12-13: bigger than the original 1.27 (tried 1.45, a touch too big) */   /* dropped one line: its bottom lines up with "for" */   /* drawn bigger than its spot in the line, growing up from the baseline */
     .hero h1 .hl-hand { margin-left: .09em; margin-right: -.08em; }   /* tighter before and after the hand (2026-12-13; was .17em / 0) */
     .hero { overflow-x: clip; }   /* whatever spills past the right edge (my head) is cut off, never side-scrolls */
-    .hero h1 .hl-laptop { position: relative; z-index: -1; scale: 1.18 calc(1.18 / var(--k)); transform-origin: 0 100%; }   /* phones: the laptop 18% bigger (was 30%: it reached too far into the line above), growing up and right from its bottom left corner, a little into the line above and behind the letters (2026-12-13) */
+    .hero h1 .hl-laptop { position: relative; z-index: -1; scale: 1.07 calc(1.07 / var(--k)); transform-origin: 0 100%; }   /* phones: the laptop 7% bigger, bottom fixed, so it leaves "to" some room above it (tried 30% and 18%: it ran into the line above), growing up and right from its bottom left corner, a little into the line above and behind the letters (2026-12-13) */
     .hero h1 .hl-sticky { margin-right: -.2em; translate: 0 .32em; }   /* less room before "to"; centered between the lines above and below */   /* a little less room around the hand */
   }
    /* phones: it wraps to the start of a line, so it stays letter height and clears the line above */
@@ -1179,7 +1179,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   .hl-ear  { --h: .8; margin-left: .1em; margin-right: .02em; }
   .hl-sticky { --h: 1.11; margin-left: .1em; margin-right: .02em; translate: 0 .24em; }   /* stack of sticky notes, nudged below the baseline so it covers less of the line above */
   .hero h1 .hl-sticky { margin-left: .1em; }   /* tucks the notes a little closer to "research" */
-  .hl-hand { --h: 1.06; margin-left: .07em; margin-right: 0; translate: 0 .24em; }   /* 2026-12-13: taller by .1em, all of it downward (its top stays put) */
+  .hl-hand { --h: .99; margin-left: .07em; margin-right: 0; translate: 0 .17em; }   /* 2026-12-13: top where it always was; reaches a little less into the line below (tried 1.06 / .24em) */
   .hero h1 .hl-hand { position: relative; z-index: 1; }      /* the hand sits in front of the line above it... */
   .hero h1 .after-hand { position: relative; z-index: 2; }   /* ...and behind the words after it, on the line below */   /* a bit bigger, dipping slightly into the line below */
   .home-more { padding: 120px 36px 160px; color: var(--gray); }
