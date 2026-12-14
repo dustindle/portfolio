@@ -1148,8 +1148,10 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     .hero h1 .hl-laptop { --h: .72; translate: 0 .11em; }   /* a little smaller, base raised, top where it was */
   }
   @media (max-width: 640px) {                                /* phones: me a little into the letters on both sides, tucked behind them */
-    .hero h1 .hl-gif { margin-left: .16em; margin-right: 0; position: relative; z-index: -1; scale: 1.27 calc(1.27 / var(--k)); transform-origin: 100% 100%; translate: .12em .75em; }   /* dropped one line: its bottom lines up with "for" */   /* drawn bigger than its spot in the line, growing up from the baseline */
+    .hero h1 .hl-gif { margin-left: .16em; margin-right: 0; position: relative; z-index: -1; scale: 1.45 calc(1.45 / var(--k)); transform-origin: 75% 100%; translate: .12em .75em; }   /* 2026-12-13: bigger (was 1.27), growing a little past the right edge */   /* dropped one line: its bottom lines up with "for" */   /* drawn bigger than its spot in the line, growing up from the baseline */
     .hero h1 .hl-hand { margin-left: .09em; margin-right: -.08em; }   /* tighter before and after the hand (2026-12-13; was .17em / 0) */
+    .hero { overflow-x: clip; }   /* whatever spills past the right edge (my head) is cut off, never side-scrolls */
+    .hero h1 .hl-laptop { position: relative; z-index: -1; scale: 1.3 calc(1.3 / var(--k)); transform-origin: 0 100%; }   /* phones: the laptop 30% bigger, growing up and right from its bottom left corner, a little into the line above and behind the letters (2026-12-13) */
     .hero h1 .hl-sticky { margin-right: -.2em; translate: 0 .32em; }   /* less room before "to"; centered between the lines above and below */   /* a little less room around the hand */
   }
    /* phones: it wraps to the start of a line, so it stays letter height and clears the line above */
