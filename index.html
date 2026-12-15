@@ -737,7 +737,7 @@ html[data-theme="light"] :is(.lt-lid, .lt-base) img { filter: brightness(2.1) co
 html[data-theme="light"] .lt-notch { background: #8f8f8f; }
 html[data-theme="light"] .tablet { background: #ececec; }
 .hero h1 .hl-hand { filter: contrast(1.12) brightness(.95); }   /* deeper shadows, to sit with my photo */
-html[data-theme="light"] .hero h1 .hl-hand { filter: contrast(1.15) saturate(1.05); }   /* the hand: a touch more contrast on white */   /* the tablet: a light bezel */
+html[data-theme="light"] .hero h1 .hl-hand { filter: contrast(1.15) saturate(1.05); }
 html[data-theme="light"] .tablet::after { border-color: #d2d2d2; }
 html[data-theme="light"] .pv::before, html[data-theme="light"] .pv-bezel { background: #ececec; }   /* the big screen: light frame around the slides */
 html[data-theme="light"] .pv::after { border-color: #d2d2d2; }
@@ -749,7 +749,13 @@ html[data-theme="light"].alt-theme :is(.back:hover, .burger:hover, .burger:focus
 html[data-theme="light"].alt-theme :is(.pill:hover, .toggle:hover, .toggle:focus-visible, .icon:hover) { border-color: var(--hov) !important; }
 /* light: the Nike swooshes in the Case Studies list are black, not white */
 html[data-theme="light"] .projects .logo[src*="nike"] { filter: brightness(0); }
-html[data-theme="light"] .projects .logo[src*="vinfast"] { filter: invert(1) brightness(1.3); }   /* the VinFast V is near-white too: flipped dark so it shows */
+html[data-theme="light"] .projects .logo[src*="vinfast"] { filter: grayscale(1) invert(1) brightness(.75) contrast(1.3); }
+/* light (2026-12-14): the Projects list logos on the homepage too: the Nike swoosh black, the chrome VinFast V flipped to dark chrome */
+html[data-theme="light"] .hp-logo[src*="nike"] { filter: brightness(0); }
+html[data-theme="light"] .hp-logo[src*="vinfast"] { filter: grayscale(1) invert(1) brightness(.75) contrast(1.3); }
+/* light: the snowflakes in the quote go dark (the crystal flipped to dark gray), and their color flashes lighten instead of multiply */
+html[data-theme="light"] .q-snow i::before { background-image: url(face-loader/snowflake-light.webp); filter: none; }   /* a dark copy with firmer edges: the original is white with see-through edges, so inverting it only made it gray */
+html[data-theme="light"] .q-snow b { mix-blend-mode: screen; }   /* the VinFast V is near-white too: flipped dark so it shows */
 /* light: the logo is the 8 ball from the loading animation, scaled down (black, thin gray outline, white spot up and to the right) */
 .bm-eight { display: none; }
 .bm-eight circle:first-child { stroke: none; }   /* no outline (2026-12-08) */
@@ -1136,7 +1142,9 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
             height: calc(var(--h) * 1em * var(--k)); margin-top: calc(.6em - var(--h) * 1em * var(--k));
             transform-origin: 50% 100%; scale: 1 calc(1 / var(--k)); }
   .hl-gif  { --h: 1.26; }   /* like the hand: reaches a little above the letters */   /* like the hand: reaches a little above the letters */
-  @media (max-width: 640px) { .hl-gif { --h: 1.3; } }   /* phones: after "I'm a product", as big as fits on that line */
+  @media (max-width: 640px) { .hl-gif { --h: 1.3; } }
+  .hl-gif.hl-hat { --h: calc(1.26 * 784 / 760); }   /* hats test: 24px of room above the photo for the hat's top; same width, same bottom */
+  @media (max-width: 640px) { .hl-gif.hl-hat { --h: calc(1.3 * 784 / 760); } }   /* phones: after "I'm a product", as big as fits on that line */
   /* same gap on both sides of every picture (0.24em, the gap after the photo).
      Pictures sit right after a word with no space, so the left gap is all margin;
      a word space (about .19em) follows each one, so the right margin only adds .05em. */
@@ -1144,6 +1152,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   .hero h1 .hl-laptop { margin-left: .15em; }   /* the laptop a little closer to "designs" */
   @media (min-width: 641px) {                                /* desktop: tighter around me (half the gap) and the hand */
     .hero h1 .hl-gif  { margin-left: .12em; margin-right: -.10em; }
+    .hero h1 .gif-slot-s .hl-gif { margin-left: 0; margin-right: .12em; }   /* first on the line, before "I'm" */
     .hero h1 .hl-hand { margin-left: .08em; margin-right: -.08em; }   /* tighter before and after the hand (2026-12-13; was .16em / 0) */
     .hero h1 .hl-laptop { --h: .72; translate: 0 .11em; }   /* a little smaller, base raised, top where it was */
   }
@@ -1180,8 +1189,25 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   .hl-sticky { --h: 1.11; margin-left: .1em; margin-right: .02em; translate: 0 .24em; }   /* stack of sticky notes, nudged below the baseline so it covers less of the line above */
   .hero h1 .hl-sticky { margin-left: .1em; }   /* tucks the notes a little closer to "research" */
   .hl-hand { --h: .99; margin-left: .07em; margin-right: 0; translate: 0 .17em; }   /* 2026-12-13: top where it always was; reaches a little less into the line below (tried 1.06 / .24em) */
+  .home-projects .hp-head, .home-projects cite { font-weight: inherit !important; }   /* one weight for everything (550, like About and the case studies) */
   .hero h1 .hl-hand { position: relative; z-index: 1; }      /* the hand sits in front of the line above it... */
   .hero h1 .after-hand { position: relative; z-index: 2; }   /* ...and behind the words after it, on the line below */   /* a bit bigger, dipping slightly into the line below */
+  /* two toy plates (blue and green) after "agencies, and" (desktop, in front of the letters) or "freelancers" (phones, tucked
+     behind them). .brick-at is a zero-width point on the baseline at the end of the word, so the words wrap exactly as
+     before. The bottom plate slides out to the right, rises behind the other, and drops onto it, over and over;
+     the script below moves them. The headline is drawn --k times taller, so heights are divided by --k. (2026-12-14) */
+  .brick-at { position: relative; display: inline-block; width: 0; height: 0; vertical-align: baseline; }
+  @media (min-width: 641px) { .hero h1 .over-brick { position: relative; z-index: 4; } }
+  @media (min-width: 641px) { .hero h1 .hl-hand { z-index: 5; } .hero h1 .after-hand { z-index: 6; } }   /* desktop: the hand stays in front of "freelancers" above it, behind the words after it */   /* desktop: "freelancers" sits in front of the bricks */
+  .brick-d { width: .93em; margin-left: -.1em; margin-right: .1em; z-index: 3; }   /* desktop: the bricks sit before "teams", take up room, and may overlap the line above a little */
+  .brick-box { --bw: 1.3em; position: absolute; left: -.19em; bottom: -.25em; width: var(--bw); height: 0; }
+  .brick-box canvas { position: absolute; left: 0; bottom: 0; display: block; }
+  .brick-m { display: none; }
+  @media (max-width: 640px) {
+    .brick-d { display: none; }
+    .brick-m { display: inline-block; width: .92em; margin-right: .12em; }   /* phones: the bricks sit before "and freelancers" and take up room */
+    .brick-m .brick-box { --bw: 1.49em; left: -.3em; bottom: -.36em; z-index: auto; }
+  }
   .home-more { padding: 120px 36px 160px; color: var(--gray); }
   @media (max-width: 640px) { .home-more { padding: 72px 16px 120px; } }
   @media (min-width: 2101px) { .home-more { margin-left: var(--g); margin-right: var(--g); } }
@@ -1192,6 +1218,197 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   .home-more cite { display: block; margin-top: .3em; font-style: italic; font-weight: 550; color: #e2e2e2; }
   .home-more cite .nb { white-space: nowrap; }
   .home-more .hang { display: inline-block; margin-left: -.36em; width: .36em; }
+</style>
+<style id="home-projects-test">   /* test (2026-12-14): projects listed under the headline, in the headline's type; the title is set like the
+     About page's section titles (italic, 550, the lightest text color) */
+  .home-projects { padding: calc(120 * var(--u)) calc(36 * var(--u)) calc(160 * var(--u)); font-weight: 550; letter-spacing: -0.04em;
+                   line-height: .754; color: var(--gray); }
+  @media (max-width: 640px) { .home-projects { padding: 72px 16px 96px; } }   /* phones: the same size as the headline too (the script copies it) */
+  .hp-head, .hp-list a { display: block; padding-top: .2em; }                      /* room for the 1.25x stretch */
+  .hp-t { display: inline-block; transform-origin: left bottom; scale: 1 1.25; }   /* drawn 1.25x taller, like the headline */
+  .hp-head { font: inherit; font-style: italic; font-weight: 550; color: #e2e2e2; margin: 0 0 .3em; }
+  .hp-list { list-style: none; margin: 0; padding: 0; }
+  .hp-list li + li { margin-top: .012em; }   /* rows step down a touch more than the headline's line pitch (.906em + .06em) */
+  .hp-list a { color: inherit; text-decoration: none; display: flex; align-items: flex-end; gap: .161em; transition: color .2s; }
+  .hp-list a:is(:hover, :focus-visible) { color: #999; }
+  .hp-logo { width: .738em; height: .738em; object-fit: contain; flex: none; margin: 0 0 .02em -.059em; border-radius: .1em; transform-origin: 50% 100%; }
+  .hp-logo[src*="nike"] { scale: .84; } .hp-logo[src*="vaxcare"] { scale: .9; } .hp-logo[src*="vinfast"] { scale: .7; }   /* balanced like the dropdown's logos */
+  /* the quote: set like the About page's (text in the body color, the source italic in the lightest color on its own line) */
+  .hp-quote { margin: 0; padding-top: 1.1em; }
+  .hp-quote blockquote { margin: 0; }
+  .hp-quote p { margin: 0; line-height: .725; transform-origin: left top; scale: 1 1.25; }   /* 1.25x taller like the rest; a script adds the extra height below */
+  .hp-quote cite { display: block; margin-top: .3em; font-style: italic; font-weight: 550; color: #e2e2e2; }
+  .hp-quote cite .nb { white-space: nowrap; }
+  @media (max-width: 640px) {   /* phones, at the headline's size: long names wrap, so each is stretched from its top and the
+                                   script below adds the extra height underneath; the source line may wrap too */
+    .hp-head, .hp-list a { padding-top: 0; }
+    .hp-list li + li { margin-top: -.056em; }   /* the same .06em extra here too */
+    .hp-t { transform-origin: left top; }
+    .hp-list a { align-items: flex-start; }
+    .hp-logo { margin-top: .072em; translate: 0 .103em; }   /* lined up with the first line the same way as on desktop and in the dropdown */
+    .hp-quote cite .nb { white-space: nowrap; }   /* "Design Leader," stays on one line; "Nike" goes below */
+  }
+  /* the Swiss Army knife (creativity, craft, and curiosity): after "craft, and" on desktop, after "curiosity" on phones (in place of its period) */
+  .hp-quote { --k: 1.25; }
+  .q-knife { --h: .95; display: inline-block; vertical-align: baseline; width: auto; height: calc(var(--h) * 1em * var(--k)); margin: calc(.6em - var(--h) * 1em * var(--k)) 0 0 .24em;
+             transform-origin: 50% 100%; scale: 1 calc(1 / var(--k)); translate: 0 .12em; }
+  /* Match after "ideas" (2026-12-14). */
+  .q-nb { white-space: nowrap; }   /* "ideas [object] to the" stays on one line; "table." ends the quote */
+  /* Snowflake after "original" (2026-12-14): a real photo on black, slowly turning. */
+  .q-snow { --h: .9; display: inline-block; vertical-align: baseline; position: relative; height: calc(var(--h) * 1em * var(--k)); aspect-ratio: 1; margin: calc(.6em - var(--h) * 1em * var(--k)) 0 0 .14em; transform-origin: 50% 100%; scale: 1 calc(1 / var(--k)); translate: 0 .06em; }
+  .q-snow i { position: absolute; inset: 0; background: url(face-loader/snowflake.webp) center / contain no-repeat; animation: q-snow-turn 40s linear infinite; }
+  /* phones (2026-12-14): the cloud leaves the "ideas" line (so "ideas to the table.”" fits on one line) and sits on its own
+     between the quote and the attribution; desktop keeps it inline after "ideas" */
+  .hp-quote .q-cloud-m { display: none; }
+
+  @media (max-width: 640px) {
+    .hp-quote .q-cloud:not(.q-cloud-m) { display: none; }
+    .hp-quote .q-cloud-m { display: none !important; width: 1.5em; height: 1.05em; margin: .02em 0 0; scale: 1 calc(1 / var(--k)); transform-origin: 0 0; }
+    .hp-quote .q-cloud-m .qc3 { left: .3em; top: 0; bottom: auto; }
+    .hp-quote .q-cloud-m .qc2 { left: .167em; top: .78em; bottom: auto; }
+    .hp-quote .q-cloud-m .qc1 { left: .038em; top: .99em; bottom: auto; }
+  }
+  @media (max-width: 640px) { .q-snow { translate: 0 .16em; } }   /* phones: snowflake sits a little lower */
+  @keyframes q-snow-turn { to { rotate: 360deg; } }
+  /* crystal (2026-12-14): the flake itself is white; now and then a few small spots on its arms flash prism colors (a white
+     center ringed by the spectrum, like light through cut crystal), each in its own rhythm, then fade back to white.
+     The flake image moves to ::before so its white filter doesn't wash out the colors. */
+  .q-snow i { background: none; isolation: isolate; }
+  .q-snow { z-index: 3; }   /* in front of the letters it overlaps */
+  /* a second snowflake on the left of "original" (the first is on its right) (2026-12-14): turns the other way, its flashes out of step */
+  .hp-quote .q-snow { --h: .8; }
+  /* the same visible gap (.1em) between each flake and "original": the arms reach the edge of the box as it turns, so the
+     gap is measured from the box to the letters' ink and they never overlap (desktop about 12px each side) */
+  .hp-quote .q-snow.q-snow-2 { margin-right: .067em; } .hp-quote .q-snow:not(.q-snow-2) { margin-left: .083em; }
+  @media (max-width: 640px) { .hp-quote .q-snow.q-snow-2 { margin-right: .128em; } .hp-quote .q-snow:not(.q-snow-2) { margin-left: .143em; } }   /* phones: about 7px each side */
+  @media (min-width: 641px) { .hp-quote .q-snow { --h: .72; } }   /* desktop: a little smaller so the line still fits */   /* both the same size, small enough to share the line with "original" */
+  .q-snow-2 { translate: 0 .06em; }
+  .hp-quote .q-snow-2 { margin-left: 0; }   /* sits just before "original" (the space before it is the gap) */
+  .q-snow-2 i { animation-direction: reverse; animation-duration: 52s; }
+  .q-snow-2 .sp1 { animation-delay: 1.6s; } .q-snow-2 .sp2 { animation-delay: .5s; } .q-snow-2 .sp3 { animation-delay: 3.1s; }
+  @media (max-width: 640px) { .hp-quote .q-snow { --h: .74; } .hp-quote .q-snow { translate: 0 .1em; } }   /* phones: centered on the lowercase letters of "original" */
+  .q-snow i::before { content: ""; position: absolute; inset: 0; background: url(face-loader/snowflake.webp) center / contain no-repeat;
+    filter: grayscale(1) brightness(1.28) contrast(1.08); }
+  .q-snow b { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: 0;
+    -webkit-mask: url(face-loader/snowflake.webp) center / contain no-repeat; mask: url(face-loader/snowflake.webp) center / contain no-repeat;
+    --p: #fff 0, #ffe25a 1.3%, #ff9a3c 2.7%, #ff4d7a 4.1%, #a05bff 5.5%, #3fa9ff 6.9%, #3dffa8 8.3%, transparent 10.5%; }   /* bolder spectrum, a touch bigger */
+  .q-snow .sp1 { background: radial-gradient(circle at 30% 22%, var(--p)), radial-gradient(circle at 74% 62%, var(--p)); animation: q-snow-sp 3.1s ease-in-out .2s infinite; }
+  .q-snow .sp2 { background: radial-gradient(circle at 63% 28%, var(--p)), radial-gradient(circle at 26% 70%, var(--p)); animation: q-snow-sp 3.7s ease-in-out 1.1s infinite; }
+  .q-snow .sp3 { background: radial-gradient(circle at 50% 50%, var(--p)), radial-gradient(circle at 82% 40%, var(--p)), radial-gradient(circle at 40% 85%, var(--p)); animation: q-snow-sp 4.3s ease-in-out 2.2s infinite; }
+  @keyframes q-snow-sp { 0%, 45%, 100% { opacity: 0; } 60% { opacity: 1; } 75% { opacity: .85; } }   /* flashes more often and stay a little longer */
+  @media (prefers-reduced-motion: reduce) { .q-snow b { animation: none; } }
+
+  @media (prefers-reduced-motion: reduce) { .q-snow i { animation: none; } }
+  /* Thought bubble after "ideas" (2026-12-14): a soft 3D cloud (cut from a white background; shaded on the left, the dots placed
+     to trail down toward "ideas"). The cloud is centered on the line and the two dots sit below it; all three float gently, each at its own pace. */
+  .q-cloud { position: relative; display: inline-block; vertical-align: baseline; width: 1.14em; height: calc(.9em * var(--k)); margin: calc(.6em - .9em * var(--k)) .01em 0 .22em; transform-origin: 50% 100%; scale: 1 calc(1 / var(--k)); }
+  .q-cloud i { position: absolute; display: block; background: 0 0 / 100% 100% no-repeat; }
+  .q-cloud .qc1 { left: .96em; bottom: -.25em; width: .142em; height: .141em; background-image: url(face-loader/bubble-1.webp); animation: qc-float 4.2s ease-in-out -1.1s infinite alternate; }
+  .q-cloud .qc2 { left: .749em; bottom: -.149em; width: .224em; height: .224em; background-image: url(face-loader/bubble-2.webp); animation: qc-float 5.3s ease-in-out -2.4s infinite alternate; }
+  .q-cloud .qc3 { left: 0; bottom: -.01em; width: 1.14em; height: .9em; background-image: url(face-loader/bubble-3.webp); animation: qc-drift 8s ease-in-out infinite alternate; }
+  @media (max-width: 640px) { .q-cloud .qc1 { left: .96em; bottom: -.18em; } .q-cloud .qc2 { left: .75em; bottom: -.09em; } }   /* phones: dots trail down to the right, clear of the closing quote on the line below */
+  @keyframes qc-float { 0% { transform: translate(0, 0); } 50% { transform: translate(.012em, -.03em); } 100% { transform: translate(-.01em, -.012em); } }
+  @keyframes qc-drift { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(.025em, -.025em) scale(1.018); } 100% { transform: translate(-.015em, .01em) scale(.99); } }
+  @media (prefers-reduced-motion: reduce) { .q-cloud i { animation: none; } }
+  /* Match (photo: real wood, head, and flame), tilted 62deg, long like a real match; the flame burns straight up and the head chars while it burns. */
+  .q-match { position: relative; display: inline-block; vertical-align: baseline; width: 1.17em; height: calc(1.2em * var(--k)); margin: calc(.6em - 1.2em * var(--k)) .06em 0 .14em;   /* after "ideas" */ transform-origin: 50% 100%; scale: 1 calc(1 / var(--k)); }
+  .q-match i, .q-match .mt-stick, .q-match .mt-flame, .q-match .mt-glow { position: absolute; display: block; pointer-events: none; }
+  .q-match .mt-stick { left: 0; bottom: .05em; width: .096em; height: 1.16em; transform-origin: 50% 100%; rotate: 62deg; }
+  .q-match .mt-stick i { inset: 0; background: url(face-loader/match-stick.webp) 0 0 / 100% 100% no-repeat; }
+  .q-match .mt-stick .mt-char { filter: brightness(.2) saturate(.2) contrast(1.3); clip-path: inset(0 0 83.4% 0); opacity: 0; animation: mt-char 7s infinite; }
+  .q-match .mt-flame { left: .91em; bottom: .555em; width: .256em; height: .594em; transform-origin: 49% 100%; animation: mt-life 7s infinite; }
+  .q-match .mt-flame i { inset: 0; background: url(face-loader/match-flame.webp) 0 0 / 100% 100% no-repeat; transform-origin: 49% 100%; animation: mt-flick .9s ease-in-out infinite alternate; }
+  .q-match .mt-glow { left: 1.04em; bottom: .83em; width: 1.6em; height: 1.6em; translate: -50% 50%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 150, 50, .2), rgba(255, 120, 30, .06) 60%, transparent); animation: mt-glow 7s infinite; }
+  @keyframes mt-life {
+    0%, 6% { opacity: 0; transform: scale(.2); }
+    9% { opacity: 1; transform: scale(1.3, 1.2); }
+    14% { transform: scale(1); }
+    68% { opacity: 1; transform: scale(1); }
+    76%, 100% { opacity: 0; transform: scale(.35, .5); }
+  }
+  @keyframes mt-flick {
+    0% { transform: scale(1, 1) skewX(0); }
+    30% { transform: scale(.97, 1.04) skewX(1.5deg); }
+    60% { transform: scale(1.02, .97) skewX(-1deg); }
+    100% { transform: scale(.98, 1.03) skewX(.8deg); }
+  }
+  @keyframes mt-glow { 0%, 6% { opacity: 0; } 9% { opacity: 1; } 14%, 68% { opacity: .8; } 76%, 100% { opacity: 0; } }
+  @keyframes mt-char { 0%, 9% { opacity: 0; } 40%, 70% { opacity: .92; } 80%, 100% { opacity: 0; } }   /* back to red as the flame goes out */
+  @media (prefers-reduced-motion: reduce) {
+    .q-match * { animation: none !important; }
+    .q-match .mt-flame { opacity: 1; } .q-match .mt-glow { opacity: .8; } .q-match .mt-stick .mt-char { opacity: .92; }
+  }
+  @media (max-width: 640px) { .hp-quote .q-knife-m.q-mt { --h: .64; margin-left: .16em; transform-origin: 0 100%; scale: 1.2 calc(1.2 / var(--k)); translate: 0 .18em; } }   /* phones: drawn 20% bigger without taking more room (so it stays on the "curiosity" line), moved down into the line below */
+  /* multitool (2026-12-14): tools swing out from their rivets one at a time, then fold back behind the handles */
+  .q-mt { position: relative; aspect-ratio: 484 / 311; overflow: clip; }   /* folded tools (invisible, rotated) never stick out to cause side-scrolling */   /* Swiss Army knife, already angled up and to the right */
+  .q-mt b, .q-mt i { position: absolute; inset: 0; }
+  .q-mt i { background: url(face-loader/swiss-knife.webp) 0 0 / 400% 100% no-repeat; }
+  .q-knife.q-mt { --h: .71; }   /* 25% smaller (2026-12-14; was .95) */   /* 10% smaller (2026-12-14; was 1.45); bottom stays on the baseline */
+  .q-knife-m.q-mt { margin-left: .16em; translate: 0 .08em; }   /* after "curiosity" everywhere (2026-12-14) */
+  .q-knife-c.q-mt { margin: calc(.6em - var(--h) * 1em * var(--k)) .2em 0 0; translate: 0 .08em; }   /* before "of creativity" everywhere (2026-12-14) */
+  @media (min-width: 641px) {   /* desktop: the quote keeps the same lines at every width, like the headline (it scales with the window) */
+    .hp-quote .ql { display: block; white-space: nowrap; }
+    .hp-quote .ql-tight { letter-spacing: -.05em; }   /* "curiosity. He asks questions" is 1% too long for the column: 0.01em tighter */
+  }
+  @media (max-width: 640px) { .hp-quote .hang { display: inline-block; margin-left: -.36em; width: .36em; } }   /* phones: the opening mark hangs in the margin */
+  html[data-theme="light"] .hp-quote cite { color: #000; }
+  html:is([data-theme="blue"], [data-theme="yellow"]) .hp-quote cite { color: var(--zhd); }
+  html[data-theme="light"] .hp-head { color: #000; }
+  html[data-theme="light"] .hp-list a:is(:hover, :focus-visible) { color: #767676; }
+  html:is([data-theme="blue"], [data-theme="yellow"]) .home-projects { color: var(--zt); }
+  html:is([data-theme="blue"], [data-theme="yellow"]) .hp-head { color: var(--zhd); }
+  html:is([data-theme="blue"], [data-theme="yellow"]) .hp-list a:is(:hover, :focus-visible) { color: var(--zh); }
+</style>
+<script>   /* the list uses the headline's size, which a script fits to the window. Phones: everything (headline,
+              Projects, the names, the quote) uses one size, the case study titles' (names may wrap; no logos); the
+              headline keeps its lines (it's narrowed by the same amount, and its pictures are sized in ems) */
+(function () {
+  function fit() {
+    var h = document.querySelector('.hero h1'), s = document.querySelector('.home-projects'), list = document.querySelector('.hp-list');
+    if (!h || !s) return;
+    var phone = matchMedia('(max-width: 640px)').matches;
+    function reset() { h.classList.remove('fit-small'); delete h.dataset.applied; h.style.width = h.style.fontWeight = h.style.letterSpacing = s.style.fontWeight = ''; }
+    if (h.dataset.applied && h.style.fontSize !== h.dataset.applied) reset();   // the headline was refitted: start over
+    if (!phone && h.dataset.applied) reset();
+    var base = h.dataset.applied ? parseFloat(h.dataset.base) : parseFloat(getComputedStyle(h).fontSize);
+    s.style.fontSize = base + 'px';
+    if (list) {
+      list.style.fontSize = ''; s.style.fontWeight = ''; list.style.whiteSpace = '';
+      if (phone) {
+        {
+          var T = Math.min(base, Math.max(36, Math.min(83, innerWidth * .12)));   // the case study titles' size (12vw), never bigger than the headline's own fit
+          list.style.fontSize = ''; s.style.fontSize = T + 'px';
+          if (!h.dataset.applied) { h.dataset.base = base; h.dataset.baseW = parseFloat(getComputedStyle(h).width); }
+          var again = h.dataset.applied && Math.abs(parseFloat(h.dataset.applied) - T) < .01;   // already set up at this size: leave it
+          if (!again) {
+          h.style.fontSize = T + 'px'; h.style.width = (+h.dataset.baseW) * T / (+h.dataset.base) + 'px'; h.dataset.applied = h.style.fontSize;
+          }
+        }
+      }
+    }
+    document.querySelectorAll('.hp-t').forEach(function (t) { t.parentNode.style.paddingBottom = phone ? t.offsetHeight * .25 + 'px' : ''; });
+    var q = document.querySelector('.hp-quote p');
+    if (q) q.parentNode.style.paddingBottom = q.offsetHeight * .25 + 'px';   // room for the stretch
+  }
+  function later() { requestAnimationFrame(function () { setTimeout(fit, 0); }); }   // after the headline has been fitted
+  var lastW = innerWidth; addEventListener('load', later);
+  addEventListener('resize', function () { if (innerWidth === lastW) return; lastW = innerWidth; later(); });   // phones fire resize while scrolling (the address bar): only a real width change refits
+  if (document.fonts) document.fonts.ready.then(later); setTimeout(fit, 600);
+})();
+</script>
+<style id="drop-match">   /* the Case Studies dropdown matches the homepage project list: the same size, logo size, and spacing */
+  @media (min-width: 641px) {
+    .projects { --hpfs: min(122px, calc((100vw - 72px) * .08918)); --nfs: var(--hpfs); }   /* the homepage headline's size (1368px wide at 122px) */
+    .projects .title { font-size: var(--hpfs); }
+    .projects { gap: calc(var(--hpfs) * .164); }   /* 2026-12-14: rows as far apart as the homepage list (.232 -> .164) */
+    .projects a { gap: calc(var(--hpfs) * .161); }
+    .projects a .logo { width: calc(var(--hpfs) * .738); height: calc(var(--hpfs) * .738); margin-left: calc(var(--hpfs) * -.059); }
+  }
+  @media (max-width: 640px) {
+    .projects a { gap: calc(var(--pfs) * .161); }
+    .projects a .logo { width: calc(var(--pfs) * .738); height: calc(var(--pfs) * .738); margin-top: 0; margin-left: calc(var(--pfs) * -.059); }
+    .projects a { padding-block: calc(var(--pfs) * (.754 * (var(--ps) - 1) / 2 + .0188)); }   /* rows as far apart as the homepage list's (2026-12-14: tighter, .0855 -> .0188) */
+  }
 </style>
 </head>
 <body>
@@ -1498,8 +1715,23 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   <!-- Previous headline, saved in case it comes back:
   <h1 class="trim">I help teams build apps people actually use by figuring out what their users need. Oh, and I&nbsp;make things pretty too.</h1>
   -->
-  <h1 class="trim"><span class="hl-first"><span class="nowrap-obj">I’m<img class="hl-obj hl-gif" src="face-loader/head-forest-wide.png" alt="" aria-hidden="true"> a</span> <span class="nowrap-obj">product<span class="gif-slot"></span></span> designer</span> for teams, agencies, and freelancers who need extra hands<img class="hl-obj hl-hand" src="face-loader/hand.png" alt="" aria-hidden="true"><span class="after-hand"> from <span class="nowrap-obj">research<img class="hl-obj hl-sticky" src="face-loader/note-stack2.png" alt="" aria-hidden="true"></span> to final&nbsp;<span class="nowrap-obj">designs<img class="hl-obj hl-laptop" src="face-loader/laptop4-cursor.png" alt="" aria-hidden="true"></span></span></h1>
+  <h1 class="trim"><span class="hl-first"><span class="nowrap-obj"><span class="gif-slot-s"></span>I’m<img class="hl-obj hl-gif" src="face-loader/head-forest-wide.png" alt="" aria-hidden="true"> a</span> <span class="nowrap-obj">product<span class="gif-slot"></span></span> <span class="nowrap-obj">designer<span class="gif-slot-d"></span></span></span> for <span class="nowrap-obj"><span class="brick-at brick-d" aria-hidden="true"><span class="brick-box"></span></span>teams,</span> agencies, <span class="nowrap-obj"><span class="brick-at brick-m" aria-hidden="true"><span class="brick-box"></span></span>and</span> <span class="nowrap-obj over-brick">freelancers</span> who need extra hands<img class="hl-obj hl-hand" src="face-loader/hand.png" alt="" aria-hidden="true"><span class="after-hand"> from <span class="nowrap-obj">research<img class="hl-obj hl-sticky" src="face-loader/note-stack2.png" alt="" aria-hidden="true"></span> to final&nbsp;<span class="nowrap-obj">designs<img class="hl-obj hl-laptop" src="face-loader/laptop4-cursor.png" alt="" aria-hidden="true"></span></span></h1>
 </main>
+
+<section class="home-projects" aria-labelledby="hp-head">   <!-- test (2026-12-14): the projects right under the headline -->
+  <div class="hp-block">
+  <h2 class="hp-head" id="hp-head"><span class="hp-t">Projects</span></h2>
+  <ul class="hp-list">
+    <li><a href="nike-ai-sales-tool.html"><img class="hp-logo" src="assets/cs/nike.svg" alt=""><span class="hp-t">Nike Sales AI</span></a></li>
+    <li><a href="nike-product-alerts.html"><img class="hp-logo" src="assets/cs/nike.svg" alt=""><span class="hp-t">Nike B2B Alerts</span></a></li>
+    <li><a href="vaxcare.html"><img class="hp-logo" src="assets/cs/vaxcare.svg" alt=""><span class="hp-t">Clinic Inventory</span></a></li>
+    <li><a href="autonomous-car.html"><img class="hp-logo" src="assets/cs/vinfast-v.png" alt=""><span class="hp-t">Self-Driving Car</span></a></li>
+  </ul>
+  </div>
+  <figure class="hp-quote">   <!-- the testimonial from the About page -->
+    <blockquote><p><span class="ql"><span class="hang">“</span>What stands out [about</span> <span class="ql">Dustin] is his combination</span> <span class="ql"><span class="q-nb"><span class="q-knife q-knife-c q-mt" aria-hidden="true"></span>of</span> creativity, craft, and</span> <span class="ql">curiosity. He pushes the</span> <span class="ql">work beyond the obvious</span> <span class="ql">&amp; brings fresh, <span class="q-nb"><span class="q-snow q-snow-2" aria-hidden="true"><i><b class="sp1"></b><b class="sp2"></b><b class="sp3"></b></i></span>original<span class="q-snow" aria-hidden="true"><i><b class="sp1"></b><b class="sp2"></b><b class="sp3"></b></i></span></span></span> <span class="ql"><span class="nowrap-obj q-nb">ideas<span class="q-cloud" aria-hidden="true"><i class="qc1"></i><i class="qc2"></i><i class="qc3"></i></span> to the</span> table.”</span><span class="q-cloud q-cloud-m" aria-hidden="true"><i class="qc1"></i><i class="qc2"></i><i class="qc3"></i></span> <cite><span class="nb">Design Leader,</span> Nike</cite></p></blockquote>
+  </figure>
+</section>
 
 
 <!-- Available for Projects removed 2026-12-04; it was:
@@ -1511,10 +1743,10 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   <div class="drop-head" style="--i:0"><span class="drop-count nav-text trim">4 Projects</span></div>
   <a href="https://www.figma.com/proto/cVTmYfsqP8PnJpbdLNpRU0/Dustin-Le---Sr.-Product-Design-Portfolio?node-id=90-15&amp;scaling=scale-down&amp;content-scaling=fixed&amp;hide-ui=1" target="_blank" rel="noopener" class="pdf nav-text" style="--i:0"><svg class="dl-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg><span class="trim">Open Full Case Study</span></a>
   <ul class="projects">
-    <li style="--i:1"><a href="nike-ai-sales-tool.html"><span class="num trim">1</span><img class="logo" src="assets/cs/nike.svg" width="60" height="60" alt=""><span class="title trim">Nike AI Sales Tool</span></a></li>
-    <li style="--i:2"><a href="nike-product-alerts.html"><span class="num trim">2</span><img class="logo" src="assets/cs/nike.svg" width="60" height="60" alt=""><span class="title trim">Nike Product Alerts</span></a></li>
-    <li style="--i:3"><a href="vaxcare.html"><span class="num trim">3</span><img class="logo" src="assets/cs/vaxcare.svg" width="60" height="60" alt=""><span class="title trim">Vaccine Inventory</span></a></li>
-    <li style="--i:4"><a href="autonomous-car.html"><span class="num trim">4</span><img class="logo" src="assets/cs/vinfast-v.png" width="60" height="60" alt=""><span class="title trim">Autonomous Car</span></a></li>
+    <li style="--i:1"><a href="nike-ai-sales-tool.html"><span class="num trim">1</span><img class="logo" src="assets/cs/nike.svg" width="60" height="60" alt=""><span class="title trim">Nike Sales AI</span></a></li>
+    <li style="--i:2"><a href="nike-product-alerts.html"><span class="num trim">2</span><img class="logo" src="assets/cs/nike.svg" width="60" height="60" alt=""><span class="title trim">Nike B2B Alerts</span></a></li>
+    <li style="--i:3"><a href="vaxcare.html"><span class="num trim">3</span><img class="logo" src="assets/cs/vaxcare.svg" width="60" height="60" alt=""><span class="title trim">Clinic Inventory</span></a></li>
+    <li style="--i:4"><a href="autonomous-car.html"><span class="num trim">4</span><img class="logo" src="assets/cs/vinfast-v.png" width="60" height="60" alt=""><span class="title trim">Self-Driving Car</span></a></li>
   </ul>
   <nav class="drop-links" aria-label="More">
     <a href="about.html" class="nav-text trim">About</a>
@@ -1646,12 +1878,14 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     const list = drop.querySelector('.projects'); if (!list) return;
     list.style.removeProperty('--pfs');
     if (innerWidth > 640) return;
+    list.style.setProperty('--pfs', Math.max(36, Math.min(83, innerWidth * .12)) + 'px');   // the homepage's size on phones (12vw); only shrinks if a name won't fit
     const titles = [...list.querySelectorAll('.title')];
     for (let i = 0; i < 8; i++) {
       const fs = parseFloat(getComputedStyle(titles[0]).fontSize), edge = list.getBoundingClientRect().right;
-      const over = Math.max(...titles.map(t => Math.max(t.getBoundingClientRect().right, (t.parentNode.querySelector('.logo') || t).getBoundingClientRect().right))) - edge;   // the logo after the name ends at the margin
-      const widest = Math.max(...titles.map(t => t.getBoundingClientRect().width));
-      if (Math.abs(over) < .5) break;
+      const ink = t => { const r = document.createRange(); r.selectNodeContents(t); return r.getBoundingClientRect(); };   // the text itself, which can run past its box
+      const over = Math.max(...titles.map(t => Math.max(ink(t).right, (t.parentNode.querySelector('.logo') || t).getBoundingClientRect().right))) - edge;   // the logo after the name ends at the margin
+      const widest = Math.max(...titles.map(t => ink(t).width));
+      if (over < .5) break;
       list.style.setProperty('--pfs', (fs * (widest - over) / widest).toFixed(2) + 'px');
     }
   }
@@ -1779,6 +2013,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   // Glue the last two words of every paragraph and heading together with a
   // non-breaking space, so a final line can never be one word on its own.
   document.querySelectorAll('h1, p, figcaption, .projects .title').forEach(el => {
+    if (el.closest('.hp-quote')) return;                // the homepage quote sets its own line breaks ("Nike" may drop below)
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     const nodes = []; let n; while ((n = walker.nextNode())) nodes.push(n);
     const full = nodes.map(t => t.data).join('');
@@ -1877,7 +2112,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
       while (loneWordLine() && px > 20) h.style.fontSize = (--px) + 'px';
     }
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
-    let raf; addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); });
+    let raf, lastW = innerWidth; addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); });   // ignore the address bar showing and hiding while scrolling
   })();
 
   // ---- Float-up reveal (shared by every page) ----
@@ -1886,7 +2121,8 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   // Driven by the Web Animations API so the start state can never be skipped,
   // and held until the window is actually in front so you don't miss it.
   (() => {
-    const els = [...document.querySelectorAll('.header, .back, .cs-nav, .hero h1, .home-cs, .ov > *, .cs > .at:not(.ov), .home-foot')];   // .home-cs: View Case Studies floats in with the headline (2026-12-09)
+    const quote = matchMedia('(max-width: 640px)').matches ? '.hp-quote' : '.hp-quote .ql, .hp-quote cite';   // desktop: the quote comes in line by line, like the project rows (phones wrap freely, so it comes in whole)
+    const els = [...document.querySelectorAll('.header, .back, .cs-nav, .hero h1, .home-cs, .ov > *, .cs > .at:not(.ov), .hp-head, .hp-list > li, ' + quote + ', .home-foot')];   // the projects (one by one) and the quote float in as they come into view   // .home-cs: View Case Studies floats in with the headline (2026-12-09)
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window) || !els.length) return;
     const hasLoader = !!document.getElementById('loader');
     els.forEach(el => el.classList.add('rise'));
@@ -1908,10 +2144,12 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
                          .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top
                                       || a.getBoundingClientRect().left - b.getBoundingClientRect().left);
       const firstDelay = new Map(visible.map((el, i) => [el, 150 + i * 120]));
+      // the quote is one group: as soon as any of it comes into view, every line and the attribution float in together (2026-12-14)
+      const quoteEls = els.filter(el => el.closest('.hp-quote'));
       const io = new IntersectionObserver(entries => entries.forEach(en => {
         if (!en.isIntersecting) return;
-        io.unobserve(en.target);
-        play(en.target, firstDelay.get(en.target) ?? 0);
+        const group = quoteEls.includes(en.target) ? quoteEls : [en.target];
+        group.forEach(el => { if (el._risen) return; el._risen = true; io.unobserve(el); play(el, firstDelay.get(en.target) ?? 0); });
       }), { rootMargin: '0px 0px -8% 0px' });
       // fixed pieces (header, nav, bottom row) are always on screen: play them right away.
       // The bottom row sits inside the observer's bottom margin, so it would never trigger.
@@ -2044,7 +2282,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     h.style.scale = '1 ' + STRETCH; unstretchGif(STRETCH);
     makeRoom();
   };
-  fit(); addEventListener('resize', () => requestAnimationFrame(fit)); document.fonts && document.fonts.ready.then(fit);
+  let lastW = innerWidth; fit(); addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; requestAnimationFrame(fit); }); document.fonts && document.fonts.ready.then(fit);   // not on scroll-time (address bar) resizes
   // the pictures in the headline change the line breaks, so fit again once they've loaded (first visits load them after the first fit)
   h.querySelectorAll('img').forEach(i => { if (!i.complete) i.addEventListener('load', () => requestAnimationFrame(fit), { once: true }); });
   addEventListener('load', () => requestAnimationFrame(fit), { once: true });
@@ -2246,15 +2484,15 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
 </script>
 
 <script>
-/* Phones: my photo moves to the end of the first line, after "I'm a product"; desktop keeps it after "I'm". */
+/* My photo: on phones at the end of the first line, after "I'm a product"; on desktop before "I'm" (2026-12-14; was after "designer", before that after "I'm"). */
 (function () {
   var mq = window.matchMedia('(max-width: 640px)');
   function place() {
     var me = document.querySelector('.hero h1 .hl-gif'), slot = document.querySelector('.gif-slot');
-    var home = document.querySelector('.hl-first > .nowrap-obj');
+    var home = document.querySelector('.gif-slot-s');
     if (!me || !slot || !home) return;
     if (mq.matches) { if (me.parentNode !== slot) slot.appendChild(me); }
-    else if (me.parentNode !== home) home.insertBefore(me, home.childNodes[1] || null);
+    else if (me.parentNode !== home) home.appendChild(me);
   }
   place(); mq.addEventListener('change', place);
 })();
@@ -2412,12 +2650,49 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
   var LENSES = [[134, 268, 43], [281, 273, 45]];           // lens centers and radii in the original photo
   var OX = 130;                                            // the wide photo adds 130px of shoulder on the left
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var HAT_UP = 24, HAT_EVERY = 1000, show, sctx;   // hats test (2026-12-14): a hat every second, swapped instantly
+  var HAT_NAMES = ['bucket', 'yellow', 'beanie', 'leopard', 'bandana', 'greenbeanie', 'poolclub', 'navyletters', 'seahawks', 'mariners', 'aaa'];
+  var HATS = {}; HAT_NAMES.forEach(function (n) { var h = new Image(); h.src = 'face-loader/hats-photo/hat-' + n + '.webp'; HATS[n] = h; });
+  // the shaved head (null) is one more look. The first pass plays in the order Dustin picked; after that, each
+  // pass through the whole collection is reshuffled so similar colors never sit next to each other
+  // (black, navy, and green hats are kept apart), across the seam between passes too
+  // (no hat type more than twice in a row either: the picked order's shaved head and Seahawks cap swapped places so it isn't 3 caps at the end)
+  // it always opens on the leopard (cheetah print) cap
+  // it opens on the shaved head (2026-12-14); the green beanie moved after the Seahawks cap so it's never 3 caps in a row
+  var HAT_FIRST = [null, 'leopard', 'bucket', 'aaa', 'yellow', 'beanie', 'navyletters', 'bandana', 'poolclub', 'seahawks', 'greenbeanie', 'mariners'];   // the green AAA cap (2026-12-14) sits after the bucket hat, away from the other greens
+  var HAT_COLOR = { beanie: 'black', bandana: 'black', seahawks: 'black', navyletters: 'navy', mariners: 'navy', greenbeanie: 'green', poolclub: 'green', aaa: 'green' };
+  var HAT_ALL = HAT_FIRST.slice(), HAT_ROUND = [], HAT_POS = -1, HAT_SLOT = -1, HAT_PASS = 0, HAT_T0 = performance.now();
+  var HAT_TYPE = { yellow: 'cap', leopard: 'cap', navyletters: 'cap', seahawks: 'cap', poolclub: 'cap', mariners: 'cap', aaa: 'cap', beanie: 'beanie', greenbeanie: 'beanie' };
+  function hatType(n) { return n ? (HAT_TYPE[n] || n) : 'none'; }
+  function hatClash(a, b) { return a === b || (a && b && HAT_COLOR[a] && HAT_COLOR[a] === HAT_COLOR[b]); }
+  function hatShuffle(prev) {
+    var tail = prev.slice(-2);
+    for (var tries = 0; tries < 5000; tries++) {
+      var r = HAT_ALL.slice();
+      for (var i = r.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = r[i]; r[i] = r[j]; r[j] = t; }
+      var all = tail.concat(r), ok = true;
+      for (var k = 1; ok && k < all.length; k++) {
+        if (hatClash(all[k - 1], all[k])) ok = false;
+        else if (k >= 2 && hatType(all[k]) === hatType(all[k - 1]) && hatType(all[k]) === hatType(all[k - 2])) ok = false;
+      }
+      if (ok) return r;
+    }
+    return HAT_FIRST.slice();
+  }
+  function hatNow() {
+    var slot = Math.floor((performance.now() - HAT_T0) / HAT_EVERY);
+    if (slot !== HAT_SLOT) {
+      HAT_SLOT = slot; HAT_POS++;
+      if (HAT_POS >= HAT_ROUND.length) { HAT_ROUND = HAT_FIRST.slice(); HAT_POS = 0; }   // the same picked order every pass (2026-12-14)
+    }
+    return HAT_ROUND[HAT_POS];
+  }
 
   // ---- mustache: hairs rooted between the nose and the upper lip, combed down and out from the middle
-  var GROW = 17000, HAIR_IN = 4000,   /* grows in over 17 seconds (2026-12-13) */ MID = 209, COUNT = 1500;
-  var WHITE0 = GROW + 2000, WHITE_SPAN = 16000, WHITE_IN = 3000;   // some hairs go white after it fills in
-  var OUT0 = GROW + 6000, OUT_SPAN = 9000, HAIR_OUT = 3000;   /* and falls out over 12 seconds (2026-12-13) */      // then it falls out, one hair at a time
-  var CYCLE = OUT0 + OUT_SPAN + 4000;                              // short rest clean-shaven, then again
+  var GROW = 10000, HAIR_IN = 4000,   /* grows in over 10 seconds (2026-12-14; was 17, then 13) */ MID = 209, COUNT = 1500;
+  var WHITE0 = GROW + 500, WHITE_SPAN = 9000, WHITE_IN = 3000;   /* (2026-12-14: earlier, to fit the shorter hold) */   // some hairs go white after it fills in
+  var OUT0 = GROW + 2000, OUT_SPAN = 10000, HAIR_OUT = 3000;   /* full for 2 seconds, then falls out over 10 (2026-12-14) */      // then it falls out, one hair at a time
+  var CYCLE = OUT0 + OUT_SPAN + 2000;                              // short rest clean-shaven, then again
   var TOP = [[128,398],[140,385],[165,374],[190,368],[210,366],[232,368],[258,373],[282,381],[302,393],[312,410]];
   var LIP = [[312,418],[300,413],[280,407],[260,404],[235,401],[210,402],[185,403],[168,405],[150,411],[133,418]];
   var POLY = TOP.concat(LIP);
@@ -2573,8 +2848,10 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
     FACE.src = fx.getImageData(FACE.x0, FACE.y0, FACE.w, FACE.h).data;
     FACE.out = ctx.createImageData(FACE.w, FACE.h);
     EAR.src = fx.getImageData(EAR.x0, EAR.y0, EAR.w, EAR.h).data; EAR.out = ctx.createImageData(EAR.w, EAR.h);
-    img.replaceWith(cv);
-    if (reduce) { ctx.drawImage(photo, 0, 0); return; }
+    show = document.createElement('canvas'); show.width = W; show.height = H + HAT_UP;   // hats test: what's on screen
+    show.className = img.className + ' hl-hat'; show.setAttribute('aria-hidden', 'true'); sctx = show.getContext('2d');
+    img.replaceWith(show);
+    if (reduce) { ctx.drawImage(photo, 0, 0); present(0); return; }
     requestAnimationFrame(function loop(t) { if (!t0) t0 = t; draw(t - t0); requestAnimationFrame(loop); });
   }
   function hair(c, h, g, w) {                               // g = how grown, w = how white (0..1)
@@ -2625,6 +2902,14 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
       ctx.restore();
     });
     ctx.restore();
+    present(ms);
+  }
+  function present(ms) {                                     // hats test: the photo, then this second's hat on top (instant swaps)
+    if (!sctx) return;
+    sctx.clearRect(0, 0, show.width, show.height);
+    sctx.drawImage(cv, 0, HAT_UP);
+    var n = hatNow(), hat = n && HATS[n];
+    if (hat && hat.complete && hat.naturalWidth) sctx.drawImage(hat, 0, 0);
   }
   photo.onload = ready; ready();
 })();
@@ -2826,10 +3111,184 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
                      : r < .75 ? 1800 + Math.random() * 1500    // the usual
                      : 3500 + Math.random() * 2000);            // a slow gap
   }
-  function laptop() { window._hlLapGo = true; setTimeout(laptop, 7000); }
+  function laptop() { window._hlLapGo = true; setTimeout(laptop, 4000); }   /* 2026-12-14: a 2s glide, then each project sits 2s (was 5) */
   setTimeout(hand, 3000);
   setTimeout(sticky, 5500);
-  setTimeout(laptop, 8000);
+  setTimeout(laptop, 5000);
+})();
+</script>
+<script id="brick-stack">   /* two toy bricks in the headline, drawn in 3D (2026-12-14) */
+(function () {
+  // Two blue 2x2 bricks clicked together, standing upright and seen at a true isometric angle, so they come apart
+  // top and bottom. Every couple of seconds the red one pops off along the studs, tipping a little as it
+  // comes free, hangs for a moment, and snaps back on. They're stiff: each only ever moves as one solid piece. Drawn
+  // live on a canvas from real proportions, in stud widths: 2 x 2 and 1.2 tall, studs .6 across and .21 tall, walls
+  // .15 thick, the tube .81 across.
+  var COLS = ['#1f74f2', '#1f74f2'];                           // both a vivid toy blue
+  var H = 1, HY = .6, SR = .3, SH = .21, T = .15, TO = .407, TI = .3, SEG = 20;
+  var PHI = Math.atan(1 / Math.SQRT2), CF = Math.cos(PHI), SF = Math.sin(PHI);   // true isometric
+  var L = (function () { var v = [-.4, .78, .48], m = Math.hypot(v[0], v[1], v[2]); return v.map(function (a) { return a / m; }); })();
+  var AMB = .6, TOPB = AMB + (1 - AMB) * L[1];
+  var HH = (function () { var v = [L[0], L[1], L[2] + 1], m = Math.hypot(v[0], v[1], v[2]); return v.map(function (a) { return a / m; }); })();
+  function spec(n, p) { return Math.pow(Math.max(0, n[0] * HH[0] + n[1] * HH[1] + n[2] * HH[2]), p); }
+  var D = Math.PI / 180;
+  var P = 2800, OUT = 1300, OPEN = 520, HANG = 380, BACK = 360;   // one round, in ms: together, coming off, apart, snapping back
+  var GAP = .72, TIP = 9, SEAM = .045;                       // SEAM: the hairline gap left between them even when they're together                                     // how far apart (stud widths) and how far it tips (degrees)
+  var U = 4.9;                                                 // the picture is U stud widths square
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var boxes = [].slice.call(document.querySelectorAll('.brick-box'));
+  if (!boxes.length) return;
+  var cvs = boxes.map(function (b) { var c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); b.appendChild(c); return c; });
+  var RGB = COLS.map(function (h) { var n = parseInt(h.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; });
+  function bright(n, ao) { return (ao || 1) * (AMB + (1 - AMB) * Math.max(0, n[0] * L[0] + n[1] * L[1] + n[2] * L[2])); }
+
+  function mul(A, B) { var R = []; for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) R.push(A[i*3]*B[j] + A[i*3+1]*B[3+j] + A[i*3+2]*B[6+j]); return R; }
+  function app(M, v) { return [M[0]*v[0]+M[1]*v[1]+M[2]*v[2], M[3]*v[0]+M[4]*v[1]+M[5]*v[2], M[6]*v[0]+M[7]*v[1]+M[8]*v[2]]; }
+  function rx(a) { var c = Math.cos(a), s = Math.sin(a); return [1,0,0, 0,c,-s, 0,s,c]; }
+  function ry(a) { var c = Math.cos(a), s = Math.sin(a); return [c,0,s, 0,1,0, -s,0,c]; }
+  function rz(a) { var c = Math.cos(a), s = Math.sin(a); return [c,-s,0, s,c,0, 0,0,1]; }
+  var G = ry(45 * D);                                         // upright, turned 45 degrees
+  function view(v) { return [v[0], v[1] * CF - v[2] * SF, v[2] * CF + v[1] * SF]; }
+  function ring(cx, cz, y, r) { var p = []; for (var i = 0; i < SEG; i++) { var a = i / SEG * Math.PI * 2; p.push([cx + r * Math.cos(a), y, cz + r * Math.sin(a)]); } return p; }
+  function ease(u) { return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; }
+
+  function draw(cv, now) {
+    var dpr = Math.min(2, devicePixelRatio || 1), box = cv.parentNode, w = box.offsetWidth;
+    if (!w) return;
+    var k = parseFloat(getComputedStyle(box).getPropertyValue('--k')) || 1.25;
+    var W = Math.round(w * dpr);
+    if (cv.width !== W) { cv.width = cv.height = W; cv.style.width = w + 'px'; cv.style.height = (w / k) + 'px'; }
+    var g = cv.getContext('2d'); g.clearRect(0, 0, W, W);
+    var s = W / U, ox = W / 2, oy = W / 2;
+
+    // where the front brick is: together, coming off (and tipping), apart, snapping straight back on
+    var t = still ? 0 : now % P, gap = 0, tip = 0;
+    if (t >= OUT && t < OUT + OPEN) { var u = (t - OUT) / OPEN; gap = GAP * (1 - Math.pow(1 - u, 3)); tip = Math.sin(u * Math.PI * .5); }
+    else if (t >= OUT + OPEN && t < OUT + OPEN + HANG) { gap = GAP; tip = 1 - .25 * Math.sin((t - OUT - OPEN) / HANG * Math.PI * .5); }
+    else if (t >= OUT + OPEN + HANG && t < OUT + OPEN + HANG + BACK) { var b = (t - OUT - OPEN - HANG) / BACK; gap = GAP * (1 - b * b); tip = .75 * (1 - ease(b)); }
+
+    var bricks = [
+      { col: 0, M: G, c: app(G, [0, -HY - 1e-3, 0]) },
+      { col: 1, M: mul(G, rx(tip * TIP * D)), c: app(G, [0, HY + SEAM + gap, 0]) }
+    ];
+    bricks.forEach(function (b) { b.d = view(b.c)[2]; });
+    bricks.sort(function (a, b) { return a.d - b.d; }).forEach(function (b) { brick(b.M, b.c, RGB[b.col]); });
+
+    function brick(M, cen, C) {
+      // shade without going gray: darker faces get deeper and richer (the weaker channels drop faster), lighter ones
+      // only lift a little toward white
+      function lit(br, wh) { var f = br / TOPB; wh = wh || 0;
+        return 'rgb(' + C.map(function (v) { v = f < 1 ? 255 * Math.pow(v / 255, 1 / Math.pow(f, 1.3)) : v + (255 - v) * (f - 1) * .6; return Math.round(v + (255 - v) * wh); }).join(',') + ')'; }
+      function rn(n) { return view(app(M, n)); }
+      function Pt(v) { var a = app(M, v), r = view([a[0] + cen[0], a[1] + cen[1], a[2] + cen[2]]); return [ox + r[0] * s, oy - r[1] * s, r[2]]; }
+      function vis(n) { return rn(n)[2] > 1e-4; }
+      function path(pts) { g.moveTo(pts[0][0], pts[0][1]); for (var i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]); g.closePath(); }
+      function face(pts, n, ao) {
+        var nv = rn(n), b = bright(nv, ao), sh = ao && ao < 1 ? 0 : spec(nv, 18) * .07, q = pts.map(Pt);
+        var dx = L[0], dy = -L[1], lo = Infinity, hi = -Infinity, a, z;
+        q.forEach(function (p) { var d = p[0] * dx + p[1] * dy; if (d < lo) { lo = d; a = p; } if (d > hi) { hi = d; z = p; } });
+        var gr = g.createLinearGradient(a[0], a[1], z[0], z[1]);
+        gr.addColorStop(0, lit(b * .94)); gr.addColorStop(1, lit(b * 1.04, sh));
+        g.beginPath(); path(q); g.fillStyle = gr; g.fill(); g.strokeStyle = lit(b); g.lineWidth = .6 * dpr; g.stroke();
+      }
+      function edge(p0, p1, n) { var nv = rn(n), m = Math.hypot(nv[0], nv[1], nv[2]); nv = nv.map(function (v) { return v / m; });
+        var sp = spec(nv, 14); if (sp < .03) return; var a = Pt(p0), b = Pt(p1);
+        g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.strokeStyle = 'rgba(255,255,255,' + (sp * .4).toFixed(3) + ')'; g.lineWidth = 1.1 * dpr; g.lineCap = 'round'; g.stroke(); }
+      function rim(cx, cz, y, r, up) { for (var i = 0; i < SEG; i++) { var a0 = i / SEG * Math.PI * 2, a1 = (i + 1) / SEG * Math.PI * 2, am = (a0 + a1) / 2;
+        edge([cx + r * Math.cos(a0), y, cz + r * Math.sin(a0)], [cx + r * Math.cos(a1), y, cz + r * Math.sin(a1)], [Math.cos(am), up, Math.sin(am)]); } }
+      function rect(y, hx, hz) { return [[-hx, y, -hz], [hx, y, -hz], [hx, y, hz], [-hx, y, hz]]; }
+      function wallX(x, hz, y0, y1) { return [[x, y0, -hz], [x, y0, hz], [x, y1, hz], [x, y1, -hz]]; }
+      function wallZ(z, hx, y0, y1) { return [[-hx, y0, z], [hx, y0, z], [hx, y1, z], [-hx, y1, z]]; }
+      function column(cx, cz, y0, y1, r, out, ao) {
+        var f = [];
+        for (var i = 0; i < SEG; i++) {
+          var a0 = i / SEG * Math.PI * 2, a1 = (i + 1) / SEG * Math.PI * 2, am = (a0 + a1) / 2, sg = out ? 1 : -1;
+          var n = [sg * Math.cos(am), 0, sg * Math.sin(am)];
+          if (!vis(n)) continue;
+          f.push({ d: Pt([cx + r * Math.cos(am), (y0 + y1) / 2, cz + r * Math.sin(am)])[2], p: [[cx + r * Math.cos(a0), y0, cz + r * Math.sin(a0)], [cx + r * Math.cos(a1), y0, cz + r * Math.sin(a1)], [cx + r * Math.cos(a1), y1, cz + r * Math.sin(a1)], [cx + r * Math.cos(a0), y1, cz + r * Math.sin(a0)]], n: n });
+        }
+        f.sort(function (a, b) { return a.d - b.d; }).forEach(function (x) { face(x.p, x.n, ao); });
+      }
+      function studs() {
+        var c = [[-.5, -.5], [.5, -.5], [-.5, .5], [.5, .5]];
+        c.sort(function (a, b) { return Pt([a[0], HY, a[1]])[2] - Pt([b[0], HY, b[1]])[2]; }).forEach(function (p) {
+          column(p[0], p[1], HY, HY + SH, SR, true);
+          if (vis([0, 1, 0])) { face(ring(p[0], p[1], HY + SH, SR), [0, 1, 0], 1.04); rim(p[0], p[1], HY + SH, SR, 1); }
+        });
+      }
+      function edges() {
+        [-1, 1].forEach(function (a) { [-1, 1].forEach(function (b) {
+          if (vis([0, a, 0]) || vis([0, 0, b])) edge([-H, a * HY, b * H], [H, a * HY, b * H], [0, a, b]);
+          if (vis([a, 0, 0]) || vis([0, b, 0])) edge([a * H, b * HY, -H], [a * H, b * HY, H], [a, b, 0]);
+          if (vis([a, 0, 0]) || vis([0, 0, b])) edge([a * H, -HY, b * H], [a * H, HY, b * H], [a, 0, b]);
+        }); });
+      }
+      function underside() {   // seen through the opening: the inside of the walls, the ceiling, and the tube
+        var ix = H - T, yc = HY - T, ao = .62;
+        g.save(); g.beginPath(); path(rect(-HY, ix, ix).map(Pt)); g.clip();
+        face(rect(yc, ix, ix), [0, -1, 0], ao * .85);
+        [[wallX(ix, ix, -HY, yc), [-1, 0, 0]], [wallX(-ix, ix, -HY, yc), [1, 0, 0]], [wallZ(ix, ix, -HY, yc), [0, 0, -1]], [wallZ(-ix, ix, -HY, yc), [0, 0, 1]]]
+          .forEach(function (wl) { if (vis(wl[1])) face(wl[0], wl[1], ao); });
+        column(0, 0, -HY, yc, TO, true, .8);
+        face(ring(0, 0, -HY, TO), [0, -1, 0]);
+        g.save(); g.beginPath(); path(ring(0, 0, -HY, TI).map(Pt)); g.clip();
+        face(ring(0, 0, yc, TI), [0, -1, 0], ao * .7); column(0, 0, -HY, yc, TI, false, ao * .8);
+        g.restore(); g.restore();
+        var col = lit(bright(rn([0, -1, 0]))); g.beginPath(); path(rect(-HY, H, H).map(Pt)); path(rect(-HY, ix, ix).map(Pt).reverse());
+        g.fillStyle = col; g.fill('evenodd');
+      }
+      var topVis = vis([0, 1, 0]);
+      if (!topVis) studs();
+      [[wallX(H, H, -HY, HY), [1, 0, 0]], [wallX(-H, H, -HY, HY), [-1, 0, 0]], [wallZ(H, H, -HY, HY), [0, 0, 1]], [wallZ(-H, H, -HY, HY), [0, 0, -1]]]
+        .forEach(function (wl) { if (vis(wl[1])) face(wl[0], wl[1]); });
+      if (topVis) { face(rect(HY, H, H), [0, 1, 0]); edges(); studs(); }
+      else { if (vis([0, -1, 0])) underside(); edges(); }
+    }
+  }
+  function frame(now) { cvs.forEach(function (cv) { draw(cv, now); }); if (!still) requestAnimationFrame(frame); }
+  requestAnimationFrame(frame);
+  addEventListener('resize', function () { if (still) frame(0); });
+})();
+</script>
+<script>
+/* Swiss Army knife in the quote (2026-12-14): one sprite (red handle + key ring, logo painted out; blade, nail file, scissors).
+   All the tools fan out from their pivots at once, like a peacock flashing its feathers, hold, then fold back into the body. */
+(function () {
+  var F = 4;
+  var T = [ // sprite frame, pivot (% of the image), fold rotation (deg) that tucks it into the handle
+    [1, '73.1% 9.3%', -30], [2, '73.1% 16.4%', -19], [3, '12.2% 81.7%', -29]];
+  var n = T.length, step = .035, open = .55, hold = 2.4, rest = 1.2;
+  var cycle = rest + n * step + open + hold + n * step + open + .3;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function layer(f, parent) {
+    var el = document.createElement('i');
+    el.style.backgroundPosition = (f * 100 / (F - 1)) + '% 0';
+    parent.appendChild(el); return el;
+  }
+  document.querySelectorAll('.q-mt').forEach(function (box) {
+    var anims = [];
+    T.forEach(function (t, i) {
+      var el = layer(t[0], box); el.style.transformOrigin = t[1];
+      if (still) return;
+      var o1 = (rest + i * step) / cycle, o2 = o1 + open / cycle;
+      var c1 = (rest + n * step + open + hold + (n - 1 - i) * step) / cycle, c2 = c1 + open / cycle;
+      var shut = 'rotate(' + t[2] + 'deg)';
+      anims.push(el.animate([
+        { offset: 0, transform: shut, opacity: 0 },
+        { offset: o1, transform: shut, opacity: 0, easing: 'cubic-bezier(.3,1.35,.5,1)' },
+        { offset: o1 + .02, opacity: 1 },
+        { offset: o2, transform: 'rotate(0deg)', opacity: 1 },
+        { offset: c1, transform: 'rotate(0deg)', opacity: 1, easing: 'cubic-bezier(.5,0,.7,.4)' },
+        { offset: c2 - .015, opacity: 1 },
+        { offset: c2, transform: shut, opacity: 0 },
+        { offset: 1, transform: shut, opacity: 0 }
+      ], { duration: cycle * 1000, iterations: Infinity }));
+    });
+    layer(0, box);   // the red body on top, so the tools fold in behind it
+    if (anims.length && 'IntersectionObserver' in window) new IntersectionObserver(function (es) {
+      anims.forEach(function (a) { es[0].isIntersecting ? a.play() : a.pause(); });
+    }).observe(box);
+  });
 })();
 </script>
 </body>

@@ -33,7 +33,7 @@
       var l = document.createElement('link'); l.rel = 'icon'; l.href = f[0]; l.type = f[1]; if (f[2]) l.sizes = f[2]; head.appendChild(l);
     });
   };
-  if (document.documentElement.getAttribute('data-theme') === 'light') window.setFavicon('light');
+  var ft = document.documentElement.getAttribute('data-theme'); if (ft === 'light') window.setFavicon('light');
 </script>
 <script>
   // A refresh always starts back at the top (browsers otherwise restore the old scroll spot or jump to the #section).
@@ -863,7 +863,7 @@ html[data-theme="light"].alt-theme :is(.back:hover, .burger:hover, .burger:focus
 html[data-theme="light"].alt-theme :is(.pill:hover, .toggle:hover, .toggle:focus-visible, .icon:hover) { border-color: var(--hov) !important; }
 /* light: the Nike swooshes in the Case Studies list are black, not white */
 html[data-theme="light"] .projects .logo[src*="nike"] { filter: brightness(0); }
-html[data-theme="light"] .projects .logo[src*="vinfast"] { filter: invert(1) brightness(1.3); }   /* the VinFast V is near-white too: flipped dark so it shows */
+html[data-theme="light"] .projects .logo[src*="vinfast"] { filter: grayscale(1) invert(1) brightness(.75) contrast(1.3); }   /* the VinFast V is near-white too: flipped dark so it shows */
 /* light: the logo is the 8 ball from the loading animation, scaled down (black, thin gray outline, white spot up and to the right) */
 .bm-eight { display: none; }
 .bm-eight circle:first-child { stroke: none; }   /* no outline (2026-12-08) */
@@ -1024,7 +1024,8 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   html[data-theme="light"]:not(#x) .about-quote cite, html[data-theme="light"]:not(#x) .about-quote cite * { color: #000 !important; font-weight: 550; font-style: italic; }   /* the quote source: same as the section titles (2026-12-08) */
   html:not([data-theme="light"]):not(#x) .about-intro b, html:not([data-theme="light"]):not(#x) .about-quote cite, html:not([data-theme="light"]):not(#x) .about-quote cite * { color: #e2e2e2 !important; font-weight: 550; font-style: italic; }   /* dark mode: titles and quote source in the text color, italic at 550, like light mode (2026-12-08) */
   html:not(#x) .about-quote cite { display: block; margin-top: .3em; }   /* the quote source on its own line, a little space under the quote (2026-12-08) */
-  html:not(#x) .about-intro b { display: block; margin-bottom: .3em; }   /* section titles on their own line with a small gap under them, the same as the quote-source gap (2026-12-08) */
+  html:not(#x) .about-intro b { display: block; margin-bottom: .3em; }
+  @media (min-width: 641px) { html:not(#x) .about-intro b { margin-bottom: .12em; } }   /* desktop: "Resume" and "How I Work" sit closer to what follows (2026-12-14) */   /* section titles on their own line with a small gap under them, the same as the quote-source gap (2026-12-08) */
   html:not(#x) .about-intro b + br { display: none; }
 </style>
 <style id="impact-callouts-light">  /* light mode: Impact callouts in the body text gray, like the About section titles */
@@ -1115,16 +1116,16 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   }
   /* blue mode: the View Full Case Study buttons (page and menu) get a #051145 outline; white on hover like the other buttons (2026-12-08) */
   /* blue mode: the settings icon and the hamburger draw in their own color (set here), so nothing stays white once a tap's hover or focus is over */
-  html[data-theme="blue"]:not(#x) .burger { color: #c5c5c5; }
-  html[data-theme="blue"]:not(#x) :is(.burger:hover, .burger:focus-visible, .nav-open .burger) { color: #fff; }
+  html:is([data-theme="blue"], [data-theme="yellow"]):not(#x) .burger { color: var(--zt); }
+  html:is([data-theme="blue"], [data-theme="yellow"]):not(#x) :is(.burger:hover, .burger:focus-visible, .nav-open .burger) { color: var(--zh); }
   /* blue mode: the Dark | Light | Blue toggle in #C5C5C5 (outline, fill, words), the chosen word in blue on the fill; set here, not read by the blue script */
-  html[data-theme="blue"]:not(#x):not(#y) .theme-toggle { border-color: #c5c5c5 !important; background: none !important; }
-  html[data-theme="blue"]:not(#x):not(#y) .theme-toggle .tt-knob { background: #c5c5c5 !important; box-shadow: 0 0 0 calc(1 * var(--u)) #c5c5c5 !important; }
-  html[data-theme="blue"]:not(#x):not(#y) .theme-toggle button, html[data-theme="blue"]:not(#x):not(#y) .theme-toggle button .trim { color: #c5c5c5 !important; }
-  html[data-theme="blue"]:not(#x):not(#y) .theme-toggle button[aria-pressed="false"]:is(:hover, :focus-visible), html[data-theme="blue"]:not(#x):not(#y) .theme-toggle button[aria-pressed="false"]:is(:hover, :focus-visible) .trim { color: #fff !important; }
-  html[data-theme="blue"]:not(#x):not(#y) .theme-toggle .tt-on, html[data-theme="blue"]:not(#x):not(#y) .theme-toggle .tt-on * { color: #0015ff !important; background: none !important; }
-  html[data-theme="blue"]:not(#x):not(#y) :is(.full-cs a, .pdf) { box-shadow: inset 0 0 0 2px #051145 !important; color: #c5c5c5 !important; }
-  html[data-theme="blue"]:not(#x):not(#y) :is(.full-cs a, .pdf):is(:hover, :focus-visible) { box-shadow: inset 0 0 0 2px #fff !important; }
+  html:is([data-theme="blue"], [data-theme="yellow"]):not(#x):not(#y) .theme-toggle { border-color: var(--zt) !important; background: none !important; }
+  html:is([data-theme="blue"], [data-theme="yellow"]):not(#x):not(#y) .theme-toggle .tt-knob { background: var(--zt) !important; box-shadow: 0 0 0 calc(1 * var(--u)) var(--zt) !important; }
+  html:is([data-theme="blue"], [data-theme="yellow"]):not(#x):not(#y) .theme-toggle button, html:is([data-theme="blue"], [data-theme="yellow"]):not(#x):not(#y) .theme-toggle button .trim { color: var(--zt) !important; }
+  html:is([data-theme="blue"], [data-theme="yellow"]):not(#x):not(#y) .theme-toggle button[aria-pressed="false"]:is(:hover, :focus-visible), html:is([data-theme="blue"], [data-theme="yellow"]):not(#x):not(#y) .theme-toggle button[aria-pressed="false"]:is(:hover, :focus-visible) .trim { color: var(--zh) !important; }
+  html:is([data-theme="blue"], [data-theme="yellow"]):not(#x):not(#y) .theme-toggle .tt-on, html:is([data-theme="blue"], [data-theme="yellow"]):not(#x):not(#y) .theme-toggle .tt-on * { color: var(--zb) !important; background: none !important; }
+  html:is([data-theme="blue"], [data-theme="yellow"]):not(#x):not(#y) :is(.full-cs a, .pdf) { box-shadow: inset 0 0 0 2px var(--zbtn) !important; color: var(--zt) !important; }
+  html:is([data-theme="blue"], [data-theme="yellow"]):not(#x):not(#y) :is(.full-cs a, .pdf):is(:hover, :focus-visible) { box-shadow: inset 0 0 0 2px var(--zh) !important; }
 </style>
 <style id="drop-names-dark">  /* dark mode: the Case Studies menu's project names in the same light gray as the Case Studies button (were #999); hover steps back to #999, mirroring light mode (2026-12-08) */
   html:not([data-theme="light"]) .projects a:not(#x):not(:hover):not(:focus-visible) :is(.title, .num) { color: #e2e2e2 !important; }
@@ -1132,33 +1133,33 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 </style>
 <style id="blue-theme">  /* Blue mode (2026-12-08): built on dark mode. #0015FF page, #C5C5C5 text and buttons, white on hover, white section headers,
      #4552DF bars and lines, the cue ball stays white and the loader's 8 ball black. The script "blue-theme-js" marks each element's colors; these rules paint them. */
-  html[data-theme="blue"], html[data-theme="blue"] body { background: #0015ff !important; }
-  html[data-theme="blue"] ::selection { background: #c5c5c5; color: #0015ff; }
-  html[data-theme="blue"] [data-bg] { background-color: var(--bz-bg) !important; }
-  html[data-theme="blue"] [data-fg] { color: var(--bz-fg) !important; }
-  html[data-theme="blue"] [data-bs] { box-shadow: var(--bz-bs) !important; }
-  html[data-theme="blue"] [data-bc] { border-color: var(--bz-bc) !important; }
-  html[data-theme="blue"] [data-fill] { fill: var(--bz-fill) !important; }
-  html[data-theme="blue"] [data-stroke] { stroke: var(--bz-stroke) !important; }
+  html:is([data-theme="blue"], [data-theme="yellow"]), html:is([data-theme="blue"], [data-theme="yellow"]) body { background: var(--zb) !important; }
+  html:is([data-theme="blue"], [data-theme="yellow"]) ::selection { background: var(--zt); color: var(--zb); }
+  html:is([data-theme="blue"], [data-theme="yellow"]) [data-bg] { background-color: var(--bz-bg) !important; }
+  html:is([data-theme="blue"], [data-theme="yellow"]) [data-fg] { color: var(--bz-fg) !important; }
+  html:is([data-theme="blue"], [data-theme="yellow"]) [data-bs] { box-shadow: var(--bz-bs) !important; }
+  html:is([data-theme="blue"], [data-theme="yellow"]) [data-bc] { border-color: var(--bz-bc) !important; }
+  html:is([data-theme="blue"], [data-theme="yellow"]) [data-fill] { fill: var(--bz-fill) !important; }
+  html:is([data-theme="blue"], [data-theme="yellow"]) [data-stroke] { stroke: var(--bz-stroke) !important; }
   /* hover and keyboard focus: white */
-  html[data-theme="blue"] :is(a, button, label, .burger, summary):is(:hover, :focus-visible):is([data-fg="t"]),
-  html[data-theme="blue"] :is(a, button, label, .burger, summary):is(:hover, :focus-visible) [data-fg="t"] { color: #fff !important; }
-  html[data-theme="blue"] :is(a, button, label, .burger, summary):is(:hover, :focus-visible)[data-bs] { box-shadow: var(--bz-bsh) !important; }
-  html[data-theme="blue"] :is(a, button, label, .burger, summary):is(:hover, :focus-visible)[data-bc] { border-color: #fff !important; }
-  html[data-theme="blue"] :is(a, button, label, .burger, summary):is(:hover, :focus-visible) [data-stroke="t"],
-  html[data-theme="blue"] :is(a, button, label, .burger, summary):is(:hover, :focus-visible)[data-stroke="t"] { stroke: #fff !important; }
-  html[data-theme="blue"] :is(a, button, label, .burger, summary):is(:hover, :focus-visible) [data-fill="t"] { fill: #fff !important; }
-  html[data-theme="blue"] :is(a, button, .burger):is(:hover, :focus-visible) [data-bg="t"] { background-color: #fff !important; }
+  html:is([data-theme="blue"], [data-theme="yellow"]) :is(a, button, label, .burger, summary):is(:hover, :focus-visible):is([data-fg="t"]),
+  html:is([data-theme="blue"], [data-theme="yellow"]) :is(a, button, label, .burger, summary):is(:hover, :focus-visible) [data-fg="t"] { color: var(--zh) !important; }
+  html:is([data-theme="blue"], [data-theme="yellow"]) :is(a, button, label, .burger, summary):is(:hover, :focus-visible)[data-bs] { box-shadow: var(--bz-bsh) !important; }
+  html:is([data-theme="blue"], [data-theme="yellow"]) :is(a, button, label, .burger, summary):is(:hover, :focus-visible)[data-bc] { border-color: var(--zh) !important; }
+  html:is([data-theme="blue"], [data-theme="yellow"]) :is(a, button, label, .burger, summary):is(:hover, :focus-visible) [data-stroke="t"],
+  html:is([data-theme="blue"], [data-theme="yellow"]) :is(a, button, label, .burger, summary):is(:hover, :focus-visible)[data-stroke="t"] { stroke: var(--zh) !important; }
+  html:is([data-theme="blue"], [data-theme="yellow"]) :is(a, button, label, .burger, summary):is(:hover, :focus-visible) [data-fill="t"] { fill: var(--zh) !important; }
+  html:is([data-theme="blue"], [data-theme="yellow"]) :is(a, button, .burger):is(:hover, :focus-visible) [data-bg="t"] { background-color: var(--zh) !important; }
   /* bars, the line under the header, and the left nav's marker */
-  html[data-theme="blue"]:not(#x) .header::after { background: linear-gradient(to right, transparent, #4552df calc(84 * var(--u))) !important; }
-  @media (max-width: 640px) { html[data-theme="blue"]:not(#x) .header::after { background: #4552df !important; } }
-  html[data-theme="blue"]:not(#x) :is(.rule, main.cs .ov::after, .cs-line) { background: #4552df !important; }
+  html:is([data-theme="blue"], [data-theme="yellow"]):not(#x) .header::after { background: linear-gradient(to right, transparent, var(--zbar) calc(84 * var(--u))) !important; }
+  @media (max-width: 640px) { html:is([data-theme="blue"], [data-theme="yellow"]):not(#x) .header::after { background: var(--zbar) !important; } }
+  html:is([data-theme="blue"], [data-theme="yellow"]):not(#x) :is(.rule, main.cs .ov::after, .cs-line) { background: var(--zbar) !important; }
   /* section headers: white */
-  html[data-theme="blue"]:not(#x) :is(.sec h2, .meta dt, .about-intro b, .about-quote cite, .about-quote cite *) { color: #fff !important; }
+  html:is([data-theme="blue"], [data-theme="yellow"]):not(#x) :is(.sec h2, .meta dt, .about-intro b, .about-quote cite, .about-quote cite *) { color: var(--zhd) !important; }
   /* the loader's 8 ball: black */
-  html[data-theme="blue"]:not(#x) .load-scene .eight > circle:first-child { fill: #000 !important; }
-  html[data-theme="blue"]:not(#x) .load-scene .pocket { fill: #0a195d !important; }   /* the loader's hole: a deep navy */
-  html[data-theme="blue"]:not(#x) .loader { background: #0015ff !important; }   /* blue from the very first paint (it flashed black until the blue script ran) */
+  html:is([data-theme="blue"], [data-theme="yellow"]):not(#x) .load-scene .eight > circle:first-child { fill: #000 !important; }
+  html:is([data-theme="blue"], [data-theme="yellow"]):not(#x) .load-scene .pocket { fill: var(--zpk) !important; }   /* the loader's hole: a deep navy */
+  html:is([data-theme="blue"], [data-theme="yellow"]):not(#x) .loader { background: var(--zb) !important; }   /* blue from the very first paint (it flashed black until the blue script ran) */
 </style>
 <style id="toggle-three">  /* the Dark | Light | Blue toggle (2026-12-08): the same sliding pill, now in thirds; the fill and its glass copy of the words stop on each one */
   .theme-toggle:not(#x) { grid-template-columns: repeat(3, 1fr); width: calc(195 * var(--u)); }
@@ -1185,10 +1186,10 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   /* the icon in the same color as the button outlines: light gray in dark mode, black in light, #c5c5c5 in blue */
   .theme-btn:not(#x):not(#y) { color: #e2e2e2 !important; }
   html[data-theme="light"] .theme-btn:not(#x):not(#y) { color: #000 !important; }
-  html[data-theme="blue"] .theme-btn:not(#x):not(#y) { color: #c5c5c5 !important; }
+  html:is([data-theme="blue"], [data-theme="yellow"]) .theme-btn:not(#x):not(#y) { color: var(--zt) !important; }
   .theme-btn:not(#x):not(#y):is(:hover, :focus-visible) { color: #999 !important; }
   html[data-theme="light"] .theme-btn:not(#x):not(#y):is(:hover, :focus-visible) { color: #8a8a8a !important; }
-  html[data-theme="blue"] .theme-btn:not(#x):not(#y):is(:hover, :focus-visible) { color: #fff !important; }
+  html:is([data-theme="blue"], [data-theme="yellow"]) .theme-btn:not(#x):not(#y):is(:hover, :focus-visible) { color: var(--zh) !important; }
   /* the morph to an X (the hamburger's X) */
   .theme-btn svg { transition: opacity calc(var(--icon-dur) / 2) var(--ease-io), scale var(--icon-dur) var(--ease-io); }
   .theme-btn i { position: absolute; left: 10%; right: 10%; top: 50%; height: calc(2 * var(--u)); margin-top: calc(-1 * var(--u)); border-radius: 99px; background: currentColor; opacity: 0; rotate: 0deg;
@@ -1206,7 +1207,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   .header > .theme-menu:not(#x) { order: 0; margin-left: calc(-44.7 * var(--u)); }   /* desktop, one row: right after Case Studies, on the right margin, as far from it as LinkedIn is from Are.na (15.3px) */
   html.burger-mode .theme-pop:not(#x):not(#y) { --u: 1px; top: calc((var(--head-h) - 59) * 1px); padding: 10px 16px 0; gap: 24px; }   /* phones: under the top row, like the hamburger sheet */
   html[data-theme="light"] .theme-pop:not(#x):not(#y) { --pt: #000; }
-  html[data-theme="blue"] .theme-pop:not(#x):not(#y) { --pt: #c5c5c5; background: #0015ff !important; }
+  html:is([data-theme="blue"], [data-theme="yellow"]) .theme-pop:not(#x):not(#y) { --pt: var(--zt); background: var(--zb) !important; }
   .theme-menu.open .theme-pop:not(#x):not(#y) { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path var(--drop-in) var(--ease-out), visibility 0s; }
   .theme-pop:not(#x) > * { opacity: 0; transform: translateY(-30px); transition: opacity var(--drop-out) var(--ease-close), transform var(--drop-out) var(--ease-close); }
   .theme-menu.open .theme-pop:not(#x) > * { opacity: 1; transform: none;
@@ -1224,27 +1225,27 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   /* touch screens: a tap leaves :hover stuck on what was tapped, so a closed Case Studies button (and the other header buttons) stayed highlighted; there they go back to normal */
   @media (hover: none) {
     html:not(#x) :is(.pill, .toggle, .icon):hover:not(:focus-visible) { border-color: var(--gray) !important; }
-    html[data-theme="blue"]:not(#x) :is(.pill, .toggle, .icon):hover:not(:focus-visible) { border-color: #c5c5c5 !important; }
+    html:is([data-theme="blue"], [data-theme="yellow"]):not(#x) :is(.pill, .toggle, .icon):hover:not(:focus-visible) { border-color: var(--zt) !important; }
     html:not(#x) body:not(.nav-open) .burger:hover:not(:focus-visible) { color: var(--gray) !important; }
-    html[data-theme="blue"]:not(#x) body:not(.nav-open) .burger:hover:not(:focus-visible) { color: #c5c5c5 !important; }
+    html:is([data-theme="blue"], [data-theme="yellow"]):not(#x) body:not(.nav-open) .burger:hover:not(:focus-visible) { color: var(--zt) !important; }
     html:not(#x) .theme-btn:not(#y):hover:not(:focus-visible) { color: #e2e2e2 !important; }
     html[data-theme="light"]:not(#x) .theme-btn:not(#y):hover:not(:focus-visible) { color: #000 !important; }
-    html[data-theme="blue"]:not(#x) .theme-btn:not(#y):hover:not(:focus-visible) { color: #c5c5c5 !important; }
+    html:is([data-theme="blue"], [data-theme="yellow"]):not(#x) .theme-btn:not(#y):hover:not(:focus-visible) { color: var(--zt) !important; }
   }
 </style>
 <style id="page-cover">  /* page changes (2026-12-09): tapping a link fades a plain backdrop in the page color over the page, so the
      hand-off to the next page's loader (same color) shows nothing in between. No drop, just a quick fade. */
   :root { --cover-in: 60ms; }   /* how long the cover is up before the page changes */
   .page-cover { position: fixed; top: -50vh; bottom: -50vh; left: -10vw; right: -10vw; z-index: 1001; background: var(--bg); opacity: 0; visibility: hidden; pointer-events: none; }
-  html[data-theme="blue"] .page-cover { background: #0015ff; }
+  html:is([data-theme="blue"], [data-theme="yellow"]) .page-cover { background: var(--zb); }
   /* iPhone Safari: a fixed layer stops at the viewport edge, so the page showed through behind the translucent bottom toolbar
      during a page change. A wide shadow in the same color reaches past every edge without changing the layout. */
   .page-cover, .loader:not(#x) { box-shadow: 0 0 0 100vmax var(--bg); }
-  html[data-theme="blue"] .page-cover, html[data-theme="blue"]:not(#x) .loader:not(#y) { box-shadow: 0 0 0 100vmax #0015ff; }
+  html:is([data-theme="blue"], [data-theme="yellow"]) .page-cover, html:is([data-theme="blue"], [data-theme="yellow"]):not(#x) .loader:not(#y) { box-shadow: 0 0 0 100vmax var(--zb); }
   /* the new page: a backdrop in the page color sits behind the loader from the very first paint, reaching well past the screen
      (Safari's bottom toolbar blinked), and holds until the loader is done, then fades out with it */
   body::before { content: ""; position: fixed; top: -50vh; bottom: -50vh; left: -10vw; right: -10vw; z-index: 999; background: var(--bg); pointer-events: none; transition: opacity 80ms linear; }
-  html[data-theme="blue"] body::before { background: #0015ff; }
+  html:is([data-theme="blue"], [data-theme="yellow"]) body::before { background: var(--zb); }
   html.page-in body::before { opacity: 0; visibility: hidden; transition: opacity 80ms linear, visibility 0s 80ms; }
   .page-cover.in { opacity: 1; visibility: visible; pointer-events: auto; }   /* on at once, fully opaque: during a fade the text showed through it (2026-12-09) */
 </style>
@@ -1268,6 +1269,84 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     html:not(#x) main.about { margin-left: var(--g); margin-right: var(--g); }
     html:not(#x) main.cs { margin-left: calc(var(--g) / 1.458333); margin-right: calc(var(--g) / 1.458333); }   /* main.cs is zoomed by 2100/1440, which scales its margins too */
   }
+</style>
+<style id="drop-match">   /* the Case Studies dropdown matches the homepage project list: the same size, logo size, and spacing */
+  @media (min-width: 641px) {
+    .projects { --hpfs: min(122px, calc((100vw - 72px) * .08918)); --nfs: var(--hpfs); }   /* the homepage headline's size (1368px wide at 122px) */
+    .projects .title { font-size: var(--hpfs); }
+    .projects { gap: calc(var(--hpfs) * .164); }   /* 2026-12-14: rows as far apart as the homepage list (.232 -> .164) */
+    .projects a { gap: calc(var(--hpfs) * .161); }
+    .projects a .logo { width: calc(var(--hpfs) * .738); height: calc(var(--hpfs) * .738); margin-left: calc(var(--hpfs) * -.059); }
+  }
+  @media (max-width: 640px) {
+    .projects a { gap: calc(var(--pfs) * .161); }
+    .projects a .logo { width: calc(var(--pfs) * .738); height: calc(var(--pfs) * .738); margin-top: 0; margin-left: calc(var(--pfs) * -.059); }
+    .projects a { padding-block: calc(var(--pfs) * (.754 * (var(--ps) - 1) / 2 + .0188)); }   /* rows as far apart as the homepage list's (2026-12-14: tighter, .0855 -> .0188) */
+  }
+</style>
+<style id="about-lines">  /* desktop: "…whether I’m playing" / "pool, designing, or hammock-ing" (2026-12-14). "playing" is its own copy of the link */
+  @media (min-width: 641px) { .pl-word { display: none; } }
+  @media (min-width: 641px) { .mbr { display: none; } }   /* phone-only line breaks */
+</style>
+<style id="about-lines-2">  /* tablets and desktop: the About text keeps its line breaks at every width (2026-12-14); phones wrap naturally */
+  @media (min-width: 641px) { html:not(#x) #intro, html:not(#x) #how-i-work { white-space: nowrap !important; text-wrap: nowrap !important; } }
+  @media (max-width: 640px) { .abr { display: none; } }
+</style>
+<style id="about-hammer">   /* a hammer right after "things" (2026-12-14), the same way the homepage quote holds its objects:
+     sized in the stretched text, then un-stretched so it isn't squashed; bottom on the baseline */
+  .about-intro { --k: 1.25; }
+  /* the hammer, head down, hitting a nail (2026-12-14). The box is un-stretched; the hammer and nail inside it are sized in %,
+     so they come out true. The hammer swings from the end of its handle; the nail takes a little knock on each hit */
+  .ab-hammer { --h: .5; position: relative; display: inline-block; vertical-align: baseline; height: calc(var(--h) * 1em * var(--k)); width: calc(var(--h) * var(--k) * 2.605em);
+               margin: calc(.6em - var(--h) * 1em * var(--k)) .04em 0 .22em; transform-origin: 50% 100%; scale: 1 calc(1 / var(--k)); }   /* a little further from "things"; bigger, and the head lands on the baseline (2026-12-14) */
+  .ab-hammer::after { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: url(face-loader/hammer.webp) center / 100% 100% no-repeat;   /* fills the box exactly (the box's un-stretch makes it true), so the head's face is the box's bottom */
+                      transform-origin: 97% 22%; animation: ab-hit 2.2s infinite; }
+  @keyframes ab-hit { 0% { transform: rotate(0); } 6% { transform: rotate(3deg); } 10% { transform: rotate(0); }
+                      55%, 72% { transform: rotate(16deg); animation-timing-function: cubic-bezier(.6, 0, .9, .4); } 80% { transform: rotate(0); }
+                      86% { transform: rotate(3deg); } 90%, 100% { transform: rotate(0); } }
+  @media (max-width: 640px) { .ab-hammer { --h: .44; } }
+  /* a sailboat right after "following" (2026-12-14), held the same way */
+  .ab-boat { --h: .9; display: inline-block; vertical-align: baseline; height: calc(var(--h) * 1em * var(--k)); aspect-ratio: 438 / 592;
+             margin: calc(.6em - var(--h) * 1em * var(--k)) .1em 0 .2em; background: url(face-loader/sailboat.webp) center / contain no-repeat;
+             transform-origin: 50% 100%; translate: 0 .05em; scale: 1 calc(1 / var(--k)); }
+  @media (max-width: 640px) { .ab-boat { --h: .72; } }
+  /* a magnifying glass after "How I Work" (2026-12-14; brass rim, wood handle, see-through lens, cut from Dustin's reference photo): it scans back and forth along the line, pausing at each end, like it's reading something closely */
+  .ab-glass { --h: .9; display: inline-block; vertical-align: baseline; height: calc(var(--h) * 1em * var(--k)); aspect-ratio: 520 / 509;   /* the tilt (handle about 45° off upright, lens tipped up, lens on the right, handle down-left) is in the image itself */
+              margin: calc(.6em - var(--h) * 1em * var(--k)) 0 0 .42em; background: url(face-loader/magnifier.webp) center / 100% 100% no-repeat;
+              transform-origin: 50% 100%; translate: 0 .06em; scale: 1 calc(1 / var(--k)); filter: brightness(1.06); animation: ab-look 3.4s infinite; }
+  @keyframes ab-look { 0%, 8% { transform: translate(-14%, 0) rotate(-2deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+                       46%, 54% { transform: translate(14%, -3%) rotate(2deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+                       92%, 100% { transform: translate(-14%, 0) rotate(-2deg); } }   /* scans across, pauses to look, scans back */
+  @media (max-width: 640px) { .ab-glass { --h: .84; } }
+  @media (prefers-reduced-motion: reduce) { .ab-glass { animation: none; } }
+  @media (min-width: 641px) { .nw-d { white-space: nowrap; } }
+  /* light mode (2026-12-14): the dimming is for black, so it comes off on white (no shadows); the hammock stand goes back to its real dark green */
+  html[data-theme="light"] :is(.ab-hammer, .ab-boat, .ab-hammock) { filter: none; }
+  html[data-theme="light"] .ab-glass { filter: brightness(1.06); background-image: url(face-loader/magnifier-light.webp); }   /* a lighter wood handle on white */
+  html[data-theme="light"] .ab-hammock { background-image: url(face-loader/hammock-frame-light.webp); }
+  html[data-theme="light"] .ab-hammock::after { background-image: url(face-loader/hammock-front-light.webp); }
+  html[data-theme="light"] .ab-boat { background-image: url(face-loader/sailboat-light.webp); }   /* sails a touch darker, less glare on white */
+  html[data-theme="light"] .ab-hammer::after { background-image: url(face-loader/hammer-light.webp); }   /* the handle's darkest shadows lifted a little */   /* "human-centered" stays whole on desktop; phones may break it at the hyphen */
+  /* a hammock right after "hammocking" (2026-12-14), from Dustin's own photo. Three layers: the stand behind, the hammock (with me in it),
+     and the stand's front leg, which crosses in front of the fabric. The hammock sways gently side to side like a pendulum:
+     about 7° each way, turning on the line through its two hang points (so the ends stay on the stand and the body swings across, not end to end), fastest through
+     the middle and easing to a stop at each side (a sine wave), the way gravity swings it; one swing over and back is 2 s, the period of a 1 m pendulum (2026-12-14) */
+  .ab-hammock { --h: 1.05; position: relative; display: inline-block; vertical-align: baseline; height: calc(var(--h) * 1em * var(--k)); width: calc(var(--h) * var(--k) * 1.52em);
+                margin: calc(.6em - var(--h) * 1em * var(--k)) .06em 0 .16em; transform-origin: 50% 100%; translate: 0 var(--drop, .36em); scale: 1 calc(1 / var(--k));
+                filter: brightness(.86); background: url(face-loader/hammock-frame.webp) center / 100% 100% no-repeat; }   /* bigger, and it hangs down into the line below */
+  .ab-hammock::before, .ab-hammock::after { content: ''; position: absolute; inset: 0; background: center / 100% 100% no-repeat; }
+  .ab-hammock::before { background-image: url(face-loader/hammock-swing.webp); transform-origin: 4.04% 27.19%; animation: ab-swing 2s linear infinite; }   /* pendulum period 2π√(L/g): you hang about 1 m below the hang points, so ≈ 2.0 s */
+  .ab-hammock::after { background-image: url(face-loader/hammock-front.webp); }
+  @keyframes ab-swing { 0.00% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 0.00deg); } 4.17% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 1.81deg); } 8.33% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 3.50deg); } 12.50% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 4.95deg); } 16.67% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 6.06deg); } 20.83% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 6.76deg); } 25.00% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 7.00deg); } 29.17% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 6.76deg); } 33.33% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 6.06deg); } 37.50% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 4.95deg); } 41.67% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 3.50deg); } 45.83% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 1.81deg); } 50.00% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 0.00deg); } 54.17% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -1.81deg); } 58.33% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -3.50deg); } 62.50% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -4.95deg); } 66.67% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -6.06deg); } 70.83% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -6.76deg); } 75.00% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -7.00deg); } 79.17% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -6.76deg); } 83.33% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -6.06deg); } 87.50% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -4.95deg); } 91.67% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -3.50deg); } 95.83% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -1.81deg); } 100.00% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -0.00deg); } }
+  @media (max-width: 640px) { .ab-hammock { --h: .95; --drop: .3em; } }
+  @media (min-width: 641px) { .ab-hammock { --h: .92; } }   /* desktop: a little smaller (was 1.05) (2026-12-14) */
+  @media (prefers-reduced-motion: reduce) { .ab-hammock::before { animation: none; } }
+  .ab-hammer, .ab-boat { filter: brightness(.86); }
+  /* subtle motion (2026-12-14): the hammer gives a little tap every few seconds, the boat rocks gently on the water.
+     The animation uses transform, which is applied inside the un-stretch, so the 1.25 text stretch can't shear it */
+  .ab-boat { transform-origin: 50% 92%; animation: ab-rock 5.5s ease-in-out infinite; }
+  @keyframes ab-rock { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(3deg) translateY(-3%); } }
+  @media (prefers-reduced-motion: reduce) { .ab-hammer::after, .ab-boat { animation: none; } }   /* a touch dimmer, to sit with the gray text (2026-12-14) */   /* phones: smaller, so its head stays clear of the line above */
 </style>
 </head>
 <body class="about-page">
@@ -1577,18 +1656,35 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     <li><a href="#intro" class="nav-text trim">Intro</a></li>
     <li><a href="#resume" class="nav-text trim">Resume</a></li>
     <li><a href="#how-i-work" class="nav-text trim">How I Work</a></li>
-    <li><a href="#testimonial" class="nav-text trim">Testimonial</a></li>
   </ul>
 </nav>
 
 <main class="about">
   <div class="about-intro">
-    <p class="trim" id="intro">I love breaking things, going down rabbit holes, and following ideas to see where they go—whether I’m <span class="ord-d">designing, hammock-ing,</span><span class="ord-m">hammock-ing, designing,</span> or <button type="button" class="pool-link">playing pool<svg class="pool-ball" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#fff"/><path class="pb-line" fill-rule="evenodd"/><ellipse cx="16.9" cy="7.6" rx="1.5" ry="2" transform="rotate(-30 16.9 7.6)" fill="#d42a2a"/></svg></button></p>
+    <p class="trim" id="intro">I love breaking <span style="white-space:nowrap">things<span class="ab-hammer" aria-hidden="true"></span>,</span> <br class="abr">going down rabbit holes, and <br class="abr"><span style="white-space:nowrap">following<span class="ab-boat" aria-hidden="true"></span></span> ideas to see where <br class="abr">they go—whether I’m <span class="pool-link pool-alias ord-d" aria-hidden="true">playing</span> <br class="abr"><button type="button" class="pool-link" aria-label="playing pool"><span class="pl-word">playing </span>pool<svg class="pool-ball" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#fff"/><path class="pb-line" fill-rule="evenodd"/><ellipse cx="16.9" cy="7.6" rx="1.5" ry="2" transform="rotate(-30 16.9 7.6)" fill="#d42a2a"/></svg></button>, <br class="mbr">making stuff, or <br>hammocking<span class="ab-hammock" aria-hidden="true"></span><script>   /* desktop: "playing pool, designing, or hammock-ing"; phones: "designing, hammock-ing, or playing pool" (2026-12-14). One pool link, moved between the two spots */
+      /* (2026-12-14) one order everywhere now: "playing pool, hammocking, or designing" */
+      (function () {   /* "playing" (desktop) and the pool link act as one: same click, and hovering either lights both, in every theme */
+        var alias = document.querySelector('#intro .pool-alias'), btn = document.querySelector('#intro button.pool-link'); if (!alias || !btn) return;
+        alias.addEventListener('click', function () { btn.click(); });
+        [alias, btn].forEach(function (el) {
+          el.addEventListener('mouseenter', function () { alias.classList.add('pool-sync'); btn.classList.add('pool-sync'); });
+          el.addEventListener('mouseleave', function () { alias.classList.remove('pool-sync'); btn.classList.remove('pool-sync'); });
+        });
+        addEventListener('DOMContentLoaded', function () {   // copy every ".pool-link:hover" rule as ".pool-link.pool-sync"
+          [].forEach.call(document.styleSheets, function (sh) { var rules; try { rules = sh.cssRules; } catch (e) { return; }
+            (function walk(list, host) { [].slice.call(list).forEach(function (r) {
+              if (r.cssRules && !r.selectorText) return walk(r.cssRules, r);
+              if (r.selectorText && r.selectorText.indexOf('.pool-link:hover') > -1) {
+                var t = r.cssText.replace(r.selectorText, r.selectorText.split('.pool-link:hover').join('.pool-link.pool-sync'));
+                try { host.insertRule(t, (host.cssRules || []).length); } catch (e) {}
+              }
+            }); })(rules, sh);
+          });
+        });
+      })();
+    </script></p>
     <p class="trim about-career" id="resume"><b>Resume <span style="white-space:nowrap">(2016–Now)</span></b><br><a class="ext" href="http://nike.com" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Nike</a><br><a class="ext" href="https://particledesign.com" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Particle Design</a><br><a class="ext" href="https://www.vaxcare.com/" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>VaxCare</a><br><a class="ext" href="https://www.3rdstonedesign.com/" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>3rd Stone Design</a><br><a class="ext" href="https://www.branchcreative.com/" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Branch Creative</a><br><a class="ext" href="https://www.linkedin.com/company/pensar-development/posts/?feedView=all" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Pensar</a><br><a class="ext" href="https://alunacare.com/" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Aluna Care</a></p>
-    <p class="trim" id="how-i-work"><b>How I Work</b><br>I’m a human-centered designer who collaborates without ego, grounds decisions in user insights, follows the evidence, and sweats the details.</p>
-    <figure class="about-quote" id="testimonial">
-      <blockquote><p class="trim"><span class="hang">“</span>What stands out [about Dustin] is his combination of curiosity, creativity, &amp; craft. He <em>asks questions</em> that push the work beyond the obvious &amp; brings fresh, original ideas to the&nbsp;table.” <cite><span class="nb">-&nbsp;Principal Designer</span> @&nbsp;Nike</cite></p></blockquote>
-    </figure>
+    <p class="trim" id="how-i-work"><b>How I Work<span class="ab-glass" aria-hidden="true"></span></b><br>I’m a <span class="nw-d">human-centered</span> <br class="abr">designer who collaborates <br class="abr">without ego, grounds <br class="abr">decisions in user insights, <br class="abr">follows the evidence, and <br class="abr">sweats the details.</p>
   </div>
 </main>
 
@@ -1601,10 +1697,10 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   <div class="drop-head" style="--i:0"><span class="drop-count nav-text trim">4 Projects</span></div>
   <a href="https://www.figma.com/proto/cVTmYfsqP8PnJpbdLNpRU0/Dustin-Le---Sr.-Product-Design-Portfolio?node-id=90-15&amp;scaling=scale-down&amp;content-scaling=fixed&amp;hide-ui=1" target="_blank" rel="noopener" class="pdf nav-text" style="--i:0"><svg class="dl-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg><span class="trim">Open Full Case Study</span></a>
   <ul class="projects">
-    <li style="--i:1"><a href="nike-ai-sales-tool.html"><span class="num trim">1</span><img class="logo" src="assets/cs/nike.svg" width="60" height="60" alt=""><span class="title trim">Nike AI Sales Tool</span></a></li>
-    <li style="--i:2"><a href="nike-product-alerts.html"><span class="num trim">2</span><img class="logo" src="assets/cs/nike.svg" width="60" height="60" alt=""><span class="title trim">Nike Product Alerts</span></a></li>
-    <li style="--i:3"><a href="vaxcare.html"><span class="num trim">3</span><img class="logo" src="assets/cs/vaxcare.svg" width="60" height="60" alt=""><span class="title trim">Vaccine Inventory</span></a></li>
-    <li style="--i:4"><a href="autonomous-car.html"><span class="num trim">4</span><img class="logo" src="assets/cs/vinfast-v.png" width="60" height="60" alt=""><span class="title trim">Autonomous Car</span></a></li>
+    <li style="--i:1"><a href="nike-ai-sales-tool.html"><span class="num trim">1</span><img class="logo" src="assets/cs/nike.svg" width="60" height="60" alt=""><span class="title trim">Nike Sales AI</span></a></li>
+    <li style="--i:2"><a href="nike-product-alerts.html"><span class="num trim">2</span><img class="logo" src="assets/cs/nike.svg" width="60" height="60" alt=""><span class="title trim">Nike B2B Alerts</span></a></li>
+    <li style="--i:3"><a href="vaxcare.html"><span class="num trim">3</span><img class="logo" src="assets/cs/vaxcare.svg" width="60" height="60" alt=""><span class="title trim">Clinic Inventory</span></a></li>
+    <li style="--i:4"><a href="autonomous-car.html"><span class="num trim">4</span><img class="logo" src="assets/cs/vinfast-v.png" width="60" height="60" alt=""><span class="title trim">Self-Driving Car</span></a></li>
   </ul>
   <nav class="drop-links" aria-label="More">
     <a href="about.html" class="nav-text trim">About</a>
@@ -1736,12 +1832,14 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     const list = drop.querySelector('.projects'); if (!list) return;
     list.style.removeProperty('--pfs');
     if (innerWidth > 640) return;
+    list.style.setProperty('--pfs', Math.max(36, Math.min(83, innerWidth * .12)) + 'px');   // the homepage's size on phones (12vw); only shrinks if a name won't fit
     const titles = [...list.querySelectorAll('.title')];
     for (let i = 0; i < 8; i++) {
       const fs = parseFloat(getComputedStyle(titles[0]).fontSize), edge = list.getBoundingClientRect().right;
-      const over = Math.max(...titles.map(t => Math.max(t.getBoundingClientRect().right, (t.parentNode.querySelector('.logo') || t).getBoundingClientRect().right))) - edge;   // the logo after the name ends at the margin
-      const widest = Math.max(...titles.map(t => t.getBoundingClientRect().width));
-      if (Math.abs(over) < .5) break;
+      const ink = t => { const r = document.createRange(); r.selectNodeContents(t); return r.getBoundingClientRect(); };   // the text itself, which can run past its box
+      const over = Math.max(...titles.map(t => Math.max(ink(t).right, (t.parentNode.querySelector('.logo') || t).getBoundingClientRect().right))) - edge;   // the logo after the name ends at the margin
+      const widest = Math.max(...titles.map(t => ink(t).width));
+      if (over < .5) break;
       list.style.setProperty('--pfs', (fs * (widest - over) / widest).toFixed(2) + 'px');
     }
   }
@@ -1931,7 +2029,13 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     const head = intro.querySelector('.about-career b');
     const headFits = () => !head || head.getBoundingClientRect().right <= intro.getBoundingClientRect().right - parseFloat(getComputedStyle(intro).paddingRight) + .5;
     function fitAbout() {
-      if (innerWidth > 640) { intro.style.fontSize = ''; const c = intro.querySelector('.about-career'); if (c) c.style.fontSize = ''; return; }
+      if (innerWidth > 640) {   // tablets and desktop: fixed lines (2026-12-14), the text just scales so the widest line fills the column, like the homepage
+        intro.style.fontSize = ''; const c = intro.querySelector('.about-career'); if (c) c.style.fontSize = '';
+        const ps = [...intro.querySelectorAll('#intro, #how-i-work')]; if (!ps.length) return;
+        const fs = parseFloat(getComputedStyle(intro).fontSize), avail = ps[0].clientWidth, widest = Math.max(...ps.map(p => p.scrollWidth));
+        if (widest > 0) intro.style.fontSize = Math.min(112.94, Math.floor(fs * avail / widest * 10) / 10) + 'px';
+        return;
+      }
       intro.style.fontSize = 'clamp(36px, 12vw, 83px)';   // the same size as the case study titles on phones
       // then the size where the quote's lines fill the column most evenly (a touch smaller), for all of it
       if (window.aboutQuoteSize) intro.style.fontSize = window.aboutQuoteSize() + 'px';
@@ -2085,7 +2189,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   // The moment: red and yellow balls pour in from the top of the window, bounce, and pile up (real physics) until the page is nearly hidden,
   // then the floor gives way, they all drop out the bottom, and the pool table is there underneath.
   (() => {
-    const link = document.querySelector('.pool-link'); if (!link) return;
+    const link = document.querySelector('button.pool-link'); if (!link) return;
     let busy = false;
     const loadPool = () => new Promise(res => {
       if (window.Pool) return res();
@@ -2303,12 +2407,12 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
 <script id="blue-theme-js">  /* Blue mode: reads each element's dark-mode colors and marks it for the "blue-theme" rules (black to blue, dark grays to the #4552DF bar color,
      light grays to #C5C5C5). Screens, the chat bubbles, the balls, and the selector keep their own colors. Runs again after clicks, for menus that open later. */
 (function () {
-  var h = document.documentElement, B = '#0015ff', T = '#c5c5c5', W = '#ffffff', BAR = '#4552df';
+  var h = document.documentElement, B = 'var(--zb)', T = 'var(--zt)', W = 'var(--zh)', BAR = 'var(--zbar)';   /* each mode's colors come from CSS (Blue and Yellow) */
   var SKIP = '.saver, .moment, [role="img"], .scr, .hero-shot, .laptop, .tablet, .first-shot, figure, picture, video, canvas, img, .tb-scr, .chatter, .load-scene, .brand-mark, .pool-ball, .sp-ball, .pv, .stand, .theme-toggle, .theme-btn, .burger';   /* the toggle has its own blue-mode colors in CSS (its colors are mid-fade when this runs) */
   var ATTRS = ['data-bz', 'data-bg', 'data-fg', 'data-bs', 'data-bc', 'data-fill', 'data-stroke'], VARS = ['--bz-bg', '--bz-fg', '--bz-bs', '--bz-bsh', '--bz-bc', '--bz-fill', '--bz-stroke'];
   function gray(c) { var v = (c.match(/[\d.]+/g) || []).map(Number); return v.length >= 3 && (v[3] === undefined || v[3] > .5) && Math.abs(v[0] - v[1]) < 12 && Math.abs(v[1] - v[2]) < 12 ? v[0] : -1; }
   function mark(freeze) {
-    if (h.getAttribute('data-theme') !== 'blue' || !document.body) return;
+    var md = h.getAttribute('data-theme'); if ((md !== 'blue' && md !== 'yellow') || !document.body) return;
     var all = document.body.querySelectorAll('*:not([data-bz])');
     if (!all.length) return;
     // on a theme switch: read the colors the elements are heading to, not where a color transition has them right now (e.g. black, mid-way from Light).
@@ -2341,7 +2445,7 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
   function clear() {
     document.querySelectorAll('[data-bz]').forEach(function (e) { ATTRS.forEach(function (a) { e.removeAttribute(a); }); VARS.forEach(function (v) { e.style.removeProperty(v); }); });
   }
-  window.blueTheme = function (t) { clear(); if (t === 'blue') mark(true); };
+  window.blueTheme = function (t) { clear(); if (t === 'blue' || t === 'yellow') mark(true); };
   var again = function () { try { mark(); } catch (err) {} };
   again();
   document.addEventListener('DOMContentLoaded', again); addEventListener('load', again);
@@ -2402,7 +2506,7 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
     function cur() { return h.getAttribute('data-theme') || 'dark'; }
     function mark(t) { document.querySelectorAll('.theme-toggle').forEach(function (g) { g.setAttribute('data-pos', t); }); document.querySelectorAll('[data-theme-set]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.themeSet === t ? 'true' : 'false'); }); }
     function apply(t) {
-      if (t === 'dark') { h.removeAttribute('data-theme'); h.classList.remove('alt-theme'); } else { h.setAttribute('data-theme', t); h.classList.toggle('alt-theme', t === 'light'); }   // blue builds on dark, so no alt-theme
+      if (t === 'dark') { h.removeAttribute('data-theme'); h.classList.remove('alt-theme'); } else { h.setAttribute('data-theme', t); h.classList.toggle('alt-theme', t === 'light'); }   // blue and yellow build on dark, so no alt-theme
       if (window.blueTheme) window.blueTheme(t);
       try { sessionStorage.setItem('theme', t); } catch (e) {}
       if (window.setFavicon) window.setFavicon(t);
@@ -2478,5 +2582,8 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
   new MutationObserver(() => requestAnimationFrame(place)).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'class'] });
 })();
 </script>
+<style id="theme-blue-vars">  /* the Blue theme's colors, used by the shared theme rules */
+  html[data-theme="blue"] { --zb: #0015ff; --zt: #c5c5c5; --zh: #fff; --zhd: #fff; --zbar: #4552df; --zbtn: #051145; --zpk: #0a195d; }
+</style>
 </body>
 </html>
