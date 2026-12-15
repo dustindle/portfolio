@@ -1285,26 +1285,18 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   }
 </style>
 <style id="about-lines">  /* desktop: "…whether I’m playing" / "pool, designing, or hammock-ing" (2026-12-14). "playing" is its own copy of the link */
-  @media (min-width: 641px) { .pl-word { display: none; } }
+
   @media (min-width: 641px) { .mbr { display: none; } }   /* phone-only line breaks */
 </style>
 <style id="about-lines-2">  /* tablets and desktop: the About text keeps its line breaks at every width (2026-12-14); phones wrap naturally */
-  @media (min-width: 641px) { html:not(#x) #intro, html:not(#x) #how-i-work { white-space: nowrap !important; text-wrap: nowrap !important; } }
+  @media (min-width: 641px) { html:not(#x) #how-i-work { white-space: nowrap !important; text-wrap: nowrap !important; } }
+  /* desktop intro (2026-12-14): set breaks after "things," and "going down rabbit"; from "holes," on it wraps naturally (the hammer was removed) */
+  @media (min-width: 641px) { html:not(#x) #intro { white-space: normal !important; text-wrap: wrap !important; } }
   @media (max-width: 640px) { .abr { display: none; } }
 </style>
-<style id="about-hammer">   /* a hammer right after "things" (2026-12-14), the same way the homepage quote holds its objects:
+<style id="about-hammer">   /* pictures in the About text (2026-12-14; the hammer after "things" was removed), held the way the homepage quote holds its objects:
      sized in the stretched text, then un-stretched so it isn't squashed; bottom on the baseline */
   .about-intro { --k: 1.25; }
-  /* the hammer, head down, hitting a nail (2026-12-14). The box is un-stretched; the hammer and nail inside it are sized in %,
-     so they come out true. The hammer swings from the end of its handle; the nail takes a little knock on each hit */
-  .ab-hammer { --h: .5; position: relative; display: inline-block; vertical-align: baseline; height: calc(var(--h) * 1em * var(--k)); width: calc(var(--h) * var(--k) * 2.605em);
-               margin: calc(.6em - var(--h) * 1em * var(--k)) .04em 0 .22em; transform-origin: 50% 100%; scale: 1 calc(1 / var(--k)); }   /* a little further from "things"; bigger, and the head lands on the baseline (2026-12-14) */
-  .ab-hammer::after { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: url(face-loader/hammer.webp) center / 100% 100% no-repeat;   /* fills the box exactly (the box's un-stretch makes it true), so the head's face is the box's bottom */
-                      transform-origin: 97% 22%; animation: ab-hit 2.2s infinite; }
-  @keyframes ab-hit { 0% { transform: rotate(0); } 6% { transform: rotate(3deg); } 10% { transform: rotate(0); }
-                      55%, 72% { transform: rotate(16deg); animation-timing-function: cubic-bezier(.6, 0, .9, .4); } 80% { transform: rotate(0); }
-                      86% { transform: rotate(3deg); } 90%, 100% { transform: rotate(0); } }
-  @media (max-width: 640px) { .ab-hammer { --h: .44; } }
   /* a sailboat right after "following" (2026-12-14), held the same way */
   .ab-boat { --h: .9; display: inline-block; vertical-align: baseline; height: calc(var(--h) * 1em * var(--k)); aspect-ratio: 438 / 592;
              margin: calc(.6em - var(--h) * 1em * var(--k)) .1em 0 .2em; background: url(face-loader/sailboat.webp) center / contain no-repeat;
@@ -1321,12 +1313,11 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   @media (prefers-reduced-motion: reduce) { .ab-glass { animation: none; } }
   @media (min-width: 641px) { .nw-d { white-space: nowrap; } }
   /* light mode (2026-12-14): the dimming is for black, so it comes off on white (no shadows); the hammock stand goes back to its real dark green */
-  html[data-theme="light"] :is(.ab-hammer, .ab-boat, .ab-hammock) { filter: none; }
+  html[data-theme="light"] :is(.ab-boat, .ab-hammock) { filter: none; }
   html[data-theme="light"] .ab-glass { filter: brightness(1.06); background-image: url(face-loader/magnifier-light.webp); }   /* a lighter wood handle on white */
   html[data-theme="light"] .ab-hammock { background-image: url(face-loader/hammock-frame-light.webp); }
   html[data-theme="light"] .ab-hammock::after { background-image: url(face-loader/hammock-front-light.webp); }
   html[data-theme="light"] .ab-boat { background-image: url(face-loader/sailboat-light.webp); }   /* sails a touch darker, less glare on white */
-  html[data-theme="light"] .ab-hammer::after { background-image: url(face-loader/hammer-light.webp); }   /* the handle's darkest shadows lifted a little */   /* "human-centered" stays whole on desktop; phones may break it at the hyphen */
   /* a hammock right after "hammocking" (2026-12-14), from Dustin's own photo. Three layers: the stand behind, the hammock (with me in it),
      and the stand's front leg, which crosses in front of the fabric. The hammock sways gently side to side like a pendulum:
      about 7° each way, turning on the line through its two hang points (so the ends stay on the stand and the body swings across, not end to end), fastest through
@@ -1339,14 +1330,14 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   .ab-hammock::after { background-image: url(face-loader/hammock-front.webp); }
   @keyframes ab-swing { 0.00% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 0.00deg); } 4.17% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 1.81deg); } 8.33% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 3.50deg); } 12.50% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 4.95deg); } 16.67% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 6.06deg); } 20.83% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 6.76deg); } 25.00% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 7.00deg); } 29.17% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 6.76deg); } 33.33% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 6.06deg); } 37.50% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 4.95deg); } 41.67% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 3.50deg); } 45.83% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 1.81deg); } 50.00% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 0.00deg); } 54.17% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -1.81deg); } 58.33% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -3.50deg); } 62.50% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -4.95deg); } 66.67% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -6.06deg); } 70.83% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -6.76deg); } 75.00% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -7.00deg); } 79.17% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -6.76deg); } 83.33% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -6.06deg); } 87.50% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -4.95deg); } 91.67% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -3.50deg); } 95.83% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -1.81deg); } 100.00% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -0.00deg); } }
   @media (max-width: 640px) { .ab-hammock { --h: .95; --drop: .3em; } }
-  @media (min-width: 641px) { .ab-hammock { --h: .92; } }   /* desktop: a little smaller (was 1.05) (2026-12-14) */
+  @media (min-width: 641px) { .ab-hammock { --h: .82; --drop: .2em; } }   /* desktop: a little smaller and higher (was .92 and .36em down) (2026-12-14) */   /* desktop: a little smaller (was 1.05) (2026-12-14) */
   @media (prefers-reduced-motion: reduce) { .ab-hammock::before { animation: none; } }
-  .ab-hammer, .ab-boat { filter: brightness(.86); }
-  /* subtle motion (2026-12-14): the hammer gives a little tap every few seconds, the boat rocks gently on the water.
+  .ab-boat { filter: brightness(.86); }
+  /* subtle motion (2026-12-14): the boat rocks gently on the water.
      The animation uses transform, which is applied inside the un-stretch, so the 1.25 text stretch can't shear it */
   .ab-boat { transform-origin: 50% 92%; animation: ab-rock 5.5s ease-in-out infinite; }
   @keyframes ab-rock { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(3deg) translateY(-3%); } }
-  @media (prefers-reduced-motion: reduce) { .ab-hammer::after, .ab-boat { animation: none; } }   /* a touch dimmer, to sit with the gray text (2026-12-14) */   /* phones: smaller, so its head stays clear of the line above */
+  @media (prefers-reduced-motion: reduce) { .ab-boat { animation: none; } }   /* a touch dimmer, to sit with the gray text (2026-12-14) */   /* phones: smaller, so its head stays clear of the line above */
 </style>
 </head>
 <body class="about-page">
@@ -1661,30 +1652,9 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 
 <main class="about">
   <div class="about-intro">
-    <p class="trim" id="intro">I love breaking <span style="white-space:nowrap">things<span class="ab-hammer" aria-hidden="true"></span>,</span> <br class="abr">going down rabbit holes, and <br class="abr"><span style="white-space:nowrap">following<span class="ab-boat" aria-hidden="true"></span></span> ideas to see where <br class="abr">they go—whether I’m <span class="pool-link pool-alias ord-d" aria-hidden="true">playing</span> <br class="abr"><button type="button" class="pool-link" aria-label="playing pool"><span class="pl-word">playing </span>pool<svg class="pool-ball" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#fff"/><path class="pb-line" fill-rule="evenodd"/><ellipse cx="16.9" cy="7.6" rx="1.5" ry="2" transform="rotate(-30 16.9 7.6)" fill="#d42a2a"/></svg></button>, <br class="mbr">making stuff, or <br>hammocking<span class="ab-hammock" aria-hidden="true"></span><script>   /* desktop: "playing pool, designing, or hammock-ing"; phones: "designing, hammock-ing, or playing pool" (2026-12-14). One pool link, moved between the two spots */
-      /* (2026-12-14) one order everywhere now: "playing pool, hammocking, or designing" */
-      (function () {   /* "playing" (desktop) and the pool link act as one: same click, and hovering either lights both, in every theme */
-        var alias = document.querySelector('#intro .pool-alias'), btn = document.querySelector('#intro button.pool-link'); if (!alias || !btn) return;
-        alias.addEventListener('click', function () { btn.click(); });
-        [alias, btn].forEach(function (el) {
-          el.addEventListener('mouseenter', function () { alias.classList.add('pool-sync'); btn.classList.add('pool-sync'); });
-          el.addEventListener('mouseleave', function () { alias.classList.remove('pool-sync'); btn.classList.remove('pool-sync'); });
-        });
-        addEventListener('DOMContentLoaded', function () {   // copy every ".pool-link:hover" rule as ".pool-link.pool-sync"
-          [].forEach.call(document.styleSheets, function (sh) { var rules; try { rules = sh.cssRules; } catch (e) { return; }
-            (function walk(list, host) { [].slice.call(list).forEach(function (r) {
-              if (r.cssRules && !r.selectorText) return walk(r.cssRules, r);
-              if (r.selectorText && r.selectorText.indexOf('.pool-link:hover') > -1) {
-                var t = r.cssText.replace(r.selectorText, r.selectorText.split('.pool-link:hover').join('.pool-link.pool-sync'));
-                try { host.insertRule(t, (host.cssRules || []).length); } catch (e) {}
-              }
-            }); })(rules, sh);
-          });
-        });
-      })();
-    </script></p>
+    <p class="trim" id="intro">I love breaking things, <br class="abr">going down rabbit <br class="abr">holes, and <span style="white-space:nowrap">following<span class="ab-boat" aria-hidden="true"></span></span> ideas to see where they go—<br class="mbr">whether I’m <span class="ord-d"><span style="white-space:nowrap">designing something,</span> </span><button type="button" class="pool-link" aria-label="playing pool"><span class="pl-word">playing </span>pool<svg class="pool-ball" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#fff"/><path class="pb-line" fill-rule="evenodd"/><ellipse cx="16.9" cy="7.6" rx="1.5" ry="2" transform="rotate(-30 16.9 7.6)" fill="#d42a2a"/></svg></button><span class="ord-m">, <br class="mbr">making, or <br class="mbr"><span style="white-space:nowrap">hammocking<span class="ab-hammock" aria-hidden="true"></span></span></span><span class="ord-d">, or <span style="white-space:nowrap">hammocking<span class="ab-hammock" aria-hidden="true"></span></span></span></p>
     <p class="trim about-career" id="resume"><b>Resume <span style="white-space:nowrap">(2016–Now)</span></b><br><a class="ext" href="http://nike.com" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Nike</a><br><a class="ext" href="https://particledesign.com" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Particle Design</a><br><a class="ext" href="https://www.vaxcare.com/" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>VaxCare</a><br><a class="ext" href="https://www.3rdstonedesign.com/" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>3rd Stone Design</a><br><a class="ext" href="https://www.branchcreative.com/" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Branch Creative</a><br><a class="ext" href="https://www.linkedin.com/company/pensar-development/posts/?feedView=all" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Pensar</a><br><a class="ext" href="https://alunacare.com/" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Aluna Care</a></p>
-    <p class="trim" id="how-i-work"><b>How I Work<span class="ab-glass" aria-hidden="true"></span></b><br>I’m a <span class="nw-d">human-centered</span> <br class="abr">designer who collaborates <br class="abr">without ego, grounds <br class="abr">decisions in user insights, <br class="abr">follows the evidence, and <br class="abr">sweats the details.</p>
+    <p class="trim" id="how-i-work"><b>How I Work<span class="ab-glass" aria-hidden="true"></span></b><br>I’m a human-<br class="abr">centered designer <br class="abr">who collaborates <br class="abr">without ego, grounds <br class="abr">decisions in user <br class="abr">insights, follows <br class="abr">the evidence, and <br class="abr">sweats the details.</p>
   </div>
 </main>
 
@@ -2029,11 +1999,15 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     const head = intro.querySelector('.about-career b');
     const headFits = () => !head || head.getBoundingClientRect().right <= intro.getBoundingClientRect().right - parseFloat(getComputedStyle(intro).paddingRight) + .5;
     function fitAbout() {
-      if (innerWidth > 640) {   // tablets and desktop: fixed lines (2026-12-14), the text just scales so the widest line fills the column, like the homepage
+      if (innerWidth > 640) {   // tablets and desktop: fixed lines at the homepage headline's size
         intro.style.fontSize = ''; const c = intro.querySelector('.about-career'); if (c) c.style.fontSize = '';
         const ps = [...intro.querySelectorAll('#intro, #how-i-work')]; if (!ps.length) return;
-        const fs = parseFloat(getComputedStyle(intro).fontSize), avail = ps[0].clientWidth, widest = Math.max(...ps.map(p => p.scrollWidth));
-        if (widest > 0) intro.style.fontSize = Math.min(112.94, Math.floor(fs * avail / widest * 10) / 10) + 'px';
+        // the homepage headline's size (2026-12-14): 122px at 1440 wide, following the window below that (the homepage's
+        // rule: min(122, headline width / (1368 / 122)), its headline spanning the window less 36px each side)
+        const home = Math.min(122, Math.floor((innerWidth - 72) / (1368 / 122) * 4) / 4);
+        intro.style.fontSize = home + 'px';
+        const avail = ps[0].clientWidth, widest = Math.max(...ps.map(p => p.scrollWidth));   // the lines are short enough to fit; if one ever doesn't, step down only as far as needed
+        if (widest > avail) intro.style.fontSize = Math.floor(home * avail / widest * 10) / 10 + 'px';
         return;
       }
       intro.style.fontSize = 'clamp(36px, 12vw, 83px)';   // the same size as the case study titles on phones
