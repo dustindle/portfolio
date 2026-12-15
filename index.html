@@ -1109,7 +1109,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   .page-cover.in { opacity: 1; visibility: visible; pointer-events: auto; }   /* on at once, fully opaque: during a fade the text showed through it (2026-12-09) */
 </style>
 <style id="wide-cap">  /* wide monitors (2026-12-09): the homepage headline keeps its 1440px line length instead of stretching across the screen */
-  @media (min-width: 1441px) { .hero h1:not(#x) { right: auto; max-width: calc(1368 * var(--u)); } }
+  /* 2026-12-15: removed; the headline now grows with the window like everything else, up to 3008px wide (Apple displays) */
 </style>
 <style id="menu-head-on-back">  /* Case Studies menu, desktop: "4 Projects" sits where the Back link sits on the case study pages, and the list moves up with it (2026-12-09) */
   @media (min-width: 901px) { #cs-dropdown :is(.drop-count, .projects) { translate: 0 var(--menu-dy, 0px); } }
@@ -1123,8 +1123,10 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 <style id="center-wide">  /* very wide screens (2026-12-09): up to 2100px the site stretches as it always has (MacBooks included);
      past that it stays 2100px wide and sits centered, like YouTube. --g is the empty space on each side;
      positioned pieces move in by it with margins (which add to their left/right) */
-  @media (min-width: 2101px) {
-    :root { --g: calc((100vw - 2100px) / 2); --col: calc(2100px - var(--cs-left, 442px) - 48px); }   /* --col: the case study column as at 2100 */
+  @media (min-width: 3009px) {   /* homepage (2026-12-15): stretches up to 3008px (Apple Studio and Pro Display XDR full screen), was 2100 */
+    :root { --g: calc((100vw - 3008px) / 2); --col: calc(3008px - var(--cs-left, 442px) - 48px); }
+    html:not(#x) .hero h1 { margin-right: var(--g); }
+    html:not(#x) .home-projects { margin-left: var(--g); margin-right: var(--g); }   /* the projects and quote move in with the headline */   /* --col: the case study column as at 2100 */
     html:not(#x) .header { padding-left: calc(36px + var(--g)); padding-right: calc(36px + var(--g)); }   /* nav items sit in the column too (the bar's background still spans the window) */
     html:not(#x) :is(.back, .cs-nav, .nav-cs, .hero h1, .hero .home-cs, .home-foot, #cs-dropdown .pdf, .page-list .page-pdf) { margin-left: var(--g); }
     html:not(#x) :is(.dropdown .drop-head, .dropdown .projects) { margin-left: var(--g); margin-right: var(--g); }
@@ -1210,9 +1212,9 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   }
   .home-more { padding: 120px 36px 160px; color: var(--gray); }
   @media (max-width: 640px) { .home-more { padding: 72px 16px 120px; } }
-  @media (min-width: 2101px) { .home-more { margin-left: var(--g); margin-right: var(--g); } }
+  @media (min-width: 3009px) { .home-more { margin-left: var(--g); margin-right: var(--g); } }
   .home-more figure, .home-more blockquote { margin: 0; }
-  .home-more p { font-size: min(112.94px, 7.843vw); font-weight: 500; line-height: .754; letter-spacing: -0.04em; font-optical-sizing: auto;
+  .home-more p { font-size: min(235.9px, 7.843vw); font-weight: 500; line-height: .754; letter-spacing: -0.04em; font-optical-sizing: auto;
                  transform-origin: left top; scale: 1 1.25; max-width: 1368px; }   /* same type as the About page: stretched 1.25x like the headline */
   @media (max-width: 640px) { .home-more p { font-size: 32px; } }
   .home-more cite { display: block; margin-top: .3em; font-style: italic; font-weight: 550; color: #e2e2e2; }
@@ -1398,7 +1400,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 </script>
 <style id="drop-match">   /* the Case Studies dropdown matches the homepage project list: the same size, logo size, and spacing */
   @media (min-width: 641px) {
-    .projects { --hpfs: min(122px, calc((100vw - 72px) * .08918)); --nfs: var(--hpfs); }   /* the homepage headline's size (1368px wide at 122px) */
+    .projects { --hpfs: calc((min(100vw, 3008px) - 72px) * .08918); --nfs: var(--hpfs); }   /* the homepage headline's size (1368px wide at 122px) */
     .projects .title { font-size: var(--hpfs); }
     .projects { gap: calc(var(--hpfs) * .164); }   /* 2026-12-14: rows as far apart as the homepage list (.232 -> .164) */
     .projects a { gap: calc(var(--hpfs) * .161); }
@@ -2304,7 +2306,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     // At 1440px the headline is 1368px wide at 122px, so the size follows the width; if a rounding hair changes a
     // line break, step down a touch until the lines match again.
     const RATIO = 1368 / 122, LINES = '4,3,4,4,3';   /* with "senior" the opener no longer fits one line, so the headline flows naturally (6 lines) */
-    let f = Math.min(122, Math.floor(h.clientWidth / RATIO * 4) / 4);
+    let f = Math.floor(h.clientWidth / RATIO * 4) / 4;   /* no 122px cap (2026-12-15): it keeps growing on big monitors */
     h.style.setProperty('font-size', f + 'px', 'important');
     for (let n = 0; n < 40 && lineKey() !== LINES; n++) { f -= .25; h.style.setProperty('font-size', f + 'px', 'important'); }
     h.style.scale = '1 ' + STRETCH; unstretchGif(STRETCH);
