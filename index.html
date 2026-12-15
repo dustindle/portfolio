@@ -3357,11 +3357,11 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
     var bars = s.querySelectorAll(':scope > .home-bar');
     if (bars.length < 2) { for (var i = bars.length; i < 2; i++) { var d = document.createElement('div'); d.className = 'home-bar'; d.setAttribute('aria-hidden', 'true'); s.appendChild(d); } bars = s.querySelectorAll(':scope > .home-bar'); }
     q.style.paddingTop = ''; s.style.paddingTop = '';
-    if (matchMedia('(min-width: 641px)').matches) {      // desktop: 91px above and below each bar at 1440 (the space under the header), scaling with the text
-      var G = 91 * parseFloat(getComputedStyle(h).fontSize) / 122, gap0 = tb(head)[0] - tb(h, true)[1];
+    if (matchMedia('(min-width: 641px)').matches) {      // desktop: 120px above and below each bar at 1440, scaling with the text
+      var G = 120 * parseFloat(getComputedStyle(h).fontSize) / 122, gap0 = tb(head)[0] - tb(h)[1];
       s.style.paddingTop = (parseFloat(getComputedStyle(s).paddingTop) + 2 * G - gap0) + 'px';
     }
-    var ql = q.querySelector('.ql') || qp, hb = tb(h, true)[1], ht = tb(head)[0], lb = tb(rows[rows.length - 1], true)[1], qt = tb(ql)[0];   /* bottoms include the pictures, so both bars look evenly spaced */
+    var ql = q.querySelector('.ql') || qp, hb = tb(h)[1], ht = tb(head)[0], lb = tb(rows[rows.length - 1])[1], qt = tb(ql)[0];   /* spaced from the lines of text, not the pictures */
     var pad = parseFloat(getComputedStyle(q).paddingTop) + (ht - hb) - (qt - lb);
     q.style.paddingTop = pad + 'px';                     // the space above the quote = the space under the headline
     qt = tb(ql)[0];

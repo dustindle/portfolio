@@ -1347,8 +1347,8 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   html:is([data-theme="blue"], [data-theme="yellow"]):not(#x) .about-intro p + p::before { background: var(--zbar); }
   @media (min-width: 641px) { html:not(#x) .about-intro p + p { margin-top: var(--gt, var(--gap)); } html:not(#x) .about-intro p + p::before { margin-bottom: var(--gb, var(--gap)); } }
 </style>
-<script id="about-bars-js">   /* desktop: 91px above and below each bar at 1440 (the space under the header), measured from the letters and
-   pictures themselves, scaling with the text (2026-12-14) */
+<script id="about-bars-js">   /* desktop: 120px above and below each bar at 1440, measured from the lines of text
+   (not the pictures), scaling with the text (2026-12-14) */
 (function () {
   var cx = document.createElement('canvas').getContext('2d');
   function slide(el) { var d = 0; for (var x = el; x && x.nodeType === 1; x = x.parentElement) { var t = getComputedStyle(x).translate.split(' '); if (t.length > 1) d += parseFloat(t[1]) || 0; } return d; }
@@ -1365,11 +1365,11 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     var ps = [].slice.call(document.querySelectorAll('.about-intro p'));
     ps.forEach(function (p) { p.style.removeProperty('--gt'); p.style.removeProperty('--gb'); });
     if (!matchMedia('(min-width: 641px)').matches || ps.length < 2) return;
-    var fs = parseFloat(getComputedStyle(ps[0]).fontSize), G = 91 * fs / 122, K = 1.25;
+    var fs = parseFloat(getComputedStyle(ps[0]).fontSize), G = 120 * fs / 122, K = 1.25;
     for (var i = 1; i < ps.length; i++) {
       var cur = ps[i], prev = ps[i - 1], g = parseFloat(getComputedStyle(cur).marginTop), head = cur.querySelector('b') || cur;
       var bar = cur.getBoundingClientRect().top - slide(cur);
-      cur.style.setProperty('--gt', (g + (G - (bar - ink(prev, true)[1])) / K) + 'px');
+      cur.style.setProperty('--gt', (g + (G - (bar - ink(prev)[1])) / K) + 'px');   // from the line of text, not the pictures
       bar = cur.getBoundingClientRect().top - slide(cur);
       cur.style.setProperty('--gb', (g + (G - (ink(head)[0] - bar)) / K) + 'px');
     }
