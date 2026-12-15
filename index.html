@@ -1143,8 +1143,8 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
             transform-origin: 50% 100%; scale: 1 calc(1 / var(--k)); }
   .hl-gif  { --h: 1.26; }   /* like the hand: reaches a little above the letters */   /* like the hand: reaches a little above the letters */
   @media (max-width: 640px) { .hl-gif { --h: 1.3; } }
-  .hl-gif.hl-hat { --h: calc(1.26 * 784 / 760); }   /* hats test: 24px of room above the photo for the hat's top; same width, same bottom */
-  @media (max-width: 640px) { .hl-gif.hl-hat { --h: calc(1.3 * 784 / 760); } }   /* phones: after "I'm a product", as big as fits on that line */
+  .hl-gif.hl-hat { --h: calc(1.26 * 820 / 760); }   /* 60px of room above the photo since the Ski Bum Cowboy beanie (2026-12-15; was 24px, 784) */   /* hats test: 24px of room above the photo for the hat's top; same width, same bottom */
+  @media (max-width: 640px) { .hl-gif.hl-hat { --h: calc(1.3 * 820 / 760); } }   /* phones: after "I'm a product", as big as fits on that line */
   /* same gap on both sides of every picture (0.24em, the gap after the photo).
      Pictures sit right after a word with no space, so the left gap is all margin;
      a word space (about .19em) follows each one, so the right margin only adds .05em. */
@@ -2678,8 +2678,8 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
   var LENSES = [[134, 268, 43], [281, 273, 45]];           // lens centers and radii in the original photo
   var OX = 130;                                            // the wide photo adds 130px of shoulder on the left
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var HAT_UP = 24, HAT_EVERY = 1000, show, sctx;   // hats test (2026-12-14): a hat every second, swapped instantly
-  var HAT_NAMES = ['bucket', 'yellow', 'beanie', 'leopard', 'bandana', 'greenbeanie', 'poolclub', 'navyletters', 'seahawks', 'mariners', 'aaa'];
+  var HAT_UP = 60, HAT_EVERY = 1000, show, sctx;   // hats test (2026-12-14): a hat every second, swapped instantly
+  var HAT_NAMES = ['bucket', 'yellow', 'beanie', 'leopard', 'bandana', 'greenbeanie', 'poolclub', 'navyletters', 'seahawks', 'mariners', 'aaa', 'skibum'];
   var HATS = {}; HAT_NAMES.forEach(function (n) { var h = new Image(); h.src = 'face-loader/hats-photo/hat-' + n + '.webp'; HATS[n] = h; });
   // the shaved head (null) is one more look. The first pass plays in the order Dustin picked; after that, each
   // pass through the whole collection is reshuffled so similar colors never sit next to each other
@@ -2687,10 +2687,10 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
   // (no hat type more than twice in a row either: the picked order's shaved head and Seahawks cap swapped places so it isn't 3 caps at the end)
   // it always opens on the leopard (cheetah print) cap
   // it opens on the shaved head (2026-12-14); the green beanie moved after the Seahawks cap so it's never 3 caps in a row
-  var HAT_FIRST = [null, 'leopard', 'bucket', 'aaa', 'yellow', 'beanie', 'navyletters', 'bandana', 'poolclub', 'seahawks', 'greenbeanie', 'mariners'];   // the green AAA cap (2026-12-14) sits after the bucket hat, away from the other greens
-  var HAT_COLOR = { beanie: 'black', bandana: 'black', seahawks: 'black', navyletters: 'navy', mariners: 'navy', greenbeanie: 'green', poolclub: 'green', aaa: 'green' };
+  var HAT_FIRST = [null, 'leopard', 'skibum', 'bucket', 'aaa', 'yellow', 'beanie', 'navyletters', 'bandana', 'poolclub', 'seahawks', 'greenbeanie', 'mariners'];   // the green AAA cap (2026-12-14) sits after the bucket hat, away from the other greens
+  var HAT_COLOR = { skibum: 'black', beanie: 'black', bandana: 'black', seahawks: 'black', navyletters: 'navy', mariners: 'navy', greenbeanie: 'green', poolclub: 'green', aaa: 'green' };
   var HAT_ALL = HAT_FIRST.slice(), HAT_ROUND = [], HAT_POS = -1, HAT_SLOT = -1, HAT_PASS = 0, HAT_T0 = performance.now();
-  var HAT_TYPE = { yellow: 'cap', leopard: 'cap', navyletters: 'cap', seahawks: 'cap', poolclub: 'cap', mariners: 'cap', aaa: 'cap', beanie: 'beanie', greenbeanie: 'beanie' };
+  var HAT_TYPE = { yellow: 'cap', leopard: 'cap', navyletters: 'cap', seahawks: 'cap', poolclub: 'cap', mariners: 'cap', aaa: 'cap', beanie: 'beanie', greenbeanie: 'beanie', skibum: 'beanie' };
   function hatType(n) { return n ? (HAT_TYPE[n] || n) : 'none'; }
   function hatClash(a, b) { return a === b || (a && b && HAT_COLOR[a] && HAT_COLOR[a] === HAT_COLOR[b]); }
   function hatShuffle(prev) {
@@ -2717,7 +2717,7 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
   }
 
   // ---- mustache: hairs rooted between the nose and the upper lip, combed down and out from the middle
-  var GROW = 10000, HAIR_IN = 4000,   /* grows in over 10 seconds (2026-12-14; was 17, then 13) */ MID = 209, COUNT = 1500;
+  var GROW = 12000, HAIR_IN = 4000,   /* grows in over 12 seconds (2026-12-15; was 17, then 13, then 10) */ MID = 209, COUNT = 1500;
   var WHITE0 = GROW + 500, WHITE_SPAN = 9000, WHITE_IN = 3000;   /* (2026-12-14: earlier, to fit the shorter hold) */   // some hairs go white after it fills in
   var OUT0 = GROW + 2000, OUT_SPAN = 10000, HAIR_OUT = 3000;   /* full for 2 seconds, then falls out over 10 (2026-12-14) */      // then it falls out, one hair at a time
   var CYCLE = OUT0 + OUT_SPAN + 2000;                              // short rest clean-shaven, then again
@@ -2937,7 +2937,7 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
     sctx.clearRect(0, 0, show.width, show.height);
     sctx.drawImage(cv, 0, HAT_UP);
     var n = hatNow(), hat = n && HATS[n];
-    if (hat && hat.complete && hat.naturalWidth) sctx.drawImage(hat, 0, 0);
+    if (hat && hat.complete && hat.naturalWidth) sctx.drawImage(hat, 0, show.height - hat.naturalHeight);   // bottoms line up: the older hats are 784 tall (24px of room), the Ski Bum Cowboy beanie 820 (60px)
   }
   photo.onload = ready; ready();
 })();
