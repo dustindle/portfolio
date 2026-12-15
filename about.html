@@ -1339,6 +1339,46 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   @keyframes ab-rock { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(3deg) translateY(-3%); } }
   @media (prefers-reduced-motion: reduce) { .ab-boat { animation: none; } }   /* a touch dimmer, to sit with the gray text (2026-12-14) */   /* phones: smaller, so its head stays clear of the line above */
 </style>
+<style id="about-bars">   /* a gray bar between sections, like the case study pages (2026-12-14). The text is stretched 1.25x,
+     so the bar is drawn 1.2px tall to come out 1.5px; the same space above and below it */
+  html:not(#x) .about-intro p + p { --gap: calc(43.31em / 83); margin-top: var(--gap); }
+  @media (max-width: 640px) { html:not(#x) .about-intro p + p { --gap: calc(64.97em / 83); } }
+  html:not(#x) .about-intro p + p::before { content: ''; display: block; height: 1.2px; border-radius: 99px; background: var(--bar); margin-bottom: var(--gap); }
+  html:is([data-theme="blue"], [data-theme="yellow"]):not(#x) .about-intro p + p::before { background: var(--zbar); }
+  @media (min-width: 641px) { html:not(#x) .about-intro p + p { margin-top: var(--gt, var(--gap)); } html:not(#x) .about-intro p + p::before { margin-bottom: var(--gb, var(--gap)); } }
+</style>
+<script id="about-bars-js">   /* desktop: 91px above and below each bar at 1440 (the space under the header), measured from the letters and
+   pictures themselves, scaling with the text (2026-12-14) */
+(function () {
+  var cx = document.createElement('canvas').getContext('2d');
+  function slide(el) { var d = 0; for (var x = el; x && x.nodeType === 1; x = x.parentElement) { var t = getComputedStyle(x).translate.split(' '); if (t.length > 1) d += parseFloat(t[1]) || 0; } return d; }
+  function ink(el, pics) {
+    var r = document.createRange(), w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, t = 1e9, b = -1e9;
+    while ((n = w.nextNode())) { if (!n.data.trim() || !n.parentElement.getClientRects().length) continue; r.selectNodeContents(n);
+      var cs = getComputedStyle(n.parentElement); cx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+      var m = cx.measureText(n.data.trim()), fa = m.fontBoundingBoxAscent, fd = m.fontBoundingBoxDescent, rs = r.getClientRects();
+      for (var i = 0; i < rs.length; i++) if (rs[i].height > 2) { var k = rs[i].height / (fa + fd), base = rs[i].bottom - fd * k; t = Math.min(t, base - m.actualBoundingBoxAscent * k); b = Math.max(b, base); } }
+    if (pics) el.querySelectorAll('.ab-hammock, .ab-glass, .ab-boat, .pool-ball').forEach(function (e) { var q = e.getBoundingClientRect(); if (q.height > 2) b = Math.max(b, q.bottom); });
+    var s = slide(el); return [t - s, b - s];
+  }
+  function place() {
+    var ps = [].slice.call(document.querySelectorAll('.about-intro p'));
+    ps.forEach(function (p) { p.style.removeProperty('--gt'); p.style.removeProperty('--gb'); });
+    if (!matchMedia('(min-width: 641px)').matches || ps.length < 2) return;
+    var fs = parseFloat(getComputedStyle(ps[0]).fontSize), G = 91 * fs / 122, K = 1.25;
+    for (var i = 1; i < ps.length; i++) {
+      var cur = ps[i], prev = ps[i - 1], g = parseFloat(getComputedStyle(cur).marginTop), head = cur.querySelector('b') || cur;
+      var bar = cur.getBoundingClientRect().top - slide(cur);
+      cur.style.setProperty('--gt', (g + (G - (bar - ink(prev, true)[1])) / K) + 'px');
+      bar = cur.getBoundingClientRect().top - slide(cur);
+      cur.style.setProperty('--gb', (g + (G - (ink(head)[0] - bar)) / K) + 'px');
+    }
+  }
+  var t; function soon(ms) { clearTimeout(t); t = setTimeout(place, ms); }
+  addEventListener('load', function () { place(); soon(1500); }); addEventListener('resize', function () { soon(300); });
+  document.fonts && document.fonts.ready.then(function () { soon(600); });
+})();
+</script>
 </head>
 <body class="about-page">
 <div class="loader" id="loader" aria-hidden="true">

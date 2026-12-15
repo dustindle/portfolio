@@ -595,7 +595,7 @@
   /* the case study you're on: the same dark gray circle as the section nav, in the margin left of its number; its name stays white */
   .projects a[aria-current="page"] .num, .projects a[aria-current="page"] .title { color: var(--white); }   /* the case study you're on: bright white */
   .projects:has(a[aria-current="page"]) a:not([aria-current="page"]):not(:hover):not(:focus-visible) :is(.num, .title) { color: #999; }   /* the others step back, so the current one stands out (no dot) */
-  @media (min-width: 641px) { .hl-first { display: block; } }   /* desktop: "I’m [photo] a product designer" on a line of its own (phones are too narrow for it) */
+  @media (min-width: 641px) { .hl-first { display: inline; } }   /* senior test: flows naturally */   /* desktop: "I’m [photo] a product designer" on a line of its own (phones are too narrow for it) */
 </style>
 <style id="theme-light-gray">
 /* Color theme (2026-12-04): text that used to be #999 gray is now light gray (#e2e2e2), body text a step softer,
@@ -1157,7 +1157,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     .hero h1 .hl-laptop { --h: .72; translate: 0 .11em; }   /* a little smaller, base raised, top where it was */
   }
   @media (max-width: 640px) {                                /* phones: me a little into the letters on both sides, tucked behind them */
-    .hero h1 .hl-gif { margin-left: .16em; margin-right: 0; position: relative; z-index: -1; scale: 1.37 calc(1.37 / var(--k)); transform-origin: 75% 100%; translate: .12em .75em; }   /* 2026-12-13: bigger than the original 1.27 (tried 1.45, a touch too big) */   /* dropped one line: its bottom lines up with "for" */   /* drawn bigger than its spot in the line, growing up from the baseline */
+    .hero h1 .hl-gif { margin-left: .16em; margin-right: 0; position: relative; z-index: -1; scale: 1.37 calc(1.37 / var(--k)); transform-origin: 0 100%; translate: .06em 0; }   /* senior test: bottom lined up with "I'm a senior" (was .75em down); further from "senior" (was .12em, then .24em); now grown from its left edge, a script sizes it to reach the right margin; left gap widened a bit (was -.147em) */   /* 2026-12-13: bigger than the original 1.27 (tried 1.45, a touch too big) */   /* dropped one line: its bottom lines up with "for" */   /* drawn bigger than its spot in the line, growing up from the baseline */
     .hero h1 .hl-hand { margin-left: .09em; margin-right: -.08em; }   /* tighter before and after the hand (2026-12-13; was .17em / 0) */
     .hero { overflow-x: clip; }   /* whatever spills past the right edge (my head) is cut off, never side-scrolls */
     .hero h1 .hl-laptop { position: relative; z-index: -1; scale: 1.07 calc(1.07 / var(--k)); transform-origin: 0 100%; }   /* phones: the laptop 7% bigger, bottom fixed, so it leaves "to" some room above it (tried 30% and 18%: it ran into the line above), growing up and right from its bottom left corner, a little into the line above and behind the letters (2026-12-13) */
@@ -1237,7 +1237,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   .hp-quote { margin: 0; padding-top: 1.1em; }
   .hp-quote blockquote { margin: 0; }
   .hp-quote p { margin: 0; line-height: .725; transform-origin: left top; scale: 1 1.25; }   /* 1.25x taller like the rest; a script adds the extra height below */
-  .hp-quote cite { display: block; margin-top: .3em; font-style: italic; font-weight: 550; color: #e2e2e2; }
+  .hp-quote cite { display: block; margin-top: .62em; font-style: italic; font-weight: 550; color: #e2e2e2; }
   .hp-quote cite .nb { white-space: nowrap; }
   @media (max-width: 640px) {   /* phones, at the headline's size: long names wrap, so each is stretched from its top and the
                                    script below adds the extra height underneath; the source line may wrap too */
@@ -1409,6 +1409,34 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     .projects a .logo { width: calc(var(--pfs) * .738); height: calc(var(--pfs) * .738); margin-top: 0; margin-left: calc(var(--pfs) * -.059); }
     .projects a { padding-block: calc(var(--pfs) * (.754 * (var(--ps) - 1) / 2 + .0188)); }   /* rows as far apart as the homepage list's (2026-12-14: tighter, .0855 -> .0188) */
   }
+</style>
+<style id="quote-swoosh">   /* a large Nike swoosh after "Nike" in the quote credit (2026-12-14). The quote is stretched 1.25x,
+     so the box is laid out --k taller and drawn 1/--k as tall from its bottom: the swoosh keeps its true shape */
+  .q-swoosh { --k: 1.25; --h: .42; display: inline-block; vertical-align: baseline; height: calc(var(--h) * 1em * var(--k)); aspect-ratio: 60 / 21.8;
+              margin: calc(.6em - var(--h) * 1em * var(--k)) 0 0 .18em; transform-origin: 50% 100%; scale: 1 calc(1 / var(--k));
+              background: url(face-loader/swoosh.svg) center / contain no-repeat; }
+  .q-swoosh { translate: 0 -.076em; }   /* halfway between sitting on the baseline and centered on the credit (centered was -.152em) */
+  html[data-theme="light"] .q-swoosh { background-image: url(face-loader/swoosh-light.svg); }
+  html:is([data-theme="blue"], [data-theme="yellow"]) .q-swoosh { background: var(--zhd); -webkit-mask: url(face-loader/swoosh.svg) center / contain no-repeat; mask: url(face-loader/swoosh.svg) center / contain no-repeat; }
+  /* the Nike logo in place of the word (2026-12-14), held like the quote's other pictures: laid out --k taller, drawn 1/--k as tall */
+  .q-nike { --k: 1.25; --h: .82; display: inline-block; vertical-align: baseline; height: calc(var(--h) * 1em * var(--k)); aspect-ratio: 432 / 228;
+            margin: calc(.6em - var(--h) * 1em * var(--k)) 0 0 .1em; transform-origin: 50% 100%; scale: 1 calc(1 / var(--k)); translate: 0 .1em;
+            background: url(face-loader/nike-logo.png) center / contain no-repeat; }
+  .q-nike { display: block; margin: .32em 0 0; transform-origin: 0 0; translate: none; }   /* on its own line under "Design Leader" (no comma), with room between them */
+  @media (min-width: 641px) { .q-nike { --h: .72; margin-top: .22em; } }   /* desktop: a little smaller (was .82) and closer (was .32em) */
+  @media (max-width: 640px) { .q-nike { --h: .9; } }   /* phones: a bit smaller */
+  html[data-theme="light"] .q-nike { background-image: url(face-loader/nike-logo-light.png); }
+  html:is([data-theme="blue"], [data-theme="yellow"]) .q-nike { background: var(--zhd); -webkit-mask: url(face-loader/nike-logo-light.png) center / contain no-repeat; mask: url(face-loader/nike-logo-light.png) center / contain no-repeat; }
+</style>
+<style id="senior-phone">   /* phones: "I'm a senior [photo] / product designer / for…" (2026-12-14) */
+  @media (min-width: 641px) { .hl-pbr { display: none; } }
+  /* a second hand before "extra" (2026-12-14): the same picture, not flipped, so the light falls the same way on both;
+     its spacing mirrors the first hand's (tight to the word after it instead of before) */
+  html:not(#x) .hero h1 .hl-hand-l { margin-left: -.08em; margin-right: .08em; }
+  @media (max-width: 640px) { html:not(#x) .hero h1 .hl-hand-l { margin-left: 0; margin-right: .09em; } }   /* phones: it starts the line, so it lines up with the text edge */
+  @media (min-width: 641px) { .hero h1 .w-m { display: none; } }
+  @media (min-width: 641px) { .hero h1 .hl-sticky { margin-right: -.16em; } }   /* the notes' canvas keeps room for shadows on its right; pull "to launch" in */   /* desktop: "freelancers, teams, and agencies"; phones: "freelancers, agencies, and teams" */
+  @media (max-width: 640px) { .hero h1 .w-d { display: none; } }
 </style>
 </head>
 <body>
@@ -1715,7 +1743,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   <!-- Previous headline, saved in case it comes back:
   <h1 class="trim">I help teams build apps people actually use by figuring out what their users need. Oh, and I&nbsp;make things pretty too.</h1>
   -->
-  <h1 class="trim"><span class="hl-first"><span class="nowrap-obj"><span class="gif-slot-s"></span>I’m<img class="hl-obj hl-gif" src="face-loader/head-forest-wide.png" alt="" aria-hidden="true"> a</span> <span class="nowrap-obj">product<span class="gif-slot"></span></span> <span class="nowrap-obj">designer<span class="gif-slot-d"></span></span></span> for <span class="nowrap-obj"><span class="brick-at brick-d" aria-hidden="true"><span class="brick-box"></span></span>teams,</span> agencies, <span class="nowrap-obj"><span class="brick-at brick-m" aria-hidden="true"><span class="brick-box"></span></span>and</span> <span class="nowrap-obj over-brick">freelancers</span> who need extra hands<img class="hl-obj hl-hand" src="face-loader/hand.png" alt="" aria-hidden="true"><span class="after-hand"> from <span class="nowrap-obj">research<img class="hl-obj hl-sticky" src="face-loader/note-stack2.png" alt="" aria-hidden="true"></span> to final&nbsp;<span class="nowrap-obj">designs<img class="hl-obj hl-laptop" src="face-loader/laptop4-cursor.png" alt="" aria-hidden="true"></span></span></h1>
+  <h1 class="trim"><span class="hl-first"><span class="nowrap-obj"><span class="gif-slot-s"></span>I’m<img class="hl-obj hl-gif" src="face-loader/head-forest-wide.png" alt="" aria-hidden="true"> a</span> <span class="nowrap-obj">senior<span class="gif-slot"></span></span><br class="hl-pbr"> <span class="nowrap-obj">product</span> <span class="nowrap-obj">designer<span class="gif-slot-d"></span></span></span><br class="hl-pbr"> for <span class="nowrap-obj"><span class="brick-at brick-d" aria-hidden="true"><span class="brick-box"></span></span><span class="brick-at brick-m" aria-hidden="true"><span class="brick-box"></span></span>freelancers,</span> <span class="w-d">teams,</span><span class="w-m">agencies,</span> and <span class="nowrap-obj over-brick"><span class="w-d">agencies</span><span class="w-m">teams</span></span> who need <span class="nowrap-obj"><img class="hl-obj hl-hand hl-hand-l" src="face-loader/hand.png" alt="" aria-hidden="true">extra</span> hands<img class="hl-obj hl-hand" src="face-loader/hand.png" alt="" aria-hidden="true"><span class="after-hand"> from <span class="nowrap-obj">research<img class="hl-obj hl-sticky" src="face-loader/note-stack2.png" alt="" aria-hidden="true"></span> to&nbsp;<span class="nowrap-obj">launch<img class="hl-obj hl-laptop" src="face-loader/laptop4-cursor.png" alt="" aria-hidden="true"></span></span></h1>
 </main>
 
 <section class="home-projects" aria-labelledby="hp-head">   <!-- test (2026-12-14): the projects right under the headline -->
@@ -1729,7 +1757,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   </ul>
   </div>
   <figure class="hp-quote">   <!-- the testimonial from the About page -->
-    <blockquote><p><span class="ql"><span class="hang">“</span>What stands out [about</span> <span class="ql">Dustin] is his combination</span> <span class="ql"><span class="q-nb"><span class="q-knife q-knife-c q-mt" aria-hidden="true"></span>of</span> creativity, craft, and</span> <span class="ql">curiosity. He pushes the</span> <span class="ql">work beyond the obvious</span> <span class="ql">&amp; brings fresh, <span class="q-nb"><span class="q-snow q-snow-2" aria-hidden="true"><i><b class="sp1"></b><b class="sp2"></b><b class="sp3"></b></i></span>original<span class="q-snow" aria-hidden="true"><i><b class="sp1"></b><b class="sp2"></b><b class="sp3"></b></i></span></span></span> <span class="ql"><span class="nowrap-obj q-nb">ideas<span class="q-cloud" aria-hidden="true"><i class="qc1"></i><i class="qc2"></i><i class="qc3"></i></span> to the</span> table.”</span><span class="q-cloud q-cloud-m" aria-hidden="true"><i class="qc1"></i><i class="qc2"></i><i class="qc3"></i></span> <cite><span class="nb">Design Leader,</span> Nike</cite></p></blockquote>
+    <blockquote><p><span class="ql"><span class="hang">“</span>What stands out [about</span> <span class="ql">Dustin] is his combination</span> <span class="ql"><span class="q-nb"><span class="q-knife q-knife-c q-mt" aria-hidden="true"></span>of</span> creativity, craft, and</span> <span class="ql">curiosity. He pushes the</span> <span class="ql">work beyond the obvious</span> <span class="ql">&amp; brings fresh, <span class="q-nb"><span class="q-snow q-snow-2" aria-hidden="true"><i><b class="sp1"></b><b class="sp2"></b><b class="sp3"></b></i></span>original<span class="q-snow" aria-hidden="true"><i><b class="sp1"></b><b class="sp2"></b><b class="sp3"></b></i></span></span></span> <span class="ql"><span class="nowrap-obj q-nb">ideas<span class="q-cloud" aria-hidden="true"><i class="qc1"></i><i class="qc2"></i><i class="qc3"></i></span> to the</span> table.”</span><span class="q-cloud q-cloud-m" aria-hidden="true"><i class="qc1"></i><i class="qc2"></i><i class="qc3"></i></span> <cite>Design Leader<span class="q-nike" role="img" aria-label="Nike"></span></cite></p></blockquote>
   </figure>
 </section>
 
@@ -2275,7 +2303,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     // tablets and desktop: the same five lines as at 1440px, the text just gets smaller as the window narrows.
     // At 1440px the headline is 1368px wide at 122px, so the size follows the width; if a rounding hair changes a
     // line break, step down a touch until the lines match again.
-    const RATIO = 1368 / 122, LINES = '4,4,4,3,3';
+    const RATIO = 1368 / 122, LINES = '4,3,4,4,3';   /* with "senior" the opener no longer fits one line, so the headline flows naturally (6 lines) */
     let f = Math.min(122, Math.floor(h.clientWidth / RATIO * 4) / 4);
     h.style.setProperty('font-size', f + 'px', 'important');
     for (let n = 0; n < 40 && lineKey() !== LINES; n++) { f -= .25; h.style.setProperty('font-size', f + 'px', 'important'); }
@@ -2484,7 +2512,7 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
 </script>
 
 <script>
-/* My photo: on phones at the end of the first line, after "I'm a product"; on desktop before "I'm" (2026-12-14; was after "designer", before that after "I'm"). */
+/* My photo: on phones at the end of the first line, after "I'm a senior"; on desktop before "I'm" (2026-12-14; was after "designer", before that after "I'm"). */
 (function () {
   var mq = window.matchMedia('(max-width: 640px)');
   function place() {
@@ -2925,18 +2953,18 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
   var NOTES = KINDS.map(function (k) { var i = new Image(); i.src = 'face-loader/notereal-' + k + '.png'; return i; });
   var YELLOW = 0;
   function tinted(kind) { return NOTES[kind]; }
-  var W = 438, H = 418, SIZE = 220;                     // canvas matches the old stack picture
+  var W = matchMedia('(max-width: 640px)').matches ? 438 : 620, H = 418, SIZE = 220;   /* phones keep the old width so "from research" still fits */                     // wider than the old stack picture (was 438), so the notes spread side to side (2026-12-14)
   var EVERY = 2667, DROP = 1,   /* 20% faster again (2026-12-13; was 3200, before that 4000) */ MAX = 100, CLEAR = 600;  // ms between notes, drop-in, pile size, fade-out
   var SX = (W - SIZE) / 2 - 8, SY = (H - SIZE) / 2 - 8; // how far a note can land from center
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var made = 0, cv, ctx, pile, pctx, count = 0, nextAt = 5000, falling = null,   /* first note at 5s, after the hand */ clearing = 0, seed = 11;
+  var made = 0, cv, ctx, pile, pctx, fresh, count = 0, nextAt = 5000, falling = null,   /* first note at 5s, after the hand */ clearing = 0, seed = 11;
   function rand() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-  function make(mid) {                                  // random spot and tilt, always fully inside the picture; mid = near the center
+  function make(mid, col) {                             // random spot and tilt, always fully inside the picture; col = 0/1/2: a starting note, left, middle, or right
     var rot = (rand() * 2 - 1) * 0.4;
     var e = SIZE / 2 * (Math.abs(Math.cos(rot)) + Math.abs(Math.sin(rot)));
     var l = e + 6, r = W - e - 22, t = e + 6, b = H - e - 24;   // extra room right and below for the shadow
     var fx = rand(), fy = rand();
-    if (mid) { fx = .3 + fx * .4; fy = .35 + fy * .3; }
+    if (col !== undefined) { fx = [0, .5, 1][col] + (fx - .5) * .12; fx = Math.min(1, Math.max(0, fx)); fy = .3 + fy * .4; }   /* the starting three, spread across (2026-12-14) */
     return { x: l + fx * Math.max(0, r - l), y: t + fy * Math.max(0, b - t), rot: rot, kind: made % KINDS.length, doodle: made % DOODLES.length, ds: 1 + Math.floor(rand() * 1e6), col: (made++, YELLOW) };
   }
   // ---- doodles: quick pen sketches on each note, a little shaky like real handwriting. They take turns too.
@@ -3033,6 +3061,10 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
     doodle(c, n);
     c.restore();
   }
+  function seedPile() {                                 // never blank: three notes spread side to side to start, and again after every clear
+    var order = [0, 2, 1];
+    for (var i = 0; i < (reduce ? 6 : 3); i++) { put(pctx, make(true, order[i % 3]), 1, 1); count++; }
+  }
   var started = false;
   function ready() {
     if (started || NOTES.some(function (n) { return !n.complete || !n.naturalWidth; })) return;
@@ -3041,8 +3073,9 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
     cv.className = img.className; cv.setAttribute('aria-hidden', 'true');
     ctx = cv.getContext('2d');
     pile = document.createElement('canvas'); pile.width = W; pile.height = H; pctx = pile.getContext('2d');
+    fresh = document.createElement('canvas'); fresh.width = W; fresh.height = H;
     img.replaceWith(cv);
-    for (var i = 0; i < (reduce ? 6 : 3); i++) { put(pctx, make(true), 1, 1); count++; }   // start with a few, near the middle
+    seedPile();
     if (reduce) { ctx.drawImage(pile, 0, 0); return; }
     requestAnimationFrame(function loop(t) { draw(t); requestAnimationFrame(loop); });
   }
@@ -3050,8 +3083,8 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
     if (clearing) {                                       // pile fades away, then starts over
       var f = (now - clearing) / CLEAR;
       ctx.clearRect(0, 0, W, H);
-      if (f < 1) { ctx.globalAlpha = 1 - f; ctx.drawImage(pile, 0, 0); ctx.globalAlpha = 1; return; }
-      pctx.clearRect(0, 0, W, H); count = 0; clearing = 0; nextAt = now; return;
+      if (f < 1) { if (f > 0) ctx.drawImage(fresh, 0, 0); ctx.globalAlpha = Math.min(1, 1 - f); ctx.drawImage(pile, 0, 0); ctx.globalAlpha = 1; return; }   /* the next three sit underneath while the pile fades, so it's never blank */
+      pctx.clearRect(0, 0, W, H); pctx.drawImage(fresh, 0, 0); count = 3; clearing = 0; nextAt = now; return;
     }
     if (!falling && window._hlStickyGo) { window._hlStickyGo = false; falling = { n: make(), born: now }; }   // the turn-taker says drop one
     ctx.clearRect(0, 0, W, H);
@@ -3062,7 +3095,7 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
       else {
         put(pctx, falling.n, 1, 1); ctx.clearRect(0, 0, W, H); ctx.drawImage(pile, 0, 0);
         count++; falling = null; nextAt = now + EVERY - DROP;
-        if (count >= MAX) clearing = now + 900;           // let the full pile sit a beat first
+        if (count >= MAX) { clearing = now + 900; var fc = fresh.getContext('2d'); fc.clearRect(0, 0, W, H); var keep = pctx; pctx = fc; seedPile(); pctx = keep; count = MAX; }   // let the full pile sit a beat first; the next three are ready underneath
       }
     }
     if (clearing && now < clearing) { /* hold */ }
@@ -3074,7 +3107,7 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
 /* Waving hand: three slightly different moves that take turns, then repeat.
    All subtle: 1, a gentle wave; 2, a slightly quicker wave; 3, a tiny lift with one tilt, like saying hi. */
 (function () {
-  var img = document.querySelector('.hl-hand');
+  var img = document.querySelector('.hl-hand'), hands = [].slice.call(document.querySelectorAll('.hero h1 .hl-hand'));
   if (!img || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
   var MOVES = [
     { dur: 3200, f: function (t, e) { return { r: 2.5 * e * Math.sin(t * Math.PI * 4) }; } },
@@ -3082,18 +3115,23 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
     { dur: 2000, f: function (t, e) { return { r: -2 * Math.sin(Math.PI * t), y: -3 * Math.sin(Math.PI * Math.min(1, t * 1.6)) * (t < .625 ? 1 : 0) }; } }
   ];
   var turn = 0, busy = false;
-  function wave() {
+  function wave() {                                       // the hands wave out of step: each starts a little apart, with its own move
     if (busy) return;
     busy = true;
-    var m = MOVES[turn], t0 = performance.now(); turn = (turn + 1) % MOVES.length;
-    requestAnimationFrame(function step(now) {
-      var t = (now - t0) / m.dur;
-      if (t >= 1) { img.style.rotate = ''; img.style.transform = ''; busy = false; return; }
-      var v = m.f(t, Math.sin(Math.PI * t));               // eases in and out
-      img.style.rotate = v.r.toFixed(2) + 'deg';
-      img.style.transform = v.y ? 'translateY(' + v.y.toFixed(2) + '%)' : '';
-      requestAnimationFrame(step);
+    var left = 0, base = performance.now();
+    hands.forEach(function (h, i) {
+      var m = MOVES[(turn + i) % MOVES.length], t0 = base + (i ? 380 + Math.random() * 520 : 0);   // the second one joins in 0.4 to 0.9s later
+      left++;
+      requestAnimationFrame(function step(now) {
+        var t = (now - t0) / m.dur;
+        if (t < 0) { requestAnimationFrame(step); return; }
+        if (t >= 1) { h.style.rotate = ''; h.style.transform = ''; if (--left === 0) busy = false; return; }
+        var v = m.f(t, Math.sin(Math.PI * t));             // eases in and out
+        h.style.rotate = v.r.toFixed(2) + 'deg'; h.style.transform = v.y ? 'translateY(' + v.y.toFixed(2) + '%)' : '';
+        requestAnimationFrame(step);
+      });
     });
+    turn = (turn + 1) % MOVES.length;
   }
   window._hlWave = wave;
 })();
@@ -3289,6 +3327,70 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
       anims.forEach(function (a) { es[0].isIntersecting ? a.play() : a.pause(); });
     }).observe(box);
   });
+})();
+</script>
+<style id="home-bars">   /* gray bars, like the case study pages (2026-12-14): one between the headline and Projects, one between
+     the projects and the quote. A script sets the quote's space to match the headline's and centers each bar in its gap */
+  .home-projects { position: relative; }
+  .home-bar { position: absolute; height: 1.5px; border-radius: 99px; background: var(--bar); pointer-events: none; }
+  html:is([data-theme="blue"], [data-theme="yellow"]) .home-bar { background: var(--zbar); }
+</style>
+<script id="home-bars-js">
+(function () {
+  var cx = document.createElement('canvas').getContext('2d');
+  function tb(el, pics) {                                // top and bottom of the text itself (not the boxes around it)
+    var r = document.createRange(), w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, t = 1e9, b = -1e9;
+    while ((n = w.nextNode())) { if (!n.data.trim() || !n.parentElement.getClientRects().length) continue; r.selectNodeContents(n);
+      var cs = getComputedStyle(n.parentElement); cx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+      var m = cx.measureText(n.data.trim()), fa = m.fontBoundingBoxAscent, fd = m.fontBoundingBoxDescent;
+      var rs = r.getClientRects(); for (var i = 0; i < rs.length; i++) if (rs[i].height > 2) {   // the ink: letters, not the line box around them
+        var k = rs[i].height / (fa + fd), base = rs[i].bottom - fd * k;
+        t = Math.min(t, base - m.actualBoundingBoxAscent * k); b = Math.max(b, base); } }   // bottoms at the baseline: a g's tail doesn't read as part of the gap
+    if (pics) el.querySelectorAll('img, canvas, .hl-obj').forEach(function (m) { var q = m.getBoundingClientRect(); if (q.height > 2 && getComputedStyle(m).visibility !== 'hidden') b = Math.max(b, q.bottom); });   // pictures that hang below the last line count too
+    var d = scrollY, x = el; while (x && x.nodeType === 1) { var tr = getComputedStyle(x).translate.split(' '); if (tr.length > 1) d -= parseFloat(tr[1]) || 0; x = x.parentElement; }   // take out the float-in animation's slide
+    return [t + d, b + d];                                                                                          // (page coordinates)
+  }
+  function place() {
+    var s = document.querySelector('.home-projects'), h = document.querySelector('.hero h1'), head = document.querySelector('.hp-head'),
+        rows = document.querySelectorAll('.hp-list > li'), q = document.querySelector('.hp-quote'), qp = q && q.querySelector('p');
+    if (!s || !h || !head || !rows.length || !qp) return;
+    var bars = s.querySelectorAll(':scope > .home-bar');
+    if (bars.length < 2) { for (var i = bars.length; i < 2; i++) { var d = document.createElement('div'); d.className = 'home-bar'; d.setAttribute('aria-hidden', 'true'); s.appendChild(d); } bars = s.querySelectorAll(':scope > .home-bar'); }
+    q.style.paddingTop = ''; s.style.paddingTop = '';
+    if (matchMedia('(min-width: 641px)').matches) {      // desktop: 91px above and below each bar at 1440 (the space under the header), scaling with the text
+      var G = 91 * parseFloat(getComputedStyle(h).fontSize) / 122, gap0 = tb(head)[0] - tb(h, true)[1];
+      s.style.paddingTop = (parseFloat(getComputedStyle(s).paddingTop) + 2 * G - gap0) + 'px';
+    }
+    var ql = q.querySelector('.ql') || qp, hb = tb(h, true)[1], ht = tb(head)[0], lb = tb(rows[rows.length - 1], true)[1], qt = tb(ql)[0];   /* bottoms include the pictures, so both bars look evenly spaced */
+    var pad = parseFloat(getComputedStyle(q).paddingTop) + (ht - hb) - (qt - lb);
+    q.style.paddingTop = pad + 'px';                     // the space above the quote = the space under the headline
+    qt = tb(ql)[0];
+    var sr = { top: s.getBoundingClientRect().top + scrollY }, cs = getComputedStyle(s), left = parseFloat(cs.paddingLeft), width = s.clientWidth - left - parseFloat(cs.paddingRight);
+    [[hb, ht], [lb, qt]].forEach(function (g, i) {
+      var st = bars[i].style; st.left = left + 'px'; st.width = width + 'px'; st.top = ((g[0] + g[1]) / 2 - sr.top - .75) + 'px';
+    });
+  }
+  var timer; function soon(ms) { clearTimeout(timer); timer = setTimeout(place, ms); }
+  addEventListener('load', function () { place(); soon(1800); });   // again once the headline and list have settled in
+  addEventListener('resize', function () { soon(300); });
+  document.fonts && document.fonts.ready.then(function () { soon(600); });
+})();
+</script>
+<script id="phone-photo-fill">   /* phones: my photo keeps its left edge and grows (true proportions) until it reaches the right margin (2026-12-14) */
+(function () {
+  var mq = matchMedia('(max-width: 640px)');
+  function fit() {
+    var g = document.querySelector('.hero h1 .hl-gif'); if (!g) return;
+    if (!mq.matches) { g.style.scale = ''; return; }
+    g.style.scale = '1 0.8';                              // measure it at its own size (the headline stretches it 1.25 tall)
+    var r = g.getBoundingClientRect(), right = document.documentElement.clientWidth - 16;
+    if (r.width < 2) return;
+    var S = (right - r.left) / r.width;
+    g.style.scale = S.toFixed(4) + ' ' + (S / 1.25).toFixed(4);
+  }
+  var t; function soon() { clearTimeout(t); t = setTimeout(fit, 120); }
+  addEventListener('load', fit); addEventListener('resize', soon); mq.addEventListener('change', fit);
+  document.fonts && document.fonts.ready.then(soon); setTimeout(fit, 1500);
 })();
 </script>
 </body>
