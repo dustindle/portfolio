@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script id="dark-only">try { sessionStorage.removeItem('theme'); localStorage.removeItem('theme'); } catch (e) {}   /* 2026-12-16: dark mode only; any saved Light or Blue choice is cleared before the theme script reads it */</script>
 <script id="clean-urls">  /* internetdustin.com: clean addresses (internetdustin.com/about, not /about.html); the files keep .html so local previews still work */
   (() => {
     if (!/(^|\.)internetdustin\.com$/.test(location.hostname)) return;
@@ -1478,6 +1479,12 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   html[data-theme="light"] { --bg: #f5f5f5 !important; }
   html[data-theme="light"] .hero h1 .hl-gif { filter: url(#photo-lift); }   /* my photo's shadows lifted for the light page; highlights stay put, so no glare (the svg filter is right after <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="photo-lift" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" exponent=".75"/><feFuncG type="gamma" exponent=".75"/><feFuncB type="gamma" exponent=".75"/></feComponentTransfer></filter></svg>) */
+</style>
+<style id="theme-pop-right">  /* 2026-12-16: desktop, the Dark | Light | Blue selector in the Theme Settings menu sits at the right, under the close button */
+  html:not(.burger-mode) .theme-pop .theme-toggle:not(#x):not(#y) { align-self: flex-end; }
+</style>
+<style id="dark-only-ui">  /* 2026-12-16: dark mode only: the Theme Settings button (desktop and phones) and the phone menu's Dark | Light | Blue switch are hidden */
+  .theme-menu, li:has(> .theme-toggle) { display: none !important; }
 </style>
 </head>
 <body>
@@ -3219,6 +3226,8 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
   if (!boxes.length) return;
   var cvs = boxes.map(function (b) { var c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); b.appendChild(c); return c; });
   var RGB = COLS.map(function (h) { var n = parseInt(h.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; });
+  var RED = [214, 34, 30];                                     // blue mode (2026-12-16): toy red, so the bricks don't vanish into the blue page
+  function blueMode() { return document.documentElement.getAttribute('data-theme') === 'blue'; }
   function bright(n, ao) { return (ao || 1) * (AMB + (1 - AMB) * Math.max(0, n[0] * L[0] + n[1] * L[1] + n[2] * L[2])); }
 
   function mul(A, B) { var R = []; for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) R.push(A[i*3]*B[j] + A[i*3+1]*B[3+j] + A[i*3+2]*B[6+j]); return R; }
@@ -3251,13 +3260,14 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
       { col: 1, M: mul(G, rx(tip * TIP * D)), c: app(G, [0, HY + SEAM + gap, 0]) }
     ];
     bricks.forEach(function (b) { b.d = view(b.c)[2]; });
-    bricks.sort(function (a, b) { return a.d - b.d; }).forEach(function (b) { brick(b.M, b.c, RGB[b.col]); });
+    bricks.sort(function (a, b) { return a.d - b.d; }).forEach(function (b) { brick(b.M, b.c, blueMode() ? RED : RGB[b.col]); });
 
     function brick(M, cen, C) {
       // shade without going gray: darker faces get deeper and richer (the weaker channels drop faster), lighter ones
       // only lift a little toward white
       function lit(br, wh) { var f = br / TOPB; wh = wh || 0;
-        return 'rgb(' + C.map(function (v) { v = f < 1 ? 255 * Math.pow(v / 255, 1 / Math.pow(f, 1.3)) : v + (255 - v) * (f - 1) * .6; return Math.round(v + (255 - v) * wh); }).join(',') + ')'; }
+        var red = C === RED;   // the red bricks (blue mode): side faces darken toward a deep red, and the top lifts less, so they don't look blown out
+        return 'rgb(' + C.map(function (v) { v = f < 1 ? 255 * Math.pow(v / 255, 1 / Math.pow(f, 1.3)) * (red ? Math.pow(f, .9) : 1) : v + (255 - v) * (f - 1) * (red ? .25 : .6); return Math.round(v + (255 - v) * wh * (red ? .5 : 1)); }).join(',') + ')'; }
       function rn(n) { return view(app(M, n)); }
       function Pt(v) { var a = app(M, v), r = view([a[0] + cen[0], a[1] + cen[1], a[2] + cen[2]]); return [ox + r[0] * s, oy - r[1] * s, r[2]]; }
       function vis(n) { return rn(n)[2] > 1e-4; }
@@ -3325,6 +3335,7 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
     }
   }
   function frame(now) { cvs.forEach(function (cv) { draw(cv, now); }); if (!still) requestAnimationFrame(frame); }
+  if (still) new MutationObserver(function () { requestAnimationFrame(frame); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });   // still: redraw when the theme changes
   requestAnimationFrame(frame);
   addEventListener('resize', function () { if (still) frame(0); });
 })();
