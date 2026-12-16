@@ -2284,7 +2284,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   if (!h || !hero || !head) return;
   const GAP = 12;   // sizing: room left under the header
   const STRETCH = 1.25;   // how much taller the letters are drawn, the same on every screen
-  const TOP = 36;   // closest the stretched capitals may come to the header
+  const TOP = innerWidth < 641 ? 36 : 144;   // closest the headline (my photo included) may come to the header; desktop 144 (2026-12-16: 36, then 96, looked cramped on short windows)
   // width of each line of the headline, measured from its words
   const lineWidths = () => {
     const r = document.createRange(), walk = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), L = [];
