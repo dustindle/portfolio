@@ -1659,9 +1659,9 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 <style id="drawn-logo">  /* 2026-12-16: the hand-drawn logo (two sparkle stars and an 8 ball) in place of the ball logo. Lines in the text color, so it follows the theme.
      Layers, each the logo's full size so they line up: two stars, and the ball (outline, number circle, 8) */
   .brand .brand-mark { display: none !important; }
-  .brand-logo { --lh: calc(32.79 * 1.2 * var(--u)); flex: none; display: block; height: var(--lh); aspect-ratio: 591 / 320; position: relative; margin-right: calc(var(--lh) * .1175); }   /* the right margin makes room for the bigger ball (below) */
+  .brand-logo { --lh: calc(32.79 * 1.09 * var(--u)); flex: none; display: block; height: var(--lh); aspect-ratio: 591 / 320; position: relative; margin-right: calc(var(--lh) * .1175); }   /* the right margin makes room for the bigger ball (below) */
   @media (max-width: 640px) { .brand-logo { --lh: calc(30.78 * 1.2 * var(--u)); } }
-  html.burger-mode .brand-logo { --lh: 29px !important; height: 29px !important; margin-right: calc(var(--lh) * .2445); }   /* phones (the nav is in burger mode there) */
+  html.burger-mode .brand-logo { --lh: 26.5px !important; height: 26.5px !important; margin-right: calc(var(--lh) * .2445); }   /* phones (the nav is in burger mode there) */
   .brand-logo i, .brand-logo .lg-ball { position: absolute; inset: 0; }
   .brand-logo i { -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; background: currentColor; }
   .lg-s1 { --m: url(assets/logo/drawn-star1.png); transform-origin: 8.39% 21.8%; }
@@ -1688,6 +1688,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   .brand:is(:hover, :focus-visible) .lg-s1 { animation: lg-twinkle 1.1s ease-in-out infinite; }
   .brand:is(:hover, :focus-visible) .lg-s2 { animation: lg-twinkle 1.1s ease-in-out .28s infinite; }
   .brand:is(:hover, :focus-visible) .lg-ball { animation: lg-wobble 1.1s ease-in-out infinite; }
+  html:not(.alt-theme):not([data-theme="blue"]) .header .brand:is(:hover, :focus-visible) .brand-logo { color: #e2e2e2 !important; }   /* 2026-12-16: on hover the logo only moves; "Dustin Le" still turns gray */
   @media (prefers-reduced-motion: reduce) { .brand-logo * { animation: none !important; } }
 </style>
 <style id="light-gray-bg">  /* 2026-12-16: light mode on a very light gray, almost white, instead of pure white */
