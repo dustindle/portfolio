@@ -22,19 +22,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap">
 <title>Dustin Le—Product Designer</title>
-<link rel="icon" href="assets/favicon.svg?v=20" type="image/svg+xml">
-<link rel="icon" href="assets/favicon-32.png?v=20" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20">
-<script id="fav-theme">  /* the favicon follows the site's Dark | Light toggle: the cue ball in dark mode, the 8 ball in light (2026-12-07) */
-  window.setFavicon = function (t) {
-    var light = t === 'light', head = document.head;
-    document.querySelectorAll('link[rel="icon"]').forEach(function (l) { l.remove(); });   // replace, not edit: some browsers only notice new links
-    [[light ? 'assets/favicon-light.svg?v=7' : 'assets/favicon.svg?v=20', 'image/svg+xml', ''],
-     [light ? 'assets/favicon-light-32.png?v=7' : 'assets/favicon-32.png?v=20', 'image/png', '32x32']].forEach(function (f) {
-      var l = document.createElement('link'); l.rel = 'icon'; l.href = f[0]; l.type = f[1]; if (f[2]) l.sizes = f[2]; head.appendChild(l);
-    });
-  };
-  if (document.documentElement.getAttribute('data-theme') === 'light') window.setFavicon('light');
+<link rel="icon" href="assets/favicon-8.svg?v=1" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-8-black-32.png?v=1" sizes="32x32" type="image/png" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/favicon-8-white-32.png?v=1" sizes="32x32" type="image/png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=21">
+<script id="fav-theme">  /* 2026-12-17: the favicon is the drawn 8 ball, line work only: white when the browser is in dark mode, black in light mode (no longer follows the site's own theme) */
+  window.setFavicon = function () {};
 </script>
 <script>
   // A refresh always starts back at the top (browsers otherwise restore the old scroll spot or jump to the #section).
@@ -1779,6 +1772,8 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   html:not(#x) .hs-top { margin-top: 0; }
   html:not(#x) .hp-quote cite, html:not(#x) #resume > b { font-size: .75em; }   /* 2026-12-17: the quote's attribution and Resume (2016–Now) match Projects (75% of the headline size) */
   html:not(#x) #resume { max-width: none !important; }
+  html:not(#x) .hp-quote cite .q-nike { margin-top: calc(.22em + .1369em); }   /* 2026-12-17: more space from Design Leader to the Nike logo (from the letters' baseline: desktop 20px to 32, phones 12 to 18) */
+  @media (max-width: 640px) { html:not(#x) .hp-quote cite .q-nike { margin-top: calc(.32em + .1615em); } }
   /* version C: the bar sits between Resume and the companies; the one above Resume is hidden (it keeps its room) */
   html:not(#x) #resume::before { background: transparent !important; }
   html:not(#x) #resume > b { margin-bottom: 0; }
@@ -1791,6 +1786,10 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 </style>
 <style id="car-view-gap">  /* phones: a little more room between the car and its View Project button (2026-12-16; was 24px, then 36px) */
   @media (max-width: 640px) { html:not(#x) .hs-slide:has(.hs-view[href="autonomous-car.html"]) .hs-view { margin-top: 60px; } html:not(#x) .hs-slide:has(.hs-view[href="autonomous-car.html"]) .hs-img { margin-top: 36px; } }   /* and a little more above the car (was 24px) */
+</style>
+<style id="logo-ball-only">  /* 2026-12-17: the logo is the drawn 8 ball by itself (the two sparkles are gone); the ball now starts at the page margin, same size, same gap to "Dustin Le" */
+  html:not(#x) .brand-logo .lg-s1, html:not(#x) .brand-logo .lg-s2 { display: none !important; }
+  html:not(#x) .brand-logo { margin-left: calc(var(--lh) * -.85); }
 </style>
 </head>
 <body>
