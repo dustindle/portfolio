@@ -1881,13 +1881,14 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
      Layers, each the logo's full size so they line up: two stars, and the ball (outline, number circle, 8) */
   .brand .brand-mark { display: none !important; }
   .brand-logo { --lh: calc(32.79 * 1.09 * var(--u)); flex: none; display: block; height: var(--lh); aspect-ratio: 591 / 320; position: relative; margin-right: calc(var(--lh) * -.02); }   /* the right margin makes room for the bigger ball (below) */
-  @media (max-width: 640px) { .brand-logo { --lh: calc(30.78 * 1.2 * var(--u)); } }
+  @media (max-width: 640px) { .brand-logo { --lh: calc(30.78 * 1.04 * var(--u)); } }   /* phones: a little smaller (2026-12-16; was 1.2, 37px tall -> 32px) */
   html.burger-mode .brand-logo { --lh: 22.5px !important; height: 22.5px !important; margin-right: calc(var(--lh) * -.27); }   /* phones (the nav is in burger mode there) */
   .brand-logo i, .brand-logo .lg-ball { position: absolute; inset: 0; }
   .brand-logo i { -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; background: currentColor; }
   .lg-s1 { --m: url(assets/logo/drawn-star1.png); transform-origin: 8.39% 21.8%; }
   .lg-s2 { --m: url(assets/logo/drawn-star2.png); transform-origin: 29.3% 60.47%; }
-  .lg-ball { transform-origin: 73.11% 51.09%; scale: 1.03; translate: .8% 0; }   /* the ball 12% bigger than drawn, moved right so the gap to the stars stays the same */
+  .lg-ball { transform-origin: 73.11% 51.09%; scale: 1.03; translate: .8% 0; }
+  @media (max-width: 640px) { html:not(.burger-mode) .lg-ball { scale: 1.1; translate: 2.7% 0; } }   /* phones: the ball slightly bigger (2026-12-16), moved right so the gap to the stars stays the same */   /* the ball 12% bigger than drawn, moved right so the gap to the stars stays the same */
   html.burger-mode .lg-ball { scale: .98; translate: -.53% 0; }   /* 2026-12-16: ball ~8% smaller, sparkles unchanged; same gaps to the stars and to Dustin Le */   /* phones: the ball bigger still */
   .lg-ring { --m: url(assets/logo/drawn-ring.png); }
   .lg-disc { --m: url(assets/logo/drawn-numring.png); }
@@ -2214,7 +2215,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     </nav>
   </div>
   <i class="head-break" aria-hidden="true"></i>
-  <a href="https://calendar.app.google/cKvn5dU89dtnzZq68" target="_blank" rel="noopener" class="pill head-call"><span class="trim">Book 30-min Call</span></a>
+  <a href="https://calendar.app.google/cKvn5dU89dtnzZq68" target="_blank" rel="noopener" class="pill head-call"><span class="trim">Book a Call</span></a>
   <button class="nav-text toggle" id="cs-toggle" aria-expanded="false" aria-controls="cs-dropdown" aria-label="Projects">
     <span class="label-open trim" aria-hidden="true">Projects</span>
     <span class="toggle-end" aria-hidden="true">
