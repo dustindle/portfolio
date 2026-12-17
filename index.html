@@ -1208,7 +1208,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   .brick-m { display: none; }
   @media (max-width: 640px) {
     .brick-d { display: none; }
-    .brick-m { display: inline-block; width: .92em; margin-right: .12em; }   /* phones: the bricks sit before "and freelancers" and take up room */
+    .brick-m { display: inline-block; width: .92em; margin-left: .42em; }   /* phones: the bricks sit after "agencies" and take up room (2026-12-16; were before it) */
     .brick-m .brick-box { --bw: 1.49em; left: -.3em; bottom: -.36em; z-index: auto; }
   }
   .home-more { padding: 120px 36px 160px; color: var(--gray); }
@@ -1433,6 +1433,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 </style>
 <style id="senior-phone">   /* phones: "I'm a senior [photo] / product designer / for…" (2026-12-14) */
   .hl-pbr { display: none; }
+  .br-m { display: none; } @media (max-width: 640px) { .br-m { display: inline; } }   /* phones: "for" starts the "for agencies who" line (2026-12-16) */
   .ws-m { display: none; }
   @media (max-width: 640px) { .ws-d { display: none; } .ws-m { display: inline; } }   /* phones: "to" may end the "from research to" line; desktop keeps "to product" together */
   @media (max-width: 640px) { .hero h1 .hl-hand-m2 { display: none !important; } }   /* phones: just one hand after "hands" (2026-12-16) */   /* phones too, for now: the headline wraps naturally (2026-12-16) */
@@ -2074,7 +2075,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   <!-- Previous headline, saved in case it comes back:
   <h1 class="trim">I help teams build apps people actually use by figuring out what their users need. Oh, and I&nbsp;make things pretty too.</h1>
   -->
-  <h1 class="trim"><span class="hl-first"><span class="nowrap-obj"><span class="gif-slot-s"></span>I’m<img class="hl-obj hl-gif" src="face-loader/head-forest-wide-open.png" alt="" aria-hidden="true"> a</span> <span class="nowrap-obj">senior<span class="gif-slot"></span></span><br class="hl-pbr"> <span class="nowrap-obj">product</span> <span class="nowrap-obj">designer<span class="gif-slot-d"></span></span></span> for<br class="hl-pbr"> <span class="nowrap-obj"><span class="brick-at brick-d" aria-hidden="true"><span class="brick-box"></span></span><span class="brick-at brick-m" aria-hidden="true"><span class="brick-box"></span></span>agencies</span> who need <span class="nowrap-obj"><img class="hl-obj hl-hand hl-hand-l" src="face-loader/hand.png" alt="" aria-hidden="true">extra</span> <span class="nowrap-obj">hands<img class="hl-obj hl-hand" src="face-loader/hand.png" alt="" aria-hidden="true"><img class="hl-obj hl-hand hl-hand-m2" src="face-loader/hand.png" alt="" aria-hidden="true"></span><span class="after-hand"> for big <span class="nowrap-obj">projects—</span>from <span class="nowrap-obj">research<img class="hl-obj hl-sticky" src="face-loader/note-stack2.png" alt="" aria-hidden="true"></span> to<span class="ws-d">&nbsp;</span><span class="ws-m"> </span>product <span class="nowrap-obj">launch<img class="hl-obj hl-laptop" src="face-loader/laptop4-cursor.png" alt="" aria-hidden="true"></span></span></h1>
+  <h1 class="trim"><span class="hl-first"><span class="nowrap-obj"><span class="gif-slot-s"></span>I’m<img class="hl-obj hl-gif" src="face-loader/head-forest-wide-open.png" alt="" aria-hidden="true"> a</span> <span class="nowrap-obj">senior<span class="gif-slot"></span></span><br class="hl-pbr"> <span class="nowrap-obj">product</span> <span class="nowrap-obj">designer<span class="gif-slot-d"></span></span></span><br class="br-m"> for<br class="hl-pbr"> <span class="nowrap-obj"><span class="brick-at brick-d" aria-hidden="true"><span class="brick-box"></span></span>agencies<span class="brick-at brick-m" aria-hidden="true"><span class="brick-box"></span></span></span> who need <span class="nowrap-obj"><img class="hl-obj hl-hand hl-hand-l" src="face-loader/hand.png" alt="" aria-hidden="true">extra</span> <span class="nowrap-obj">hands<img class="hl-obj hl-hand" src="face-loader/hand.png" alt="" aria-hidden="true"><img class="hl-obj hl-hand hl-hand-m2" src="face-loader/hand.png" alt="" aria-hidden="true"></span><span class="after-hand"> for big <span class="nowrap-obj">projects—</span>from <span class="nowrap-obj">research<img class="hl-obj hl-sticky" src="face-loader/note-stack2.png" alt="" aria-hidden="true"></span> to<span class="ws-d">&nbsp;</span><span class="ws-m"> </span>product <span class="nowrap-obj">launch<img class="hl-obj hl-laptop" src="face-loader/laptop4-cursor.png" alt="" aria-hidden="true"></span></span></h1>
 </main>
 
 <section class="home-projects" aria-labelledby="hp-head">   <!-- test (2026-12-14): the projects right under the headline -->
