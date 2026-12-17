@@ -590,7 +590,7 @@
      negative margin moves it down without changing its 'bottom', which the sizing script reads, so the size and line
      breaks stay as they were; the script then stretches the letters taller to reach up to just under the header. */
   @media (min-width: 641px) { .hero h1 { margin-bottom: calc(-43 * var(--u)); transform-origin: left bottom; } }   /* tablets: 91 -> 48 */
-  @media (min-width: 901px) { .hero h1 { margin-bottom: calc(-48.74 * var(--u)); } }   /* desktop: 96.74 -> 48 */
+  @media (min-width: 901px) { .hero h1 { margin-bottom: calc(-24.74 * var(--u)); } }   /* desktop: 96.74 -> 72 (2026-12-16; was 48) */
   @media (min-width: 641px) { .hero { overflow-y: clip; } }   /* the stretched last line's box hangs a hair past the window (the letters don't), which made the page scroll 1px */
   @media (max-width: 640px) { .hero { padding-bottom: 32px; } }   /* phones: last line 32px up */
   /* the case study you're on: the same dark gray circle as the section nav, in the margin left of its number; its name stays white */
@@ -3735,12 +3735,12 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
     if (!s || !h || !head || !rows.length || !qp) return;
     var bars = s.querySelectorAll(':scope > .home-bar');
     if (bars.length < 3) { for (var i = bars.length; i < 3; i++) { var d = document.createElement('div'); d.className = 'home-bar'; d.setAttribute('aria-hidden', 'true'); s.appendChild(d); } bars = s.querySelectorAll(':scope > .home-bar'); }
-    q.style.paddingTop = ''; s.style.paddingTop = '';
+    q.style.paddingTop = ''; s.style.paddingTop = ''; s.style.marginTop = '';
     if (matchMedia('(min-width: 641px)').matches) {      // desktop: 120px above and below each bar at 1440, scaling with the text
       var G = 120 * parseFloat(getComputedStyle(h).fontSize) / 122, gap0 = tb(head)[0] - heroEnd(), r0 = s.querySelector('.hs-head-rule');
       if (r0) {   // 2026-12-16: the bar now sits above "Projects": from the headline's last line to the bar, the same space as from "playing pool" to the bar above Resume (G)
         var rt = r0.getBoundingClientRect().top + scrollY; for (var x = r0; x && x.nodeType === 1; x = x.parentElement) { var tr = getComputedStyle(x).translate.split(' '); if (tr.length > 1) rt -= parseFloat(tr[1]) || 0; }
-        s.style.paddingTop = (parseFloat(getComputedStyle(s).paddingTop) + G - (rt - heroEnd())) + 'px';
+        var pv = parseFloat(getComputedStyle(s).paddingTop) + G - (rt - heroEnd()); s.style.paddingTop = Math.max(0, pv) + 'px'; s.style.marginTop = Math.min(0, pv) + 'px';   // past zero, the section tucks up under the hero
       } else s.style.paddingTop = (parseFloat(getComputedStyle(s).paddingTop) + 2 * G - gap0) + 'px';
     }
     var ql = q.querySelector('.ql') || qp, hb = heroEnd(), ht = tb(head)[0], lb = tb(rows[rows.length - 1])[1], qt = tb(ql)[0];
