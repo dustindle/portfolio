@@ -1773,6 +1773,22 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 <style id="nav-30min">  /* 2026-12-16: phones (wherever Book a Call drops to the second row) say "Book 30-min Call"; "Case Studies" is "Projects" everywhere */
   html.call-row .header .head-call { padding-inline: 20px; }   /* a little wider (was 16px each side) */
 </style>
+<style id="proj-small">  /* 2026-12-17: the Projects title at 75% of its old size (was the headline size); same gaps to the bar and to the first project */
+  /* version B: Projects at 75% of its old size, the bar under it */
+  html:not(#x) .hs-top .hp-head { font-size: .75em; }
+  html:not(#x) .hs-top { margin-top: 0; }
+  html:not(#x) .hp-quote cite, html:not(#x) #resume > b { font-size: .75em; }   /* 2026-12-17: the quote's attribution and Resume (2016–Now) match Projects (75% of the headline size) */
+  html:not(#x) #resume { max-width: none !important; }
+  /* version C: the bar sits between Resume and the companies; the one above Resume is hidden (it keeps its room) */
+  html:not(#x) #resume::before { background: transparent !important; }
+  html:not(#x) #resume > b { margin-bottom: 0; }
+  html:not(#x) .res-rule { display: block; height: 1.2px; border-radius: 99px; background: var(--bar); margin-top: var(--rt, 30px); margin-bottom: var(--rr, 60px); }
+  html:is([data-theme="blue"], [data-theme="yellow"]):not(#x) .res-rule { background: var(--zbar); }   /* 2026-12-17: the bar above Resume runs the full width, like the other bars (was 85%) */
+  html:not(#x) .hp-quote cite { margin-top: var(--ct, .37em); } html:not(#x) #resume > b { margin-bottom: var(--rb, 0px); }   /* set by under-rule-js: the same space as from Projects to its bar */
+  html:not(#x) .hs-under-rule { margin-top: var(--ur-t, .9em); }
+  html:not(#x) .hs-under-rule + .hs-stage { margin-top: var(--ur-b, .9em); }
+  @media (max-width: 640px) { html:not(#x) .hs-top .hp-head { order: 0; margin-top: 0; } html:not(#x) .hs-under-rule { order: 2; } html:not(#x) .hs-stage { order: 3; } }
+</style>
 <style id="car-view-gap">  /* phones: a little more room between the car and its View Project button (2026-12-16; was 24px, then 36px) */
   @media (max-width: 640px) { html:not(#x) .hs-slide:has(.hs-view[href="autonomous-car.html"]) .hs-view { margin-top: 60px; } html:not(#x) .hs-slide:has(.hs-view[href="autonomous-car.html"]) .hs-img { margin-top: 36px; } }   /* and a little more above the car (was 24px) */
 </style>
@@ -2085,11 +2101,11 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 
 <section class="home-projects" aria-labelledby="hp-head">   <!-- test (2026-12-14): the projects right under the headline -->
   <div class="hp-block">
-  <div class="hs-rule hs-head-rule" aria-hidden="true"></div>   <!-- 2026-12-16: the bar above the Projects title -->
   <div class="hs-top">
     <h2 class="hp-head" id="hp-head"><span class="hp-t">Projects</span></h2>
   </div>
   <ul class="hp-list" hidden></ul>   <!-- kept empty: the sizing script keys off it -->
+  <div class="hs-rule hs-under-rule" aria-hidden="true"></div>   <!-- version B: the bar under the Projects title -->
   <div class="hs-stage">
   <div class="hs-slides">
     <div class="hs-slide is-on">
@@ -2119,7 +2135,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   </figure>
   <div class="about-intro home-about" id="about">
     <p class="trim" id="intro">I love breaking things, <br class="abr">going down <span class="ord-d">all the </span>rabbit <br class="abr">holes, and <span style="white-space:nowrap">following<span class="ord-m"><span class="ab-boat" aria-hidden="true"></span></span></span> <br class="dbr"><span style="white-space:nowrap">ideas<span class="ord-d ab-sail"><span class="ab-boat" aria-hidden="true"></span><svg class="ab-water" aria-hidden="true"><path/></svg></span></span> to see where <br class="dbr">they go<span class="dash-d">—</span><span class="dash-m"> – </span>whether I’m <br class="dbr"><span class="ord-d">making, <span style="white-space:nowrap">hammocking<span class="ab-hammock" aria-hidden="true"></span></span>, or </span><span class="ord-m">designing stuff, </span><button type="button" class="pool-link" aria-label="playing pool"><span class="pl-word">playing </span>pool<svg class="pool-ball" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#fff"/><path class="pb-line" fill-rule="evenodd"/><ellipse cx="16.9" cy="7.6" rx="1.5" ry="2" transform="rotate(-30 16.9 7.6)" fill="#d42a2a"/></svg></button><span class="ord-m">, or <br><span style="white-space:nowrap">hammocking<span class="ab-hammock" aria-hidden="true"></span></span></span></p>
-    <p class="trim about-career" id="resume"><b>Resume <span style="white-space:nowrap">(2016–Now)</span></b><br><a class="ext" href="http://nike.com" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Nike</a><br><a class="ext" href="https://particledesign.com" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Particle Design</a><br><a class="ext" href="https://www.vaxcare.com/" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>VaxCare</a><br><a class="ext" href="https://www.3rdstonedesign.com/" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>3rd Stone Design</a><br><a class="ext" href="https://www.branchcreative.com/" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Branch Creative</a><br><a class="ext" href="https://www.linkedin.com/company/pensar-development/posts/?feedView=all" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Pensar</a><br><a class="ext" href="https://alunacare.com/" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Aluna Care</a></p>
+    <p class="trim about-career" id="resume"><b>Resume <span style="white-space:nowrap">(2016–Now)</span></b><span class="res-rule" aria-hidden="true"></span><br><a class="ext" href="http://nike.com" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Nike</a><br><a class="ext" href="https://particledesign.com" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Particle Design</a><br><a class="ext" href="https://www.vaxcare.com/" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>VaxCare</a><br><a class="ext" href="https://www.3rdstonedesign.com/" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>3rd Stone Design</a><br><a class="ext" href="https://www.branchcreative.com/" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Branch Creative</a><br><a class="ext" href="https://www.linkedin.com/company/pensar-development/posts/?feedView=all" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Pensar</a><br><a class="ext" href="https://alunacare.com/" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Aluna Care</a></p>
   </div>
 </section>
 
@@ -3748,11 +3764,12 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
       if (r0) {   // 2026-12-16: the bar now sits above "Projects": from the headline's last line to the bar, the same space as from "playing pool" to the bar above Resume (G)
         var rt = r0.getBoundingClientRect().top + scrollY; for (var x = r0; x && x.nodeType === 1; x = x.parentElement) { var tr = getComputedStyle(x).translate.split(' '); if (tr.length > 1) rt -= parseFloat(tr[1]) || 0; }
         var pv = parseFloat(getComputedStyle(s).paddingTop) + G - (rt - heroEnd()); s.style.paddingTop = Math.max(0, pv) + 'px'; s.style.marginTop = Math.min(0, pv) + 'px';   // past zero, the section tucks up under the hero
-      } else s.style.paddingTop = (parseFloat(getComputedStyle(s).paddingTop) + 2 * G - gap0) + 'px';
+      } else { var pb = parseFloat(getComputedStyle(s).paddingTop) + G + (window.pjShift || 0) - gap0; s.style.paddingTop = Math.max(0, pb) + 'px'; s.style.marginTop = Math.min(0, pb) + 'px'; }
     } else {   // phones (2026-12-16): from the headline's last line to the bar, 48px, like between the projects
       var r0m = s.querySelector('.hs-head-rule');
       if (r0m) { var rtm = r0m.getBoundingClientRect().top + scrollY; for (var xm = r0m; xm && xm.nodeType === 1; xm = xm.parentElement) { var trm = getComputedStyle(xm).translate.split(' '); if (trm.length > 1) rtm -= parseFloat(trm[1]) || 0; }
         var pvm = parseFloat(getComputedStyle(s).paddingTop) + 48 - (rtm - heroEnd()); s.style.paddingTop = Math.max(0, pvm) + 'px'; s.style.marginTop = Math.min(0, pvm) + 'px'; }
+      else { var pbm = parseFloat(getComputedStyle(s).paddingTop) + 48 + (window.pjShift || 0) - (tb(head)[0] - heroEnd()); s.style.paddingTop = Math.max(0, pbm) + 'px'; s.style.marginTop = Math.min(0, pbm) + 'px'; }
     }
     var PH = matchMedia('(max-width: 640px)').matches;   // phones: 48px above and below each bar
     var ql = q.querySelector('.ql') || qp, hb = heroEnd(), ht = tb(head)[0], lb = tb(rows[rows.length - 1])[1], qt = tb(ql)[0];
@@ -4183,6 +4200,54 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
     it.style.maxWidth = innerWidth > 640 ? h.getBoundingClientRect().width + 'px' : '';
     if (window.placeHomeBars) placeHomeBars(); }
   addEventListener('load', function () { fit(); setTimeout(fit, 1000); }); addEventListener('resize', function () { setTimeout(fit, 300); });
+})();
+</script>
+<script id="under-rule-js">   /* version B: Projects to the bar, and the bar to the first project, the same as the other bars (G desktop, 48 phones) */
+(function () {
+  var cv = document.createElement('canvas').getContext('2d');
+  function inkB(el) { var cs = getComputedStyle(el); cv.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; var m = cv.measureText(el.textContent.trim()); var r = document.createRange(); r.selectNodeContents(el); var rr = r.getClientRects()[0]; var base = rr.top + (rr.height - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent; return [base - m.actualBoundingBoxAscent + scrollY, base + m.actualBoundingBoxDescent + scrollY]; }
+  function ty(el) { var t = 0; for (var x = el; x && x.nodeType === 1; x = x.parentElement) { var cs = getComputedStyle(x), tr = cs.translate.split(' '); if (tr.length > 1) t += parseFloat(tr[1]) || 0; if (cs.transform && cs.transform !== 'none') t += new DOMMatrix(cs.transform).m42; } return t; }   /* not-yet-revealed items sit lower; measure where they land */
+  function fit() {
+    var r = document.querySelector('.hs-under-rule'), h = document.querySelector('.hs-top .hp-t'), sl = document.querySelector('.hs-slide'); if (!r || !h || !sl) return;
+    var PHb = matchMedia('(max-width: 640px)').matches, G = PHb ? 48 : (window.csGap || 120 * parseFloat(getComputedStyle(document.querySelector('.hero h1')).fontSize) / 122);
+    var D = PHb ? 30 : 52;   /* 2026-12-17: Projects to the bar, 52px desktop, 30px phones */
+    window.pjShift = PHb ? 72 : 2 * G - 76;   /* 2026-12-17: headline to Projects about 201px desktop, 120px phones */
+    var t = sl.querySelector('.hp-t'), lap = sl.querySelector('.hs-img');
+    for (var k = 0; k < 2; k++) {
+      var rb = r.getBoundingClientRect(), mt = parseFloat(getComputedStyle(r).marginTop), st = document.querySelector('.hs-stage'), mb = parseFloat(getComputedStyle(st).marginTop);
+      r.style.setProperty('--ur-t', Math.max(0, mt + D - ((rb.top - ty(r)) + scrollY - (inkB(h)[1] - ty(h)))) + 'px');
+      var top = inkB(t)[0] - ty(t); if (lap && !matchMedia('(max-width: 640px)').matches) top = Math.min(top, lap.getBoundingClientRect().top + scrollY - ty(lap));
+      st.style.setProperty('--ur-b', Math.max(0, mb + G - (top - (r.getBoundingClientRect().bottom + scrollY - ty(r)))) + 'px');
+    }
+    /* 2026-12-17: the quote to Design Leader, and Resume to the company names: the same space as Projects to its bar (48px desktop, 24px phones), letters to letters */
+    var q = document.querySelector('.hp-quote'), qls = q && q.querySelectorAll('.ql'), cite = q && q.querySelector('cite'), rb = document.querySelector('#resume > b'), ra = document.querySelector('#resume a');
+    function ink(el, last, txt) { var cs = getComputedStyle(el); cv.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; var rg = document.createRange(), tn = [].find.call(el.childNodes, function (n) { return n.nodeType === 3 && n.data.trim(); }); if (el.tagName === 'A' && tn) rg.selectNodeContents(tn); else rg.selectNodeContents(el); var rs = [].filter.call(rg.getClientRects(), function (x) { return x.width > 2; }); var rr = last ? rs[rs.length - 1] : rs[0]; var m = cv.measureText(txt), fb = m.fontBoundingBoxAscent, fd = m.fontBoundingBoxDescent, sy = rr.height / (fb + fd), base = rr.top + fb * sy; return [base - m.actualBoundingBoxAscent * sy - ty(el), base + m.actualBoundingBoxDescent * sy - ty(el)]; }
+    for (var k2 = 0; k2 < 2; k2++) {
+      if (qls && qls.length && cite) {   /* by eye: from the bottom of the letters (baseline), the same as Projects to its bar (the j in Projects dips lower) */
+        var pB = ink(h, false, 'Proects')[1] - 0, pBar = r.getBoundingClientRect().top - ty(r), want = pBar - (pB + ty(h) - ty(h));
+        var a = ink(qls[qls.length - 1], true, 'table'), b = ink(cite, false, 'Design Leader'), cur = parseFloat(getComputedStyle(cite).marginTop); cite.style.setProperty('--ct', Math.max(0, cur + want - (b[0] - a[1])) + 'px'); }
+      var rr = document.querySelector('.res-rule');
+      if (rb && ra && rr) { var c2 = ink(rb, false, rb.textContent.trim()), d2 = ink(ra, false, ra.textContent.trim()), q2 = rr.getBoundingClientRect(), y0 = ty(rr);
+        var mt2 = parseFloat(getComputedStyle(rr).marginTop), mb2 = parseFloat(getComputedStyle(rr).marginBottom);
+        rr.style.setProperty('--rt', (mt2 + (D - (q2.top - y0 - c2[1])) / 1.25) + 'px');   /* Resume to the bar: like Projects to its bar */
+        var bl = ink(rb, false, 'Resume')[1], up = (q2.top - y0) - bl;   /* what the eye reads above the bar: from the letters' baseline (the parentheses dip lower) */
+        rr.style.setProperty('--rr', (mb2 + (up - (d2[0] - (q2.bottom - y0))) / 1.25) + 'px'); }   /* the bar to the companies: the same space as Resume to the bar, by eye */
+    }
+    if (window.placeHomeBars) window.placeHomeBars();
+  }
+  [300, 1300, 2700, 4100].forEach(function (ms) { setTimeout(fit, ms); });
+  addEventListener('resize', function () { clearTimeout(fit.t); fit.t = setTimeout(fit, 200); });
+})();
+</script>
+<script id="preload-heroes">   /* 2026-12-17: the project pictures (small pages in frames) load one by one in the background once the homepage is ready, so they are done before you scroll to them (on phones the car used to pop in and fade up as you arrived) */
+(function () {
+  var fs = [].slice.call(document.querySelectorAll('.hs-slide .hs-img iframe'));
+  function ready(f) { try { var d = f.contentDocument; return d && d.readyState === 'complete' && d.location.href !== 'about:blank'; } catch (e) { return true; } }
+  function next() { var f = fs.shift(); if (!f) return; if (ready(f)) return next();
+    f.addEventListener('load', function () { setTimeout(next, 150); }, { once: true });
+    f.loading = 'eager'; f.removeAttribute('loading'); if (!ready(f)) { var u = f.src; f.src = u; } }
+  function go() { setTimeout(next, 600); }
+  if (document.readyState === 'complete') go(); else addEventListener('load', go);
 })();
 </script>
 </body>
