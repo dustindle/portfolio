@@ -590,7 +590,7 @@
      negative margin moves it down without changing its 'bottom', which the sizing script reads, so the size and line
      breaks stay as they were; the script then stretches the letters taller to reach up to just under the header. */
   @media (min-width: 641px) { .hero h1 { margin-bottom: calc(-43 * var(--u)); transform-origin: left bottom; } }   /* tablets: 91 -> 48 */
-  @media (min-width: 901px) { .hero h1 { margin-bottom: calc(-24.74 * var(--u)); } }   /* desktop: 96.74 -> 72 (2026-12-16; was 48) */
+  @media (min-width: 901px) { .hero h1 { margin-bottom: calc(-36.74 * var(--u)); } }   /* desktop: 96.74 -> 60 (2026-12-16; was 48, then 72) */
   @media (min-width: 641px) { .hero { overflow-y: clip; } }   /* the stretched last line's box hangs a hair past the window (the letters don't), which made the page scroll 1px */
   @media (max-width: 640px) { .hero { padding-bottom: 32px; } }   /* phones: last line 32px up */
   /* the case study you're on: the same dark gray circle as the section nav, in the margin left of its number; its name stays white */
@@ -1683,7 +1683,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   @media (max-width: 640px) { html:not(#x) .about-intro p + p { --gap: calc(64.97em / 83); } }
   html:not(#x) .about-intro p + p::before { content: ''; display: block; height: 1.2px; border-radius: 99px; background: var(--bar); margin-bottom: var(--gap); }
   html:is([data-theme="blue"], [data-theme="yellow"]):not(#x) .about-intro p + p::before { background: var(--zbar); }
-  @media (min-width: 641px) { html:not(#x) .about-intro p + p { margin-top: var(--gt, var(--gap)); } html:not(#x) .about-intro p + p::before { margin-bottom: var(--gb, var(--gap)); } }
+  html:not(#x) .about-intro p + p { margin-top: var(--gt, var(--gap)); } html:not(#x) .about-intro p + p::before { margin-bottom: var(--gb, var(--gap)); }   /* 2026-12-16: phones too (the script sets 48px there) */
 </style>
 <style id="about-dash">   /* phones: a spaced en dash after "they go" (desktop keeps the em dash) (2026-12-14) */
   .dash-m { display: none; }
@@ -1734,7 +1734,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   .hs-slides { display: flex; flex-direction: column; }
   .hs-sep-rule { margin: .8em 0; }   /* a gray bar between the case studies, spaced like the one under Case Studies */
   .hs-rule { height: 1.5px; border-radius: 99px; background: var(--bar); margin-top: .45em; }
-  .hs-head-rule { margin-top: 0; } .hs-head-rule + .hs-top { margin-top: 1.2em; }   /* desktop (2026-12-16): the bar above the Projects title, the title a little below it */
+  .hs-head-rule { margin-top: 0; } .hs-head-rule + .hs-top { margin-top: .943em; }   /* 92px from the bar to "Projects", the same as above the bar */   /* desktop (2026-12-16): the bar above the Projects title, the title a little below it */
   .hs-slide { display: grid; grid-template-columns: 2fr 3fr; gap: 3%; align-items: start; color: inherit; text-decoration: none; }
   .hs-co { display: block; font-size: 21.6px; font-weight: 440; line-height: 1.04; letter-spacing: -0.03em; color: #b8b8b8; margin: 32px 0 0; }   /* under the sentence, above View Project (2026-12-16); the company, styled like the Company value on the case study pages (2026-12-16; was 21px, 525, #e2e2e2) */
   @media (max-width: 640px) { .hs-co { font-size: min(20.9px, 5.199vw); } }
@@ -1764,7 +1764,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     .hs-img { margin-top: 24px; }
     .hp-block { display: flex; flex-direction: column; }
     .hs-top { display: contents; }
-    .hs-head-rule { order: 0; margin-top: 0; } .hs-top .hp-head { order: 1; margin-top: .9em; } .hs-stage { order: 3; margin-top: .746em; }   /* 2026-12-16: the bar above the Projects title, the title a little below it; under it about 30px, letters to letters (was 1.2em, 48px) */   /* 2026-12-16: the bar to the first project the same as between projects (about 47px); "Case Studies" to its bar about 24px (was .75em, 31px) */   /* phones: bar to the first project's sentence = "Case Studies" to its bar, about 31px (2026-12-16) */   /* phones: more room under "Case Studies" (2026-12-16; was .45em and 1.1em) */
+    .hs-head-rule { order: 0; margin-top: 0; } .hs-top .hp-head { order: 1; margin-top: 1.178em; } .hs-stage { order: 3; margin-top: .746em; }   /* 2026-12-16: the bar above the Projects title, the title a little below it; under it about 30px, letters to letters (was 1.2em, 48px) */   /* 2026-12-16: the bar to the first project the same as between projects (about 47px); "Case Studies" to its bar about 24px (was .75em, 31px) */   /* phones: bar to the first project's sentence = "Case Studies" to its bar, about 31px (2026-12-16) */   /* phones: more room under "Case Studies" (2026-12-16; was .45em and 1.1em) */
   }
 </style>
 <style id="nav-30min">  /* 2026-12-16: phones (wherever Book a Call drops to the second row) say "Book 30-min Call"; "Case Studies" is "Projects" everywhere */
@@ -3716,16 +3716,17 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
     var r = document.createRange(), w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, t = 1e9, b = -1e9;
     while ((n = w.nextNode())) { if (!n.data.trim() || !n.parentElement.getClientRects().length) continue; r.selectNodeContents(n);
       var cs = getComputedStyle(n.parentElement); cx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
-      var m = cx.measureText(n.data.trim()), fa = m.fontBoundingBoxAscent, fd = m.fontBoundingBoxDescent;
-      var rs = r.getClientRects(); for (var i = 0; i < rs.length; i++) if (rs[i].height > 2) {   // the ink: letters, not the line box around them
-        var k = rs[i].height / (fa + fd), base = rs[i].bottom - fd * k;
-        t = Math.min(t, base - m.actualBoundingBoxAscent * k); b = Math.max(b, base); } }   // bottoms at the baseline: a g's tail doesn't read as part of the gap
+      var fm = cx.measureText('x'), fa = fm.fontBoundingBoxAscent, fd = fm.fontBoundingBoxDescent;
+      for (var ci = 0; ci < n.data.length; ci++) { var ch = n.data[ci]; if (!ch.trim()) continue; r.setStart(n, ci); r.setEnd(n, ci + 1);   // letter by letter (2026-12-16):
+        var rs = r.getClientRects(); if (!rs.length || rs[0].height <= 2) continue; var m = cx.measureText(ch);                            // the ink the eye sees, tails of g, p, and y included
+        var k = rs[0].height / (fa + fd), base = rs[0].bottom - fd * k;
+        t = Math.min(t, base - m.actualBoundingBoxAscent * k); b = Math.max(b, base + m.actualBoundingBoxDescent * k); } }
     if (pics) el.querySelectorAll('img, canvas, .hl-obj').forEach(function (m) { var q = m.getBoundingClientRect(); if (q.height > 2 && getComputedStyle(m).visibility !== 'hidden') b = Math.max(b, q.bottom); });   // pictures that hang below the last line count too
     var d = scrollY, x = el; while (x && x.nodeType === 1) { var tr = getComputedStyle(x).translate.split(' '); if (tr.length > 1) d -= parseFloat(tr[1]) || 0; x = x.parentElement; }   // take out the float-in animation's slide
     return [t + d, b + d];                                                                                          // (page coordinates)
   }
   function heroEnd() {   // 2026-12-16: the hero ends at the Book a Call button under the headline (the bar is spaced from it)
-    var h = document.querySelector('.hero h1'), c = document.querySelector('.hero .hero-call'), e = tb(h)[1];
+    var h = document.querySelector('.hero h1'), c = document.querySelector('.hero .hero-call'), e = tb(h, true)[1];   // pictures too (the laptop after "launch")
     if (c && c.getClientRects().length) e = Math.max(e, c.getBoundingClientRect().bottom + scrollY);
     return e;
   }
@@ -3742,10 +3743,15 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
         var rt = r0.getBoundingClientRect().top + scrollY; for (var x = r0; x && x.nodeType === 1; x = x.parentElement) { var tr = getComputedStyle(x).translate.split(' '); if (tr.length > 1) rt -= parseFloat(tr[1]) || 0; }
         var pv = parseFloat(getComputedStyle(s).paddingTop) + G - (rt - heroEnd()); s.style.paddingTop = Math.max(0, pv) + 'px'; s.style.marginTop = Math.min(0, pv) + 'px';   // past zero, the section tucks up under the hero
       } else s.style.paddingTop = (parseFloat(getComputedStyle(s).paddingTop) + 2 * G - gap0) + 'px';
+    } else {   // phones (2026-12-16): from the headline's last line to the bar, 48px, like between the projects
+      var r0m = s.querySelector('.hs-head-rule');
+      if (r0m) { var rtm = r0m.getBoundingClientRect().top + scrollY; for (var xm = r0m; xm && xm.nodeType === 1; xm = xm.parentElement) { var trm = getComputedStyle(xm).translate.split(' '); if (trm.length > 1) rtm -= parseFloat(trm[1]) || 0; }
+        var pvm = parseFloat(getComputedStyle(s).paddingTop) + 48 - (rtm - heroEnd()); s.style.paddingTop = Math.max(0, pvm) + 'px'; s.style.marginTop = Math.min(0, pvm) + 'px'; }
     }
+    var PH = matchMedia('(max-width: 640px)').matches;   // phones: 48px above and below each bar
     var ql = q.querySelector('.ql') || qp, hb = heroEnd(), ht = tb(head)[0], lb = tb(rows[rows.length - 1])[1], qt = tb(ql)[0];
     var hblk = document.querySelector('.hs-slides') && document.querySelector('.hp-block'); if (hblk) lb = hblk.getBoundingClientRect().bottom + scrollY - (parseFloat((getComputedStyle(hblk).translate.split(' ')[1])) || 0);   // the slider: the gap starts under its picture (and, on phones, its buttons)   /* spaced from the lines of text, not the pictures */
-    var want = (hblk && window.csGap * 2) || (ht - hb);   // desktop: the case studies' own gap (see cs-gap-js); otherwise the same space as around the bar under the headline
+    var want = PH ? 96 : ((hblk && window.csGap * 2) || (ht - hb));   // desktop: the case studies' own gap (see cs-gap-js); otherwise the same space as around the bar under the headline
     var pad = parseFloat(getComputedStyle(q).paddingTop) + want - (qt - lb);
     q.style.paddingTop = pad + 'px';                     // the space above the quote = the space under the headline
     qt = tb(ql)[0];
@@ -3755,7 +3761,7 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
       cb = tb(cite)[1]; it = tb(intro)[0];
       var nk = cite.querySelector('.q-nike');   // the Nike logo under "Design Leader" ends the testimonial
       if (nk && nk.getClientRects().length) { var nb = nk.getBoundingClientRect().bottom + scrollY, x = nk; while (x && x.nodeType === 1) { var tr = getComputedStyle(x).translate.split(' '); if (tr.length > 1) nb -= parseFloat(tr[1]) || 0; x = x.parentElement; } cb = Math.max(cb, nb); }
-      ab.style.paddingTop = (parseFloat(getComputedStyle(ab).paddingTop) + (ht - hb) - (it - cb)) + 'px';   // the same space as under the headline
+      ab.style.paddingTop = (parseFloat(getComputedStyle(ab).paddingTop) + (PH ? 96 : 2 * G) - (it - cb)) + 'px';   // desktop: 92px above and below this bar too (was the gap around the top bar)   // the same space as under the headline
       it = tb(intro)[0];
     }
     var sr = { top: s.getBoundingClientRect().top + scrollY }, cs = getComputedStyle(s), left = parseFloat(cs.paddingLeft), width = s.clientWidth - left - parseFloat(cs.paddingRight);
@@ -3834,20 +3840,22 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
     var r = document.createRange(), w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, t = 1e9, b = -1e9;
     while ((n = w.nextNode())) { if (!n.data.trim() || !n.parentElement.getClientRects().length) continue; r.selectNodeContents(n);
       var cs = getComputedStyle(n.parentElement); cx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
-      var m = cx.measureText(n.data.trim()), fa = m.fontBoundingBoxAscent, fd = m.fontBoundingBoxDescent, rs = r.getClientRects();
-      for (var i = 0; i < rs.length; i++) if (rs[i].height > 2) { var k = rs[i].height / (fa + fd), base = rs[i].bottom - fd * k; t = Math.min(t, base - m.actualBoundingBoxAscent * k); b = Math.max(b, base); } }
+      var fm = cx.measureText('x'), fa = fm.fontBoundingBoxAscent, fd = fm.fontBoundingBoxDescent;
+      for (var ci = 0; ci < n.data.length; ci++) { var ch = n.data[ci]; if (!ch.trim()) continue; r.setStart(n, ci); r.setEnd(n, ci + 1);   // letter by letter, tails included (2026-12-16)
+        var rs = r.getClientRects(); if (!rs.length || rs[0].height <= 2) continue; var m = cx.measureText(ch);
+        var k = rs[0].height / (fa + fd), base = rs[0].bottom - fd * k; t = Math.min(t, base - m.actualBoundingBoxAscent * k); b = Math.max(b, base + m.actualBoundingBoxDescent * k); } }
     if (pics) el.querySelectorAll('.ab-hammock, .ab-glass, .ab-boat, .ab-rabbit, .pool-ball').forEach(function (e) { var q = e.getBoundingClientRect(); if (q.height > 2) b = Math.max(b, q.bottom); });
     var s = slide(el); return [t - s, b - s];
   }
   function place() {
     var ps = [].slice.call(document.querySelectorAll('.about-intro p'));
     ps.forEach(function (p) { p.style.removeProperty('--gt'); p.style.removeProperty('--gb'); });
-    if (!matchMedia('(min-width: 641px)').matches || ps.length < 2) return;
-    var fs = parseFloat(getComputedStyle(ps[0]).fontSize), G = 120 * fs / 122, K = 1.25;
+    if (ps.length < 2) return;
+    var fs = parseFloat(getComputedStyle(ps[0]).fontSize), G = matchMedia('(max-width: 640px)').matches ? 48 : 120 * fs / 122, K = 1.25;   // phones: 48px, like between the projects (2026-12-16)
     for (var i = 1; i < ps.length; i++) {
       var cur = ps[i], prev = ps[i - 1], g = parseFloat(getComputedStyle(cur).marginTop), head = cur.querySelector('b') || cur;
       var bar = cur.getBoundingClientRect().top - slide(cur);
-      cur.style.setProperty('--gt', (g + (G - (bar - ink(prev)[1])) / K) + 'px');   // from the line of text, not the pictures
+      cur.style.setProperty('--gt', (g + (G - (bar - ink(prev, true)[1])) / K) + 'px');   // from the lowest ink: letters' tails and pictures (2026-12-16)
       bar = cur.getBoundingClientRect().top - slide(cur);
       cur.style.setProperty('--gb', (g + (G - (ink(head)[0] - bar)) / K) + 'px');
     }
@@ -4068,16 +4076,28 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
 (function () {
   function gap() {
     var slides = [].slice.call(document.querySelectorAll('.hs-slide')), first = document.querySelector('.hs-sep-rule'); if (!slides.length || !first || !slides[1]) return;   // 2026-12-16: measured between projects (the top bar is now above the title)
-    slides.forEach(function (s) { s.style.marginBottom = ''; }); document.querySelectorAll('.hs-sep-rule').forEach(function (r) { r.style.marginTop = ''; });
+    slides.forEach(function (s) { s.style.marginBottom = ''; s.style.marginTop = ''; }); document.querySelectorAll('.hs-sep-rule').forEach(function (r) { r.style.marginTop = ''; });
     window.csGap = 0;
-    if (innerWidth > 640) {
-      var ty = parseFloat((getComputedStyle(slides[0]).translate.split(' ')[1])) || 0;   // leave out the drop-in while it plays
-      var ty1 = parseFloat((getComputedStyle(slides[1]).translate.split(' ')[1])) || 0, tyr = parseFloat((getComputedStyle(first).translate.split(' ')[1])) || 0;
-      var G = slides[1].querySelector('.hs-title .hp-t').getBoundingClientRect().top - ty1 - (first.getBoundingClientRect().bottom - tyr);
-      slides.forEach(function (s) {
-        var b = s.querySelector('.hs-view').getBoundingClientRect().bottom, im = s.querySelector('.hs-img').getBoundingClientRect().bottom;
-        if (im > b) s.style.marginBottom = -(im - b) + 'px';
-        var r = s.nextElementSibling; if (r && r.classList.contains('hs-sep-rule')) r.style.marginTop = G + 'px';
+    if (innerWidth > 640) {   // 2026-12-16: the bars between projects are spaced from the laptops (the devices), the same space above and below
+      var dy = function (e) { var d = 0; for (var x = e; x && x.nodeType === 1; x = x.parentElement) { var t = getComputedStyle(x).translate.split(' '); if (t.length > 1) d += parseFloat(t[1]) || 0; } return d; };
+      var top = function (e) { return e.getBoundingClientRect().top - dy(e); }, bot = function (e) { return e.getBoundingClientRect().bottom - dy(e); };
+      var cx = document.createElement('canvas').getContext('2d');
+      var inkTop = function (el) {   // the top of the title's letters (not its line box), for a title that starts higher than its laptop
+        var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, r = document.createRange(), t = 1e9;
+        while ((n = w.nextNode())) { var cs = getComputedStyle(n.parentElement); if (!n.parentElement.getClientRects().length) continue; cx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; var fm = cx.measureText('x');
+          for (var i = 0; i < n.data.length; i++) { if (!n.data[i].trim()) continue; r.setStart(n, i); r.setEnd(n, i + 1); var q = r.getClientRects()[0]; if (!q || q.height <= 2) continue;
+            var k = q.height / (fm.fontBoundingBoxAscent + fm.fontBoundingBoxDescent); t = Math.min(t, q.bottom - fm.fontBoundingBoxDescent * k - cx.measureText(n.data[i]).actualBoundingBoxAscent * k); } }
+        return t - dy(el);
+      };
+      var hh = document.querySelector('.hero h1'), G = 120 * parseFloat(getComputedStyle(hh || slides[0]).fontSize) / 122;   // the same 92px (at 1440) as around the other bars
+      slides.forEach(function (s) { s.style.marginTop = ''; });
+      slides.forEach(function (s, i) {
+        var r = s.nextElementSibling; if (!r || !r.classList.contains('hs-sep-rule')) return;
+        var im = s.querySelector('.hs-img'), v = s.querySelector('.hs-view'), lo = Math.max(bot(im), bot(v));
+        r.style.marginTop = (parseFloat(getComputedStyle(r).marginTop) + G - (top(r) - lo)) + 'px';          // device bottom to the bar
+        var n = slides[i + 1]; if (!n) return;
+        var hi = Math.min(top(n.querySelector('.hs-img')), inkTop(n.querySelector('.hs-title .hp-t')));
+        n.style.marginTop = (parseFloat(getComputedStyle(n).marginTop) + G - (hi - bot(r))) + 'px';            // the bar to the next device's top
       });
       window.csGap = G;
     }
