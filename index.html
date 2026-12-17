@@ -884,7 +884,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   html.burger-mode .burger { margin-left: 0 !important; width: 28px; height: 32px; }   /* bigger hamburger (was 24 x 30, lines 7px apart) */
   html.burger-mode .burger i:nth-child(1) { transform: translateY(-10px); }
   html.burger-mode .burger i:nth-child(3) { transform: translateY(8px); }
-  html.burger-mode .nav-sheet li:has(> :is(a[href="about.html"], a[href="/about"])),   /* /about: the live site rewrites links to clean addresses (2026-12-08) */
+  html.burger-mode .nav-sheet li:has(> :is(a[href="./#about"], a[href="/about"])),   /* /about: the live site rewrites links to clean addresses (2026-12-08) */
   html.burger-mode:not(.tt-menu) .nav-sheet li:has(> .theme-toggle) { display: none; }
   /* 901-1060px: the header has two rows here now, so the case study Back link and section nav start lower to clear it */
   @media (min-width: 901px) and (max-width: 880px) {
@@ -929,7 +929,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   html.burger-mode .nav-sheet .mi svg { display: block; width: 100%; height: auto; overflow: visible; }
   html.burger-mode .nav-sheet .mi-arrow svg { width: auto; height: .42em; }   /* About: the Back arrow turned to point right, as tall as the envelope (an arrow with a shaft since 2026-12-08) */
   html.about-menu .header .group-right > a.nav-text { display: none; }   /* too cramped even with the toggle in the menu: About moves into the menu too */
-  html.burger-mode.about-menu .nav-sheet li:has(> :is(a[href="about.html"], a[href="/about"])) { display: list-item; }
+  html.burger-mode.about-menu .nav-sheet li:has(> :is(a[href="./#about"], a[href="/about"])) { display: list-item; }
 </style>
 <style id="cs-btn-black">  /* View Full Case Study buttons on the page: a secondary outlined button, the same 2px line as Book a Call in a soft gray (#d7d7d7 light, #282828 dark; the label identifies the button); the line darkens to the text color on hover (2026-12-08) */
   html:not(#x) .full-cs a { background: none !important; box-shadow: inset 0 0 0 2px #d7d7d7; transition: box-shadow .2s, color .2s; }
@@ -1240,7 +1240,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   .hp-quote { margin: 0; padding-top: 1.1em; }
   .hp-quote blockquote { margin: 0; }
   .hp-quote p { margin: 0; line-height: .725; transform-origin: left top; scale: 1 1.25; }   /* 1.25x taller like the rest; a script adds the extra height below */
-  .hp-quote cite { display: block; margin-top: .62em; font-style: italic; font-weight: 550; color: #e2e2e2; }
+  .hp-quote cite { display: block; margin-top: .37em; font-style: italic; font-weight: 550; color: #e2e2e2; }
   .hp-quote cite .nb { white-space: nowrap; }
   @media (max-width: 640px) {   /* phones, at the headline's size: long names wrap, so each is stretched from its top and the
                                    script below adds the extra height underneath; the source line may wrap too */
@@ -1379,12 +1379,12 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
       list.style.fontSize = ''; s.style.fontWeight = ''; list.style.whiteSpace = '';
       if (phone) {
         {
-          var T = Math.min(base, Math.max(36, Math.min(83, innerWidth * .12)));   // the case study titles' size (12vw), never bigger than the headline's own fit
+          var T = Math.min(base, Math.max(33, Math.min(83, innerWidth * .1056)));   // the case study titles' size (12vw), never bigger than the headline's own fit
           list.style.fontSize = ''; s.style.fontSize = T + 'px';
           if (!h.dataset.applied) { h.dataset.base = base; h.dataset.baseW = parseFloat(getComputedStyle(h).width); }
           var again = h.dataset.applied && Math.abs(parseFloat(h.dataset.applied) - T) < .01;   // already set up at this size: leave it
           if (!again) {
-          h.style.fontSize = T + 'px'; h.style.width = (+h.dataset.baseW) * T / (+h.dataset.base) + 'px'; h.dataset.applied = h.style.fontSize;
+          h.style.fontSize = T + 'px'; h.style.width = ''; h.dataset.applied = h.style.fontSize;   // phones: the headline wraps across the full width, margin to margin (2026-12-16; was narrowed to keep its bigger-size lines)
           }
         }
       }
@@ -1432,7 +1432,12 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   html:is([data-theme="blue"], [data-theme="yellow"]) .q-nike { background: var(--zhd); -webkit-mask: url(face-loader/nike-logo-light.png) center / contain no-repeat; mask: url(face-loader/nike-logo-light.png) center / contain no-repeat; }
 </style>
 <style id="senior-phone">   /* phones: "I'm a senior [photo] / product designer / for…" (2026-12-14) */
-  @media (min-width: 641px) { .hl-pbr { display: none; } }
+  .hl-pbr { display: none; }
+  .ws-m { display: none; }
+  @media (max-width: 640px) { .ws-d { display: none; } .ws-m { display: inline; } }   /* phones: "to" may end the "from research to" line; desktop keeps "to product" together */
+  @media (max-width: 640px) { .hero h1 .hl-hand-m2 { display: none !important; } }   /* phones: just one hand after "hands" (2026-12-16) */   /* phones too, for now: the headline wraps naturally (2026-12-16) */
+  @media (max-width: 640px) { .sp-d { display: none; } }   /* phones: "designer for" stays together (a no-break space), so the line is "product designer for" */
+  @media (min-width: 641px) { .nowrap-m { display: none; } }
   /* a second hand before "extra" (2026-12-14): the same picture, not flipped, so the light falls the same way on both;
      its spacing mirrors the first hand's (tight to the word after it instead of before) */
   html:not(#x) .hero h1 .hl-hand-l { margin-left: -.08em; margin-right: .08em; }
@@ -1486,6 +1491,284 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 </style>
 <style id="dark-only-ui">  /* 2026-12-16: dark mode only: the Theme Settings button (desktop and phones) and the phone menu's Dark | Light | Blue switch are hidden */
   .theme-menu, li:has(> .theme-toggle) { display: none !important; }
+</style>
+<style id="home-about">  /* 2026-12-16: the About page now lives on the homepage, under the testimonial (moved from about.html) */
+  a.ext { white-space: nowrap; transition: color .2s; }
+  .ext-ic { display: inline-block; width: .727em; height: .727em; margin-right: .15em; vertical-align: 0; }
+  .home-about { padding-top: 1.5em; overflow-x: clip; }
+  .about-intro p + p { margin-top: calc(43.31em / 83); }
+  @media (min-width: 641px) { .about-intro p + p { margin-top: calc(57.75em / 83); } }
+  @media (max-width: 640px) { .about-intro p + p { margin-top: calc(86.62em / 83); } }
+  .about-intro p { margin-bottom: 0; }
+  .about-intro b { font-weight: inherit; color: var(--white); }
+  .about-intro { font-size: clamp(40px, 12vw, 83px); font-weight: 550; line-height: calc(68 / 83); letter-spacing: -0.04em; color: var(--gray); font-optical-sizing: auto; }
+  @media (min-width: 641px) {
+    .about-intro { line-height: .754; transform-origin: left top; scale: 1 1.25; }
+    .about-intro svg { scale: 1 calc(1 / 1.25); translate: 0 calc(.727em * (1 - 1 / 1.25) / 2); }
+    .about-intro .pool-ball { width: .909em; height: .909em; margin-top: -.5em; position: relative; z-index: 1; translate: 0 calc(.909em * (1 - 1 / 1.25) / 2 + .0145em); }
+  }
+  @media (max-width: 640px) {
+    .about-intro { line-height: .754; transform-origin: left top; scale: 1 1.25; }
+    .about-intro svg { scale: 1 calc(1 / 1.25); translate: 0 calc(.727em * (1 - 1 / 1.25) / 2); }
+    .about-intro .pool-ball { width: .82em; height: .82em; margin-top: -.5em; position: relative; z-index: 1; translate: 0 calc(.82em * (1 - 1 / 1.25) / 2 + .0145em); }
+  }
+  .about-intro, .about-intro p { text-wrap: wrap !important; }
+  /* secret: "playing pool" opens a hidden pool table (assets/pool.js, loaded only then); gray like the text, white on hover like the links */
+  .pool-link { all: unset; white-space: nowrap; cursor: pointer; transition: color .2s; }
+  .pool-link:hover, .pool-link:focus-visible { color: var(--white); }
+  /* the logo's cue ball stands in for the period: as tall as the capitals (like the career link icons), sitting on the baseline */
+  .pool-ball { display: inline-block; width: .727em; height: .727em; margin-left: .2em; vertical-align: 0; }
+  /* every 9s the ball moves in three separate beats, one after another: it hops (a hop and a smaller hop), then
+     rocks in place, then rolls a little to the side and back. Then it rests. */
+  html:not(.loading) .pool-ball { animation: ball-hop-idle 9s infinite 1.5s; }
+  @keyframes ball-hop-idle {
+    0%   { transform: none; animation-timing-function: ease-out; }
+    /* 1. hop: a hop and a smaller hop, straight up and down */
+    3%  { transform: translateY(-.12em); animation-timing-function: ease-in; }
+    6%  { transform: none; animation-timing-function: ease-out; }
+    8.5%  { transform: translateY(-.05em); animation-timing-function: ease-in; }
+    11%  { transform: none; animation-timing-function: ease-in-out; }
+    /* 2. rock in place */
+    22%  { transform: none; animation-timing-function: ease-in-out; }
+    24.5%  { transform: rotate(-12deg); animation-timing-function: ease-in-out; }
+    27.5%  { transform: rotate(9deg); animation-timing-function: ease-in-out; }
+    30%  { transform: rotate(-5deg); animation-timing-function: ease-in-out; }
+    32.5%  { transform: rotate(2deg); animation-timing-function: ease-in-out; }
+    35%  { transform: none; animation-timing-function: ease-in-out; }
+    /* 3. roll a little to the side and back (.32em of travel turns the red mark about 40 degrees) */
+    46%  { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+    52%  { transform: translateX(.32em) rotate(40deg); animation-timing-function: ease-in-out; }
+    55%  { transform: translateX(.32em) rotate(40deg); animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+    63%  { transform: none; }
+    100% { transform: none; }
+  }
+  /* hovering "playing pool" or the ball plays the same three beats right away, once per hover */
+  html:not(.loading) .pool-link:hover .pool-ball, html:not(.loading) .pool-link:focus-visible .pool-ball { animation: ball-hop 5.6s; }
+  @keyframes ball-hop {
+    0%   { transform: none; animation-timing-function: ease-out; }
+    /* 1. hop: a hop and a smaller hop, straight up and down */
+    4.5%  { transform: translateY(-.12em); animation-timing-function: ease-in; }
+    9%  { transform: none; animation-timing-function: ease-out; }
+    13%  { transform: translateY(-.05em); animation-timing-function: ease-in; }
+    17%  { transform: none; animation-timing-function: ease-in-out; }
+    /* 2. rock in place */
+    29%  { transform: none; animation-timing-function: ease-in-out; }
+    33%  { transform: rotate(-12deg); animation-timing-function: ease-in-out; }
+    38%  { transform: rotate(9deg); animation-timing-function: ease-in-out; }
+    42%  { transform: rotate(-5deg); animation-timing-function: ease-in-out; }
+    46%  { transform: rotate(2deg); animation-timing-function: ease-in-out; }
+    50%  { transform: none; animation-timing-function: ease-in-out; }
+    /* 3. roll a little to the side and back (.32em of travel turns the red mark about 40 degrees) */
+    62%  { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+    73%  { transform: translateX(.32em) rotate(40deg); animation-timing-function: ease-in-out; }
+    78%  { transform: translateX(.32em) rotate(40deg); animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+    93%  { transform: none; }
+    100% { transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pool-ball { animation: none !important; } }
+  .ord-m { display: none; }
+  @media (max-width: 640px) { .ord-d { display: none; } .ord-m { display: inline; } }
+</style>
+<style id="found-moment">  /* the secret pool table: ball grows to white, then "You found it!" */
+  .found { position: fixed; inset: 0; z-index: 999; pointer-events: auto; overflow: hidden; }
+  .found.white { background: #fff; }
+  .found-ball { position: fixed; display: block; transform-origin: 50% 50%; will-change: transform; }
+  /* SECRET POOL: one letter per ball, flat like the game's balls */
+  .sp-ball { position: absolute; left: 0; top: 0; border-radius: 50%; display: grid; place-items: center; will-change: transform;
+    font-family: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 500; line-height: 1; color: #000; }
+  .sp-under { position: absolute; inset: 0; background: #000; }
+  .sp-ball::after { content: ''; position: absolute; left: 17%; top: 15%; width: 26%; height: 15%; border-radius: 50%; background: #fff; opacity: .9; rotate: -40deg; }   /* flat 2D glare */
+  .sp-ball::before { content: ''; position: absolute; left: 47%; top: 12%; width: 7%; height: 7%; border-radius: 50%; background: #fff; opacity: .9; }
+  .sp-ball span { display: block; letter-spacing: -0.02em; translate: 0 -.04em; }
+</style>
+<style id="about-heads-light">  /* light mode: About section titles (Resume, How I Work) and the quote attribution in the body text gray */
+  html[data-theme="light"]:not(#x) .about-intro b, html[data-theme="light"]:not(#x) .about-quote cite, html[data-theme="light"]:not(#x) .about-quote cite * { color: #767676 !important; }
+  html[data-theme="light"]:not(#x) .about-intro b { color: #000 !important; font-weight: 550; font-style: italic; }   /* the section titles: black like the text, set apart by italics at the body weight (2026-12-08) */
+  html[data-theme="light"]:not(#x) .about-quote cite, html[data-theme="light"]:not(#x) .about-quote cite * { color: #000 !important; font-weight: 550; font-style: italic; }   /* the quote source: same as the section titles (2026-12-08) */
+  html:not([data-theme="light"]):not(#x) .about-intro b, html:not([data-theme="light"]):not(#x) .about-quote cite, html:not([data-theme="light"]):not(#x) .about-quote cite * { color: #e2e2e2 !important; font-weight: 550; font-style: italic; }   /* dark mode: titles and quote source in the text color, italic at 550, like light mode (2026-12-08) */
+  html:not(#x) .about-quote cite { display: block; margin-top: .3em; }   /* the quote source on its own line, a little space under the quote (2026-12-08) */
+  html:not(#x) .about-intro b { display: block; margin-bottom: .3em; }
+  @media (min-width: 641px) { html:not(#x) .about-intro b { margin-bottom: .12em; } }   /* desktop: "Resume" and "How I Work" sit closer to what follows (2026-12-14) */   /* section titles on their own line with a small gap under them, the same as the quote-source gap (2026-12-08) */
+  html:not(#x) .about-intro b + br { display: none; }
+</style>
+<style id="pool-ball-outline">  /* light mode: the white cue ball after "playing pool" gets the loader's outline (a gently uneven ring, 70-100% of the pill border's
+     on-screen width, drawn by the script below) so it doesn't vanish on white (2026-12-08) */
+  .pool-ball { overflow: visible; }
+  .pool-ball .pb-line { display: none; fill: var(--gray); }
+  html[data-theme="light"] .pool-ball .pb-line { display: inline; }
+</style>
+<style id="pool-light">  /* light mode: the secret 8-ball table on white (the canvas colors switch in assets/pool.js) (2026-12-08) */
+  html[data-theme="light"] .pool { background: #fff; }
+  html[data-theme="light"] .ps-balls i { box-shadow: 0 0 0 1.5px #fff; }
+  html[data-theme="light"] .pool-x:hover, html[data-theme="light"] .pool-x:focus-visible { color: #8a8a8a; }
+  html[data-theme="light"] .pool-end p { color: #000; }
+  html[data-theme="light"] .pool-end button { background: #fff; }
+  html[data-theme="light"] .pool-end button:hover, html[data-theme="light"] .pool-end button:focus-visible { border-color: #8a8a8a; color: #8a8a8a; }
+  html[data-theme="light"] .pool-spin::before { border-left-color: #c8c8c8; }
+  @media (max-width: 900px) { html[data-theme="light"] .pool-spin::before { background: repeating-linear-gradient(#c8c8c8 0 3px, transparent 3px 6px); } }
+</style>
+<style id="about-lines">  /* desktop: "…whether I’m playing" / "pool, designing, or hammock-ing" (2026-12-14). "playing" is its own copy of the link */
+
+  @media (min-width: 641px) { .mbr { display: none; } }   /* phone-only line breaks */
+</style>
+<style id="about-lines-2">  /* tablets and desktop: the About text keeps its line breaks at every width (2026-12-14); phones wrap naturally */
+  @media (min-width: 641px) { html:not(#x) #how-i-work { white-space: nowrap !important; text-wrap: nowrap !important; } }
+  /* desktop intro (2026-12-14): set breaks after "things," and "going down rabbit"; from "holes," on it wraps naturally (the hammer was removed) */
+  /* 2026-12-15: desktop intro keeps the lines it has at 1440 at every width (set breaks, .dbr) and grows or shrinks instead of rewrapping, like the homepage headline */
+  @media (min-width: 641px) { html:not(#x) #intro { white-space: nowrap !important; text-wrap: nowrap !important; } }
+  @media (max-width: 640px) { .abr, .dbr { display: none; } }
+</style>
+<style id="about-hammer">   /* pictures in the About text (2026-12-14; the hammer after "things" was removed), held the way the homepage quote holds its objects:
+     sized in the stretched text, then un-stretched so it isn't squashed; bottom on the baseline */
+  .about-intro { --k: 1.25; }
+  /* a sailboat right after "following" (2026-12-14), held the same way */
+  .ab-boat { --h: .9; display: inline-block; vertical-align: baseline; height: calc(var(--h) * 1em * var(--k)); aspect-ratio: 438 / 592;
+             margin: calc(.6em - var(--h) * 1em * var(--k)) .1em 0 .2em; background: url(face-loader/sailboat.webp) center / contain no-repeat;
+             transform-origin: 50% 100%; translate: 0 .05em; scale: 1 calc(1 / var(--k)); }
+  @media (max-width: 640px) { .ab-boat { --h: .72; } }
+  /* a little hand-drawn water under the sailboat (desktop, 2026-12-16): two wavy lines that drift back and forth as the boat rocks */
+  .ab-sail { position: relative; }
+.ab-sail .ab-boat { position: relative; }   /* nudged to the middle of the water by the script */
+  .ab-water { position: absolute; left: 0; top: 0; width: 0; height: 0;   /* placed and drawn by intro-to-see-js: it spans the gap from "ideas" to "to" */   /* centred under the hull, just at the waterline */ overflow: visible; pointer-events: none;
+              transform-origin: 50% 0; scale: 1 calc(1 / var(--k, 1.25)); fill: none; stroke: currentColor; stroke-width: 2.2; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+  .ab-water path { animation: ab-wave 5.5s ease-in-out infinite; vector-effect: non-scaling-stroke; }   /* one hand-drawn scalloped line, from Figma 1102:859 (2026-12-16) */
+  @keyframes ab-wave { 0%, 100% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
+  @media (prefers-reduced-motion: reduce) { .ab-water path { animation: none; } }
+  /* a rabbit right after "holes" (2026-12-16, cut from Dustin's photo), held like the sailboat; desktop only */
+  .ab-rabbit { --h: 1.08;   /* a touch taller than the sailboat: the faint whiskers make it read smaller */ display: inline-block; vertical-align: baseline; height: calc(var(--h) * 1em * var(--k)); aspect-ratio: 460 / 640;
+               margin: calc(.6em - var(--h) * 1em * var(--k)) .02em 0 .18em; background: url(face-loader/rabbit.webp?v=2) center / contain no-repeat;
+               transform-origin: 50% 100%; translate: 0 .05em; scale: 1 calc(1 / var(--k)); filter: brightness(.86); }
+  @media (max-width: 640px) { .ab-rabbit { display: none; } }
+  html[data-theme="light"] .ab-rabbit { filter: none; }
+  /* a magnifying glass after "How I Work" (2026-12-14; brass rim, wood handle, see-through lens, cut from Dustin's reference photo): it scans back and forth along the line, pausing at each end, like it's reading something closely */
+  .ab-glass { --h: .9; display: inline-block; vertical-align: baseline; height: calc(var(--h) * 1em * var(--k)); aspect-ratio: 520 / 509;   /* the tilt (handle about 45° off upright, lens tipped up, lens on the right, handle down-left) is in the image itself */
+              margin: calc(.6em - var(--h) * 1em * var(--k)) 0 0 .42em; background: url(face-loader/magnifier.webp) center / 100% 100% no-repeat;
+              transform-origin: 50% 100%; translate: 0 .06em; scale: 1 calc(1 / var(--k)); filter: brightness(1.06); animation: ab-look 3.4s infinite; }
+  @keyframes ab-look { 0%, 8% { transform: translate(-14%, 0) rotate(-2deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+                       46%, 54% { transform: translate(14%, -3%) rotate(2deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+                       92%, 100% { transform: translate(-14%, 0) rotate(-2deg); } }   /* scans across, pauses to look, scans back */
+  @media (max-width: 640px) { .ab-glass { --h: .84; } }
+  @media (prefers-reduced-motion: reduce) { .ab-glass { animation: none; } }
+  @media (min-width: 641px) { .nw-d { white-space: nowrap; } }
+  /* light mode (2026-12-14): the dimming is for black, so it comes off on white (no shadows); the hammock stand goes back to its real dark green */
+  html[data-theme="light"] :is(.ab-boat, .ab-hammock) { filter: none; }
+  html[data-theme="light"] .ab-glass { filter: brightness(1.06); background-image: url(face-loader/magnifier-light.webp); }   /* a lighter wood handle on white */
+  html[data-theme="light"] .ab-hammock { background-image: url(face-loader/hammock-frame-light.webp); }
+  html[data-theme="light"] .ab-hammock::after { background-image: url(face-loader/hammock-front-light.webp); }
+  html[data-theme="light"] .ab-boat { background-image: url(face-loader/sailboat-light.webp); }   /* sails a touch darker, less glare on white */
+  /* a hammock right after "hammocking" (2026-12-14), from Dustin's own photo. Three layers: the stand behind, the hammock (with me in it),
+     and the stand's front leg, which crosses in front of the fabric. The hammock sways gently side to side like a pendulum:
+     about 7° each way, turning on the line through its two hang points (so the ends stay on the stand and the body swings across, not end to end), fastest through
+     the middle and easing to a stop at each side (a sine wave), the way gravity swings it; one swing over and back is 2 s, the period of a 1 m pendulum (2026-12-14) */
+  .ab-hammock { --h: 1.05; position: relative; display: inline-block; vertical-align: baseline; height: calc(var(--h) * 1em * var(--k)); width: calc(var(--h) * var(--k) * 1.52em);
+                margin: calc(.6em - var(--h) * 1em * var(--k)) .06em 0 .16em; transform-origin: 50% 100%; translate: 0 var(--drop, .36em); scale: 1 calc(1 / var(--k));
+                filter: brightness(.86); background: url(face-loader/hammock-frame.webp) center / 100% 100% no-repeat; }   /* bigger, and it hangs down into the line below */
+  .ab-hammock::before, .ab-hammock::after { content: ''; position: absolute; inset: 0; background: center / 100% 100% no-repeat; }
+  .ab-hammock::before { background-image: url(face-loader/hammock-swing.webp); transform-origin: 4.04% 27.19%; animation: ab-swing 2s linear infinite; }   /* pendulum period 2π√(L/g): you hang about 1 m below the hang points, so ≈ 2.0 s */
+  .ab-hammock::after { background-image: url(face-loader/hammock-front.webp); }
+  @keyframes ab-swing { 0.00% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 0.00deg); } 4.17% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 1.81deg); } 8.33% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 3.50deg); } 12.50% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 4.95deg); } 16.67% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 6.06deg); } 20.83% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 6.76deg); } 25.00% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 7.00deg); } 29.17% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 6.76deg); } 33.33% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 6.06deg); } 37.50% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 4.95deg); } 41.67% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 3.50deg); } 45.83% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 1.81deg); } 50.00% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, 0.00deg); } 54.17% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -1.81deg); } 58.33% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -3.50deg); } 62.50% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -4.95deg); } 66.67% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -6.06deg); } 70.83% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -6.76deg); } 75.00% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -7.00deg); } 79.17% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -6.76deg); } 83.33% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -6.06deg); } 87.50% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -4.95deg); } 91.67% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -3.50deg); } 95.83% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -1.81deg); } 100.00% { transform: perspective(6em) rotate3d(.9899, -.1415, 0, -0.00deg); } }
+  @media (max-width: 640px) { .ab-hammock { --h: .95; --drop: .3em; } }
+  @media (min-width: 641px) { .ab-hammock { --h: .82; --drop: .2em; } }   /* desktop: a little smaller and higher (was .92 and .36em down) (2026-12-14) */   /* desktop: a little smaller (was 1.05) (2026-12-14) */
+  @media (prefers-reduced-motion: reduce) { .ab-hammock::before { animation: none; } }
+  .ab-boat { filter: brightness(.86); }
+  /* subtle motion (2026-12-14): the boat rocks gently on the water.
+     The animation uses transform, which is applied inside the un-stretch, so the 1.25 text stretch can't shear it */
+  .ab-boat { transform-origin: 50% 92%; animation: ab-rock 5.5s ease-in-out infinite; }
+  @keyframes ab-rock { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(3deg) translateY(-3%); } }
+  @media (prefers-reduced-motion: reduce) { .ab-boat { animation: none; } }   /* a touch dimmer, to sit with the gray text (2026-12-14) */   /* phones: smaller, so its head stays clear of the line above */
+</style>
+<style id="about-bars">   /* a gray bar between sections, like the case study pages (2026-12-14). The text is stretched 1.25x,
+     so the bar is drawn 1.2px tall to come out 1.5px; the same space above and below it */
+  html:not(#x) .about-intro p + p { --gap: calc(43.31em / 83); margin-top: var(--gap); }
+  @media (max-width: 640px) { html:not(#x) .about-intro p + p { --gap: calc(64.97em / 83); } }
+  html:not(#x) .about-intro p + p::before { content: ''; display: block; height: 1.2px; border-radius: 99px; background: var(--bar); margin-bottom: var(--gap); }
+  html:is([data-theme="blue"], [data-theme="yellow"]):not(#x) .about-intro p + p::before { background: var(--zbar); }
+  @media (min-width: 641px) { html:not(#x) .about-intro p + p { margin-top: var(--gt, var(--gap)); } html:not(#x) .about-intro p + p::before { margin-bottom: var(--gb, var(--gap)); } }
+</style>
+<style id="about-dash">   /* phones: a spaced en dash after "they go" (desktop keeps the em dash) (2026-12-14) */
+  .dash-m { display: none; }
+  @media (max-width: 640px) { .dash-d { display: none; } .dash-m { display: inline; } }
+</style>
+<style id="same-width">  /* 2026-12-16: desktop: everything below the headline wraps inside the headline's width (85%), at its size */
+  @media (min-width: 641px) {
+    html:not(#x) .about-intro { max-width: var(--hw, 85%); box-sizing: border-box; padding-right: 0; }
+    html:not(#x) .hp-quote { max-width: none; }
+    html:not(#x) .about-intro { max-width: none; } html:not(#x) .about-intro p:not(#intro) { max-width: var(--hw, 85%); }   /* the intro runs margin to margin too (2026-12-16); How I Work and Resume keep 85% */   /* the quote runs margin to margin (2026-12-16: a fuller shape) */
+    html:not(#x) .hp-quote .ql { display: inline; white-space: normal; }
+    html:not(#x) .hp-quote .ql-tight { letter-spacing: inherit; }
+    html:not(#x) .hp-quote .q-ideas { white-space: normal; }
+  }
+  .hp-quote .q-dbr { display: none; }
+  .hp-quote .q-d { display: none; }   /* desktop says "craft, creativity" (craft fits on the line above); phones keep "creativity, craft" */
+  @media (min-width: 641px) { html:not(#x) .hp-quote .q-d { display: inline; } html:not(#x) .hp-quote .q-m { display: none; } }
+  @media (min-width: 641px) {
+    html:not(#x) .hp-quote .q-dbr { display: inline; }   /* desktop: "…[about Dustin]" ends the first line, which runs past the 85% width (the user's call, 2026-12-16) */
+    html:not(#x) .hp-quote .q-first, html:not(#x) .hp-quote .q-first .ql { white-space: nowrap; }   /* "ideas" can join the line after "original" (no short line there) */
+    html:not(#x) #intro, html:not(#x) #how-i-work { white-space: normal !important; text-wrap: wrap !important; }
+    html:not(#x) .about-intro .dbr, html:not(#x) .about-intro .abr { display: none; }
+  }
+</style>
+<style id="hands-phone">  /* 2026-12-16: phones: both hands come after "hands" (none before "extra"); desktop keeps one on each side */
+  html:not(#x) .hero h1 .hl-hand-m2 { display: none; }
+  @media (max-width: 640px) {
+    html:not(#x) .hero h1 .hl-hand-l { display: none; }
+    html:not(#x) .hero h1 .hl-hand-m2 { display: inline-block; margin-left: .02em; }
+  }
+</style>
+<style id="q-close">  /* desktop (2026-12-16): the closing quote moved right, clear of the comma after "fresh," above it */
+  @media (min-width: 641px) { .q-close { position: relative; left: .27em; } }   /* .24em is where they stop touching; a hair more for a gap */
+</style>
+<style id="phone-smaller">  /* test: phones, all the text 12% smaller; the quote and intro narrowed by the same amount so their lines break in the same places */
+@media (max-width: 640px) {
+  html:not(#x) #intro { max-width: none; }   /* 2026-12-16: margin to margin for now (was 88%) */
+  html:not(#x) #intro .mbr { display: none; }   /* 2026-12-16: no set breaks for now; it wraps naturally */
+  html:not(#x) #intro .ord-m:has(> .ab-boat) { display: none; }   /* 2026-12-16: phones, the sailboat sits after "ideas" on its water, like desktop */
+  html:not(#x) #intro .ab-sail { display: inline; }
+  html:not(#x) .hp-quote, html:not(#x) .hp-quote blockquote { max-width: none; }   /* the quote runs margin to margin and wraps naturally (2026-12-16; was 88%) */
+}
+</style>
+<style id="cs-slider">  /* version: one case study at a time, the name and a description on the left, its hero shot on the right; Back and Next */
+  .hs-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+  .hs-top .hp-head { margin-bottom: 0; }
+  .hs-stage { margin-top: .543em; }   /* 2026-12-16: under "Projects", letters to letters about 72px at 1440 (was .8em, 96px) */
+  .hs-slides { display: flex; flex-direction: column; }
+  .hs-sep-rule { margin: .8em 0; }   /* a gray bar between the case studies, spaced like the one under Case Studies */
+  .hs-rule { height: 1.5px; border-radius: 99px; background: var(--bar); margin-top: .45em; }
+  .hs-head-rule { margin-top: 0; } .hs-head-rule + .hs-top { margin-top: 1.2em; }   /* desktop (2026-12-16): the bar above the Projects title, the title a little below it */
+  .hs-slide { display: grid; grid-template-columns: 2fr 3fr; gap: 3%; align-items: start; color: inherit; text-decoration: none; }
+  .hs-co { display: block; font-size: 21.6px; font-weight: 440; line-height: 1.04; letter-spacing: -0.03em; color: #b8b8b8; margin: 32px 0 0; }   /* under the sentence, above View Project (2026-12-16); the company, styled like the Company value on the case study pages (2026-12-16; was 21px, 525, #e2e2e2) */
+  @media (max-width: 640px) { .hs-co { font-size: min(20.9px, 5.199vw); } }
+  .hs-title { display: block; padding-top: .2em; color: var(--gray); transition: color .2s; }
+  html:not(#x) .hs-title .hp-t { transform-origin: left top; }   /* stretched down from its top; the script adds the room below */
+  .hs-desc { display: block; margin-top: .55em; font-size: calc(30 * var(--u)); font-weight: 450; line-height: 1.15; letter-spacing: -0.02em; color: #999; max-width: 15em; }
+  /* View Project: the secondary outlined button (like View Full Case Study), under the sentence on desktop, under the picture on phones; the whole case study is the link */
+  .hs-view { display: flex; width: fit-content; align-items: center; justify-content: center; margin-top: 44px;   /* a little more space than above the company (2026-12-16; was 32px, matching) */
+             padding: calc(12 * var(--u)) calc(24 * var(--u));
+             border: calc(2 * var(--u)) solid #282828; border-radius: 500px; font-size: calc(21 * var(--u)); font-weight: 525; line-height: .8; letter-spacing: -0.04em;
+             color: #e2e2e2; white-space: nowrap; text-decoration: none; transition: border-color .2s; }
+  .hs-view:is(:hover, :focus-visible) { border-color: #e2e2e2; }   /* only View Project is the link (2026-12-16) */
+  html[data-theme="light"] .hs-view { border-color: #d7d7d7; color: inherit; }
+  .hs-img { display: block; aspect-ratio: 842 / 601; }   /* the case study's own moving hero, at the laptop's shape with its keyboard base */
+  .hs-img-car { aspect-ratio: 792 / 316; align-self: center; }   /* VinFast: only as tall as the car, so no empty space under it */
+  .hs-img iframe { display: block; width: 100%; height: 100%; border: 0; pointer-events: none; background: #000; }   /* clicks go to the case study link */
+  .hs-img-tall { -webkit-mask-image: linear-gradient(to bottom, #000 87%, transparent 100%); mask-image: linear-gradient(to bottom, #000 87%, transparent 100%); }
+  .hs-img-tall img { object-fit: cover !important; object-position: 50% 0 !important; }   /* VaxCare: as wide as the laptops, cut off at the same height, the stand fading into the black */
+  .hs-img img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 50%; }
+  @media (max-width: 640px) {
+    .hs-slide { grid-template-columns: 1fr; gap: 0; }
+    .hs-title { padding-top: 0; }
+    .hs-slide { display: flex; flex-direction: column; align-items: stretch; } .hs-text { display: contents; }
+    .hs-title { order: 1; } .hs-co { order: 2; margin: 24px 0 0; } .hs-img { order: 3; } .hs-view { order: 4; width: auto; margin-top: 24px; height: 49px; padding: 0 24px; border-width: 2px; font-size: 21px; font-weight: 440; }   /* phones: company under the sentence, then the picture, then a full-width View Project */
+    .hs-slides .hs-sep-rule { order: 0; margin: 1.2em 0; }   /* (the phone order rule for the top bar would send these to the end) */   /* phones: the company sits under the sentence, above the picture */
+    .hs-desc { font-size: 18px; margin-top: .4em; max-width: none; }
+    .hs-img { margin-top: 24px; }
+    .hp-block { display: flex; flex-direction: column; }
+    .hs-top { display: contents; }
+    .hs-head-rule { order: 0; margin-top: 0; } .hs-top .hp-head { order: 1; margin-top: .9em; } .hs-stage { order: 3; margin-top: .746em; }   /* 2026-12-16: the bar above the Projects title, the title a little below it; under it about 30px, letters to letters (was 1.2em, 48px) */   /* 2026-12-16: the bar to the first project the same as between projects (about 47px); "Case Studies" to its bar about 24px (was .75em, 31px) */   /* phones: bar to the first project's sentence = "Case Studies" to its bar, about 31px (2026-12-16) */   /* phones: more room under "Case Studies" (2026-12-16; was .45em and 1.1em) */
+  }
+</style>
+<style id="nav-30min">  /* 2026-12-16: phones (wherever Book a Call drops to the second row) say "Book 30-min Call"; "Case Studies" is "Projects" everywhere */
+  html.call-row .header .head-call { padding-inline: 20px; }   /* a little wider (was 16px each side) */
 </style>
 </head>
 <body>
@@ -1770,7 +2053,6 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
       <a href="https://calendar.app.google/cKvn5dU89dtnzZq68" target="_blank" rel="noopener" class="pill"><span class="trim">Book a Call</span></a>
     </div>
     <nav class="group group-right" aria-label="Main">
-      <a href="about.html" class="nav-text trim">About</a>
       <a href="https://www.linkedin.com/in/dustindle" target="_blank" rel="noopener" class="icon icon-box icon-li" aria-label="LinkedIn"><svg class="box-ln" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="5"/></svg><span class="trim">in</span></a>
       <a href="https://www.are.na/dustin-le/index?profileId=dustin-le&amp;channelId=index" target="_blank" rel="noopener" class="icon icon-arena" aria-label="Are.na"><img src="assets/cs/arena.svg" width="42.1915" height="24" alt=""></a>
       <a href="mailto:dustindle@gmail.com" class="icon icon-mail" aria-label="Copy email address"><svg viewBox="0 0 30 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="1" width="28" height="20" rx="3"/><path d="M2.5 3 15 12.5 27.5 3"/></svg></a>
@@ -1778,9 +2060,9 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     </nav>
   </div>
   <i class="head-break" aria-hidden="true"></i>
-  <a href="https://calendar.app.google/cKvn5dU89dtnzZq68" target="_blank" rel="noopener" class="pill head-call"><span class="trim">Book a Call</span></a>
-  <button class="nav-text toggle" id="cs-toggle" aria-expanded="false" aria-controls="cs-dropdown" aria-label="Case studies">
-    <span class="label-open trim" aria-hidden="true">Case Studies</span>
+  <a href="https://calendar.app.google/cKvn5dU89dtnzZq68" target="_blank" rel="noopener" class="pill head-call"><span class="trim">Book 30-min Call</span></a>
+  <button class="nav-text toggle" id="cs-toggle" aria-expanded="false" aria-controls="cs-dropdown" aria-label="Projects">
+    <span class="label-open trim" aria-hidden="true">Projects</span>
     <span class="toggle-end" aria-hidden="true">
       <span class="morph"><i></i><i></i></span>
     </span>
@@ -1792,22 +2074,47 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   <!-- Previous headline, saved in case it comes back:
   <h1 class="trim">I help teams build apps people actually use by figuring out what their users need. Oh, and I&nbsp;make things pretty too.</h1>
   -->
-  <h1 class="trim"><span class="hl-first"><span class="nowrap-obj"><span class="gif-slot-s"></span>I’m<img class="hl-obj hl-gif" src="face-loader/head-forest-wide-open.png" alt="" aria-hidden="true"> a</span> <span class="nowrap-obj">senior<span class="gif-slot"></span></span><br class="hl-pbr"> <span class="nowrap-obj">product</span> <span class="nowrap-obj">designer<span class="gif-slot-d"></span></span></span><br class="hl-pbr"> for <span class="nowrap-obj"><span class="brick-at brick-d" aria-hidden="true"><span class="brick-box"></span></span><span class="brick-at brick-m" aria-hidden="true"><span class="brick-box"></span></span>freelancers,</span> <span class="w-d">teams,</span><span class="w-m">agencies,</span> and <span class="nowrap-obj over-brick"><span class="w-d">agencies</span><span class="w-m">teams</span></span> who need <span class="nowrap-obj"><img class="hl-obj hl-hand hl-hand-l" src="face-loader/hand.png" alt="" aria-hidden="true">extra</span> hands<img class="hl-obj hl-hand" src="face-loader/hand.png" alt="" aria-hidden="true"><span class="after-hand"> from <span class="nowrap-obj">research<img class="hl-obj hl-sticky" src="face-loader/note-stack2.png" alt="" aria-hidden="true"></span> to&nbsp;<span class="nowrap-obj">launch<img class="hl-obj hl-laptop" src="face-loader/laptop4-cursor.png" alt="" aria-hidden="true"></span></span></h1>
+  <h1 class="trim"><span class="hl-first"><span class="nowrap-obj"><span class="gif-slot-s"></span>I’m<img class="hl-obj hl-gif" src="face-loader/head-forest-wide-open.png" alt="" aria-hidden="true"> a</span> <span class="nowrap-obj">senior<span class="gif-slot"></span></span><br class="hl-pbr"> <span class="nowrap-obj">product</span> <span class="nowrap-obj">designer<span class="gif-slot-d"></span></span></span> for<br class="hl-pbr"> <span class="nowrap-obj"><span class="brick-at brick-d" aria-hidden="true"><span class="brick-box"></span></span><span class="brick-at brick-m" aria-hidden="true"><span class="brick-box"></span></span>agencies</span> who need <span class="nowrap-obj"><img class="hl-obj hl-hand hl-hand-l" src="face-loader/hand.png" alt="" aria-hidden="true">extra</span> <span class="nowrap-obj">hands<img class="hl-obj hl-hand" src="face-loader/hand.png" alt="" aria-hidden="true"><img class="hl-obj hl-hand hl-hand-m2" src="face-loader/hand.png" alt="" aria-hidden="true"></span><span class="after-hand"> for big <span class="nowrap-obj">projects—</span>from <span class="nowrap-obj">research<img class="hl-obj hl-sticky" src="face-loader/note-stack2.png" alt="" aria-hidden="true"></span> to<span class="ws-d">&nbsp;</span><span class="ws-m"> </span>product <span class="nowrap-obj">launch<img class="hl-obj hl-laptop" src="face-loader/laptop4-cursor.png" alt="" aria-hidden="true"></span></span></h1>
 </main>
 
 <section class="home-projects" aria-labelledby="hp-head">   <!-- test (2026-12-14): the projects right under the headline -->
   <div class="hp-block">
-  <h2 class="hp-head" id="hp-head"><span class="hp-t">Projects</span></h2>
-  <ul class="hp-list">
-    <li><a href="nike-ai-sales-tool.html"><img class="hp-logo" src="assets/cs/nike.svg" alt=""><span class="hp-t">Nike Sales AI</span></a></li>
-    <li><a href="nike-product-alerts.html"><img class="hp-logo" src="assets/cs/nike.svg" alt=""><span class="hp-t">Nike B2B Alerts</span></a></li>
-    <li><a href="vaxcare.html"><img class="hp-logo" src="assets/cs/vaxcare.svg" alt=""><span class="hp-t">Clinic Inventory</span></a></li>
-    <li><a href="autonomous-car.html"><img class="hp-logo" src="assets/cs/vinfast-v.png" alt=""><span class="hp-t">Self-Driving Car</span></a></li>
-  </ul>
+  <div class="hs-rule hs-head-rule" aria-hidden="true"></div>   <!-- 2026-12-16: the bar above the Projects title -->
+  <div class="hs-top">
+    <h2 class="hp-head" id="hp-head"><span class="hp-t">Projects</span></h2>
+  </div>
+  <ul class="hp-list" hidden></ul>   <!-- kept empty: the sizing script keys off it -->
+  <div class="hs-stage">
+  <div class="hs-slides">
+    <div class="hs-slide is-on">
+      <span class="hs-text"><span class="hs-title"><span class="hp-t">AI sales tools for reps to grow Nike’s B2B <span class="ws-d">sales</span><span class="ws-m">business</span>.</span></span><span class="hs-co">Nike</span><a class="hs-view" href="nike-ai-sales-tool.html">View Project</a></span>
+      <span class="hs-img"><iframe src="hero-nike-ai-sales-tool.html" title="Storybuilder, an AI tool for Nike’s sales teams, on a laptop" loading="lazy" tabindex="-1" scrolling="no"></iframe></span>
+    </div>
+    <div class="hs-rule hs-sep-rule" aria-hidden="true"></div>
+    <div class="hs-slide">
+      <span class="hs-text"><span class="hs-title"><span class="hp-t">Making Nike B2B product alerts easy to manage.</span></span><span class="hs-co">Nike</span><a class="hs-view" href="nike-product-alerts.html">View Project</a></span>
+      <span class="hs-img"><iframe src="hero-nike-product-alerts.html" title="The Nike B2B product alerts page on a laptop" loading="lazy" tabindex="-1" scrolling="no"></iframe></span>
+    </div>
+    <div class="hs-rule hs-sep-rule" aria-hidden="true"></div>
+    <div class="hs-slide">
+      <span class="hs-text"><span class="hs-title"><span class="hp-t"><span class="ws-d">Simplifying vaccine inventory at 5k+ clinics</span><span class="ws-m">Making inventory easier across 5000+ clinics</span>.</span></span><span class="hs-co">VaxCare</span><a class="hs-view" href="vaxcare.html">View Project</a></span>
+      <span class="hs-img"><iframe src="hero-vaxcare.html" title="The VaxCare inventory screen on its stand" loading="lazy" tabindex="-1" scrolling="no"></iframe></span>
+    </div>
+    <div class="hs-rule hs-sep-rule" aria-hidden="true"></div>
+    <div class="hs-slide">
+      <span class="hs-text"><span class="hs-title"><span class="hp-t">Designing a self-driving experience for VinFast.</span></span><span class="hs-co">VinFast</span><a class="hs-view" href="autonomous-car.html">View Project</a></span>
+      <span class="hs-img hs-img-car"><iframe src="hero-autonomous-car.html" title="The VinFast VF 8" loading="lazy" tabindex="-1" scrolling="no"></iframe></span>
+    </div>
+  </div>
+  </div>
   </div>
   <figure class="hp-quote">   <!-- the testimonial from the About page -->
-    <blockquote><p><span class="ql"><span class="hang">“</span>What stands out [about</span> <span class="ql">Dustin] is his combination</span> <span class="ql"><span class="q-nb"><span class="q-knife q-knife-c q-mt" aria-hidden="true"></span>of</span> creativity, craft, and</span> <span class="ql">curiosity. He pushes the</span> <span class="ql">work beyond the obvious</span> <span class="ql">&amp; brings fresh, <span class="q-nb"><span class="q-snow q-snow-2" aria-hidden="true"><i><b class="sp1"></b><b class="sp2"></b><b class="sp3"></b></i></span>original<span class="q-snow" aria-hidden="true"><i><b class="sp1"></b><b class="sp2"></b><b class="sp3"></b></i></span></span></span> <span class="ql"><span class="nowrap-obj q-nb">ideas<span class="q-cloud" aria-hidden="true"><i class="qc1"></i><i class="qc2"></i><i class="qc3"></i></span> to the</span> table.”</span><span class="q-cloud q-cloud-m" aria-hidden="true"><i class="qc1"></i><i class="qc2"></i><i class="qc3"></i></span> <cite>Design Leader<span class="q-nike" role="img" aria-label="Nike"></span></cite></p></blockquote>
+    <blockquote><p><span class="q-first"><span class="ql"><span class="hang">“</span>What stands out [about</span> <span class="ql">Dustin]<br class="q-dbr"> is his combination</span></span> <span class="ql"><span class="q-nb"><span class="q-knife q-knife-c q-mt" aria-hidden="true"></span>of</span> <span class="q-d">craft, creativity,</span><span class="q-m">creativity, craft,</span> and</span> <span class="ql">curiosity. He pushes the</span> <span class="ql">work beyond the obvious</span> <span class="ql">&amp; brings fresh, <span class="q-nb"><span class="q-snow q-snow-2" aria-hidden="true"><i><b class="sp1"></b><b class="sp2"></b><b class="sp3"></b></i></span>original<span class="q-snow" aria-hidden="true"><i><b class="sp1"></b><b class="sp2"></b><b class="sp3"></b></i></span></span></span> <span class="ql"><span class="nowrap-obj q-nb q-ideas"><span class="nowrap-obj">ideas<span class="q-cloud" aria-hidden="true"><i class="qc1"></i><i class="qc2"></i><i class="qc3"></i></span></span> to the</span> table.<span class="q-close">”</span></span><span class="q-cloud q-cloud-m" aria-hidden="true"><i class="qc1"></i><i class="qc2"></i><i class="qc3"></i></span> <cite>Design Leader<span class="q-nike" role="img" aria-label="Nike"></span></cite></p></blockquote>
   </figure>
+  <div class="about-intro home-about" id="about">
+    <p class="trim" id="intro">I love breaking things, <br class="abr">going down <span class="ord-d">all the </span>rabbit <br class="abr">holes, and <span style="white-space:nowrap">following<span class="ord-m"><span class="ab-boat" aria-hidden="true"></span></span></span> <br class="dbr"><span style="white-space:nowrap">ideas<span class="ord-d ab-sail"><span class="ab-boat" aria-hidden="true"></span><svg class="ab-water" aria-hidden="true"><path/></svg></span></span> to see where <br class="dbr">they go<span class="dash-d">—</span><span class="dash-m"> – </span>whether I’m <br class="dbr"><span class="ord-d">making, <span style="white-space:nowrap">hammocking<span class="ab-hammock" aria-hidden="true"></span></span>, or </span><span class="ord-m">designing stuff, </span><button type="button" class="pool-link" aria-label="playing pool"><span class="pl-word">playing </span>pool<svg class="pool-ball" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#fff"/><path class="pb-line" fill-rule="evenodd"/><ellipse cx="16.9" cy="7.6" rx="1.5" ry="2" transform="rotate(-30 16.9 7.6)" fill="#d42a2a"/></svg></button><span class="ord-m">, or <br><span style="white-space:nowrap">hammocking<span class="ab-hammock" aria-hidden="true"></span></span></span></p>
+    <p class="trim about-career" id="resume"><b>Resume <span style="white-space:nowrap">(2016–Now)</span></b><br><a class="ext" href="http://nike.com" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Nike</a><br><a class="ext" href="https://particledesign.com" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Particle Design</a><br><a class="ext" href="https://www.vaxcare.com/" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>VaxCare</a><br><a class="ext" href="https://www.3rdstonedesign.com/" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>3rd Stone Design</a><br><a class="ext" href="https://www.branchcreative.com/" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Branch Creative</a><br><a class="ext" href="https://www.linkedin.com/company/pensar-development/posts/?feedView=all" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Pensar</a><br><a class="ext" href="https://alunacare.com/" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Aluna Care</a></p>
+  </div>
 </section>
 
 
@@ -1826,7 +2133,6 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     <li style="--i:4"><a href="autonomous-car.html"><span class="num trim">4</span><img class="logo" src="assets/cs/vinfast-v.png" width="60" height="60" alt=""><span class="title trim">Self-Driving Car</span></a></li>
   </ul>
   <nav class="drop-links" aria-label="More">
-    <a href="about.html" class="nav-text trim">About</a>
     <a href="mailto:dustindle@gmail.com" class="nav-text trim">Email</a>
     <a href="https://www.linkedin.com/in/dustindle" target="_blank" rel="noopener" class="nav-text trim">LinkedIn</a>
     <a href="https://www.are.na/dustin-le/index?profileId=dustin-le&amp;channelId=index" target="_blank" rel="noopener" class="nav-text trim">Are.na</a>
@@ -1836,11 +2142,10 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 <div class="nav-bar" aria-hidden="true"></div>
 <nav class="nav-sheet" id="nav-menu" aria-label="Menu" inert>
   <ul>
-    <li style="--i:0"><a href="about.html" class="has-mi"><span class="mi mi-arrow" aria-hidden="true"><svg viewBox="0 0 17 13.722" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 1.5l6 5.361-6 5.361M15.5 6.861h-14"/></svg></span><span class="trim">About</span></a></li>
-    <li style="--i:1"><a href="mailto:dustindle@gmail.com" class="has-mi"><span class="mi" aria-hidden="true"><svg viewBox="0 0 30 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="28" height="20" rx="3"/><path d="M2.5 3 15 12.5 27.5 3"/></svg></span><span class="trim">Email</span></a></li>
-    <li style="--i:2"><a href="https://www.linkedin.com/in/dustindle" target="_blank" rel="noopener" class="has-mi"><span class="mi" aria-hidden="true"><svg viewBox="0 0 30 30" fill="none"><rect x="1" y="1" width="28" height="28" rx="5" stroke="currentColor" stroke-width="2"/><text x="14.7" y="21.6" text-anchor="middle" font-size="20" font-weight="700" letter-spacing="-0.8" fill="currentColor">in</text></svg></span><span class="trim">LinkedIn</span></a></li>
-    <li style="--i:3"><a href="https://www.are.na/dustin-le/index?profileId=dustin-le&amp;channelId=index" target="_blank" rel="noopener" class="has-mi"><span class="mi" aria-hidden="true"><svg viewBox="0 0 42.1915 24"><path fill="currentColor" d="M30.2795 1.14011C30.5052 0.0858218 32.0099 0.0858218 32.2356 1.14011L33.3957 6.56296C33.5188 7.13773 34.1088 7.48322 34.6702 7.30905L40.217 5.58542C41.2556 5.26282 41.9898 6.59569 41.1623 7.30124L36.8528 10.976C36.3958 11.3657 36.3831 12.067 36.8254 12.4731L41.5891 16.8471C42.3749 17.5689 41.6354 18.8547 40.6164 18.5385L34.6702 16.6919C34.1089 16.5176 33.5189 16.8623 33.3957 17.437L32.2356 22.8608C32.0098 23.9148 30.5054 23.9147 30.2795 22.8608L29.1184 17.437C28.9952 16.8624 28.4053 16.5175 27.844 16.6919L21.9241 18.5307C21.6821 18.6059 21.4567 18.5887 21.2629 18.5122C21.0647 18.5958 20.8317 18.6163 20.5813 18.5385L14.636 16.6919C14.0747 16.5175 13.4848 16.8624 13.3616 17.437L12.2004 22.8608C11.9746 23.9147 10.4702 23.9148 10.2444 22.8608L9.08422 17.437C8.96104 16.8624 8.37108 16.5176 7.80981 16.6919L1.88891 18.5307C0.868647 18.8472 0.129471 17.558 0.918204 16.8374L5.11645 13.0024C5.53955 12.6158 5.55145 11.9532 5.14281 11.5512L0.54711 7.03073C-0.200106 6.29544 0.54395 5.05191 1.54516 5.36276L7.80981 7.30905C8.37114 7.4832 8.96121 7.13772 9.08422 6.56296L10.2444 1.14011C10.47 0.0858216 11.9748 0.0858216 12.2004 1.14011L13.3547 6.53366C13.48 7.11883 14.088 7.46441 14.6545 7.27194L20.1399 5.40671C20.3954 5.31987 20.6349 5.33491 20.8381 5.41843C21.0491 5.31138 21.3046 5.27711 21.5803 5.36276L27.844 7.30905C28.4054 7.48345 28.9953 7.13781 29.1184 6.56296L30.2795 1.14011ZM16.7825 10.9731C16.3409 11.3669 16.336 12.0563 16.7717 12.4565L21.2483 16.5669L25.1516 13.0024C25.5745 12.6157 25.5865 11.9531 25.178 11.5512L20.8782 7.32175L16.7825 10.9731Z"/></svg></span><span class="trim">Are.na</span></a></li>
-    <li style="--i:4"><div class="theme-toggle" role="group" aria-label="Site theme"><span class="tt-knob" aria-hidden="true"></span><span class="tt-on" aria-hidden="true"><span><span class="trim">Dark</span></span><span><span class="trim">Light</span></span><span><span class="trim">Blue</span></span></span><button type="button" data-theme-set="dark" aria-pressed="true"><span class="trim">Dark</span></button><button type="button" data-theme-set="light" aria-pressed="false"><span class="trim">Light</span></button><button type="button" data-theme-set="blue" aria-pressed="false"><span class="trim">Blue</span></button></div></li>
+    <li style="--i:0"><a href="mailto:dustindle@gmail.com" class="has-mi"><span class="mi" aria-hidden="true"><svg viewBox="0 0 30 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="28" height="20" rx="3"/><path d="M2.5 3 15 12.5 27.5 3"/></svg></span><span class="trim">Email</span></a></li>
+    <li style="--i:1"><a href="https://www.linkedin.com/in/dustindle" target="_blank" rel="noopener" class="has-mi"><span class="mi" aria-hidden="true"><svg viewBox="0 0 30 30" fill="none"><rect x="1" y="1" width="28" height="28" rx="5" stroke="currentColor" stroke-width="2"/><text x="14.7" y="21.6" text-anchor="middle" font-size="20" font-weight="700" letter-spacing="-0.8" fill="currentColor">in</text></svg></span><span class="trim">LinkedIn</span></a></li>
+    <li style="--i:2"><a href="https://www.are.na/dustin-le/index?profileId=dustin-le&amp;channelId=index" target="_blank" rel="noopener" class="has-mi"><span class="mi" aria-hidden="true"><svg viewBox="0 0 42.1915 24"><path fill="currentColor" d="M30.2795 1.14011C30.5052 0.0858218 32.0099 0.0858218 32.2356 1.14011L33.3957 6.56296C33.5188 7.13773 34.1088 7.48322 34.6702 7.30905L40.217 5.58542C41.2556 5.26282 41.9898 6.59569 41.1623 7.30124L36.8528 10.976C36.3958 11.3657 36.3831 12.067 36.8254 12.4731L41.5891 16.8471C42.3749 17.5689 41.6354 18.8547 40.6164 18.5385L34.6702 16.6919C34.1089 16.5176 33.5189 16.8623 33.3957 17.437L32.2356 22.8608C32.0098 23.9148 30.5054 23.9147 30.2795 22.8608L29.1184 17.437C28.9952 16.8624 28.4053 16.5175 27.844 16.6919L21.9241 18.5307C21.6821 18.6059 21.4567 18.5887 21.2629 18.5122C21.0647 18.5958 20.8317 18.6163 20.5813 18.5385L14.636 16.6919C14.0747 16.5175 13.4848 16.8624 13.3616 17.437L12.2004 22.8608C11.9746 23.9147 10.4702 23.9148 10.2444 22.8608L9.08422 17.437C8.96104 16.8624 8.37108 16.5176 7.80981 16.6919L1.88891 18.5307C0.868647 18.8472 0.129471 17.558 0.918204 16.8374L5.11645 13.0024C5.53955 12.6158 5.55145 11.9532 5.14281 11.5512L0.54711 7.03073C-0.200106 6.29544 0.54395 5.05191 1.54516 5.36276L7.80981 7.30905C8.37114 7.4832 8.96121 7.13772 9.08422 6.56296L10.2444 1.14011C10.47 0.0858216 11.9748 0.0858216 12.2004 1.14011L13.3547 6.53366C13.48 7.11883 14.088 7.46441 14.6545 7.27194L20.1399 5.40671C20.3954 5.31987 20.6349 5.33491 20.8381 5.41843C21.0491 5.31138 21.3046 5.27711 21.5803 5.36276L27.844 7.30905C28.4054 7.48345 28.9953 7.13781 29.1184 6.56296L30.2795 1.14011ZM16.7825 10.9731C16.3409 11.3669 16.336 12.0563 16.7717 12.4565L21.2483 16.5669L25.1516 13.0024C25.5745 12.6157 25.5865 11.9531 25.178 11.5512L20.8782 7.32175L16.7825 10.9731Z"/></svg></span><span class="trim">Are.na</span></a></li>
+    <li style="--i:3"><div class="theme-toggle" role="group" aria-label="Site theme"><span class="tt-knob" aria-hidden="true"></span><span class="tt-on" aria-hidden="true"><span><span class="trim">Dark</span></span><span><span class="trim">Light</span></span><span><span class="trim">Blue</span></span></span><button type="button" data-theme-set="dark" aria-pressed="true"><span class="trim">Dark</span></button><button type="button" data-theme-set="light" aria-pressed="false"><span class="trim">Light</span></button><button type="button" data-theme-set="blue" aria-pressed="false"><span class="trim">Blue</span></button></div></li>
   </ul>
 </nav>
 
@@ -2199,7 +2504,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   // and held until the window is actually in front so you don't miss it.
   (() => {
     const quote = matchMedia('(max-width: 640px)').matches ? '.hp-quote' : '.hp-quote .ql, .hp-quote cite';   // desktop: the quote comes in line by line, like the project rows (phones wrap freely, so it comes in whole)
-    const els = [...document.querySelectorAll('.header, .back, .cs-nav, .hero h1, .home-cs, .ov > *, .cs > .at:not(.ov), .hp-head, .hp-list > li, ' + quote + ', .home-foot')];   // the projects (one by one) and the quote float in as they come into view   // .home-cs: View Case Studies floats in with the headline (2026-12-09)
+    const els = [...document.querySelectorAll('.header, .back, .cs-nav, .hero h1, .home-cs, .ov > *, .cs > .at:not(.ov), .hp-head, .hp-list > li, .hs-rule, .hs-slide, ' + quote + ', .about-intro > *, .home-foot')];   // the projects (one by one) and the quote float in as they come into view   // .home-cs: View Case Studies floats in with the headline (2026-12-09)
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window) || !els.length) return;
     const hasLoader = !!document.getElementById('loader');
     els.forEach(el => el.classList.add('rise'));
@@ -2217,6 +2522,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 
     function start() {
       if (start.done) return; start.done = true;
+      document.querySelectorAll('.home-bar').forEach(b => { if (!els.includes(b)) { b.classList.add('rise'); els.push(b); } });   // the gray bars between sections (made by their own script, after this one) drop in too
       const visible = els.filter(el => { const r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; })
                          .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top
                                       || a.getBoundingClientRect().left - b.getBoundingClientRect().left);
@@ -2318,8 +2624,9 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   // nothing in the headline (my photo reaches above the letters) may tuck under the header: if it would, the page
   // grows taller and pushes the headline down, and you scroll to see the rest
   const makeRoom = () => {
-    const parts = [h, ...h.querySelectorAll('.hl-obj')].map(e => e.getBoundingClientRect().top + scrollY);
-    const deficit = head.getBoundingClientRect().bottom + TOP - Math.min(...parts);
+    const ty = e => parseFloat((getComputedStyle(e).translate || '').split(' ')[1]) || 0;   // leave out the drop-in while it plays (it made the photo look 60px higher, so the page grew at random; 2026-12-16)
+    const parts = [h, ...h.querySelectorAll('.hl-obj')].filter(e => e.getClientRects().length).map(e => e.getBoundingClientRect().top + scrollY - ty(h));   // hidden pictures (display: none) don't count
+    const deficit = head.getBoundingClientRect().bottom - ty(head) + TOP - Math.min(...parts);
     if (deficit > .5) hero.style.minHeight = Math.ceil(hero.offsetHeight + deficit) + 'px';
   };
   const fit = () => {
@@ -2327,6 +2634,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     h.style.removeProperty('scale'); h.style.removeProperty('line-height');
     h.style.removeProperty('transform-origin');
     const headBottom = head.offsetTop + head.offsetHeight;
+    if (innerWidth < 641) { h.style.removeProperty('right'); delete h.dataset.fullSize; if (h.style.getPropertyPriority('width') === 'important') h.style.removeProperty('width'); }
     if (innerWidth < 641) {   // phones: the size from the stylesheet, with the desktop's line spacing and stretch (drawn up from the bottom)
       h.style.removeProperty('font-size'); h.style.lineHeight = '.725'; h.style.transformOrigin = 'left bottom';
       h.style.setProperty('font-size', 'clamp(36px, 12vw, 83px)', 'important');   // phones: start at the case study title size
@@ -2353,12 +2661,25 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     // At 1440px the headline is 1368px wide at 122px, so the size follows the width; if a rounding hair changes a
     // line break, step down a touch until the lines match again.
     const RATIO = 1368 / 122, LINES = '4,3,4,4,3';   /* with "senior" the opener no longer fits one line, so the headline flows naturally (6 lines) */
-    let f = Math.floor(h.clientWidth / RATIO * 4) / 4;   /* no 122px cap (2026-12-15): it keeps growing on big monitors */
+    // 2026-12-16: the headline fills 85% of the width (feedback: too big). Same lines, just smaller: the box narrows to 85%
+    // and the size follows it. The projects and quote below keep the full-width size (data-full-size).
+    const SHARE = .85;
+    h.style.removeProperty('width'); h.style.removeProperty('right');
+    const full = h.clientWidth;
+    h.dataset.fullSize = Math.floor(full / RATIO * 4) / 4;
+    h.style.setProperty('right', 'auto', 'important'); h.style.setProperty('width', (full * SHARE) + 'px', 'important');
+    document.documentElement.style.setProperty('--hw', (full * SHARE) + 'px');   // the rest of the homepage wraps to this width too
+    let f = Math.floor(full * SHARE / RATIO * 4) / 4;   /* no 122px cap (2026-12-15): it keeps growing on big monitors */
     h.style.setProperty('font-size', f + 'px', 'important');
     for (let n = 0; n < 40 && lineKey() !== LINES; n++) { f -= .25; h.style.setProperty('font-size', f + 'px', 'important'); }
     h.style.scale = '1 ' + STRETCH; unstretchGif(STRETCH);
     makeRoom();
   };
+  // phones (2026-12-16): the extra height was measured once, before the photo and the final text size settled, and stuck, pushing the
+  // headline below the fold at random. Measure it again once things settle, and whenever the headline's size changes
+  window.heroRoom = () => { if (innerWidth >= 641) return; hero.style.removeProperty('min-height'); makeRoom(); };
+  addEventListener('load', () => { [300, 900, 1800, 3000].forEach(t => setTimeout(window.heroRoom, t)); });
+  if (window.ResizeObserver) { let ro; new ResizeObserver(() => { cancelAnimationFrame(ro); ro = requestAnimationFrame(window.heroRoom); }).observe(h); }
   let lastW = innerWidth; fit(); addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; requestAnimationFrame(fit); }); document.fonts && document.fonts.ready.then(fit);   // not on scroll-time (address bar) resizes
   // the pictures in the headline change the line breaks, so fit again once they've loaded (first visits load them after the first fit)
   h.querySelectorAll('img').forEach(i => { if (!i.complete) i.addEventListener('load', () => requestAnimationFrame(fit), { once: true }); });
@@ -3403,26 +3724,47 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
     var d = scrollY, x = el; while (x && x.nodeType === 1) { var tr = getComputedStyle(x).translate.split(' '); if (tr.length > 1) d -= parseFloat(tr[1]) || 0; x = x.parentElement; }   // take out the float-in animation's slide
     return [t + d, b + d];                                                                                          // (page coordinates)
   }
+  function heroEnd() {   // 2026-12-16: the hero ends at the Book a Call button under the headline (the bar is spaced from it)
+    var h = document.querySelector('.hero h1'), c = document.querySelector('.hero .hero-call'), e = tb(h)[1];
+    if (c && c.getClientRects().length) e = Math.max(e, c.getBoundingClientRect().bottom + scrollY);
+    return e;
+  }
   function place() {
     var s = document.querySelector('.home-projects'), h = document.querySelector('.hero h1'), head = document.querySelector('.hp-head'),
-        rows = document.querySelectorAll('.hp-list > li'), q = document.querySelector('.hp-quote'), qp = q && q.querySelector('p');
+        rows = document.querySelectorAll('.hp-list > li, .hs-slides'), q = document.querySelector('.hp-quote'), qp = q && q.querySelector('p');
     if (!s || !h || !head || !rows.length || !qp) return;
     var bars = s.querySelectorAll(':scope > .home-bar');
-    if (bars.length < 2) { for (var i = bars.length; i < 2; i++) { var d = document.createElement('div'); d.className = 'home-bar'; d.setAttribute('aria-hidden', 'true'); s.appendChild(d); } bars = s.querySelectorAll(':scope > .home-bar'); }
+    if (bars.length < 3) { for (var i = bars.length; i < 3; i++) { var d = document.createElement('div'); d.className = 'home-bar'; d.setAttribute('aria-hidden', 'true'); s.appendChild(d); } bars = s.querySelectorAll(':scope > .home-bar'); }
     q.style.paddingTop = ''; s.style.paddingTop = '';
     if (matchMedia('(min-width: 641px)').matches) {      // desktop: 120px above and below each bar at 1440, scaling with the text
-      var G = 120 * parseFloat(getComputedStyle(h).fontSize) / 122, gap0 = tb(head)[0] - tb(h)[1];
-      s.style.paddingTop = (parseFloat(getComputedStyle(s).paddingTop) + 2 * G - gap0) + 'px';
+      var G = 120 * parseFloat(getComputedStyle(h).fontSize) / 122, gap0 = tb(head)[0] - heroEnd(), r0 = s.querySelector('.hs-head-rule');
+      if (r0) {   // 2026-12-16: the bar now sits above "Projects": from the headline's last line to the bar, the same space as from "playing pool" to the bar above Resume (G)
+        var rt = r0.getBoundingClientRect().top + scrollY; for (var x = r0; x && x.nodeType === 1; x = x.parentElement) { var tr = getComputedStyle(x).translate.split(' '); if (tr.length > 1) rt -= parseFloat(tr[1]) || 0; }
+        s.style.paddingTop = (parseFloat(getComputedStyle(s).paddingTop) + G - (rt - heroEnd())) + 'px';
+      } else s.style.paddingTop = (parseFloat(getComputedStyle(s).paddingTop) + 2 * G - gap0) + 'px';
     }
-    var ql = q.querySelector('.ql') || qp, hb = tb(h)[1], ht = tb(head)[0], lb = tb(rows[rows.length - 1])[1], qt = tb(ql)[0];   /* spaced from the lines of text, not the pictures */
-    var pad = parseFloat(getComputedStyle(q).paddingTop) + (ht - hb) - (qt - lb);
+    var ql = q.querySelector('.ql') || qp, hb = heroEnd(), ht = tb(head)[0], lb = tb(rows[rows.length - 1])[1], qt = tb(ql)[0];
+    var hblk = document.querySelector('.hs-slides') && document.querySelector('.hp-block'); if (hblk) lb = hblk.getBoundingClientRect().bottom + scrollY - (parseFloat((getComputedStyle(hblk).translate.split(' ')[1])) || 0);   // the slider: the gap starts under its picture (and, on phones, its buttons)   /* spaced from the lines of text, not the pictures */
+    var want = (hblk && window.csGap * 2) || (ht - hb);   // desktop: the case studies' own gap (see cs-gap-js); otherwise the same space as around the bar under the headline
+    var pad = parseFloat(getComputedStyle(q).paddingTop) + want - (qt - lb);
     q.style.paddingTop = pad + 'px';                     // the space above the quote = the space under the headline
     qt = tb(ql)[0];
+    var cite = q.querySelector('cite'), ab = document.querySelector('.home-about'), intro = document.querySelector('#intro'), cb = 0, it = 0;   // 2026-12-16: a third bar, between the testimonial and the intro
+    if (cite && ab && intro) {
+      ab.style.paddingTop = '';
+      cb = tb(cite)[1]; it = tb(intro)[0];
+      var nk = cite.querySelector('.q-nike');   // the Nike logo under "Design Leader" ends the testimonial
+      if (nk && nk.getClientRects().length) { var nb = nk.getBoundingClientRect().bottom + scrollY, x = nk; while (x && x.nodeType === 1) { var tr = getComputedStyle(x).translate.split(' '); if (tr.length > 1) nb -= parseFloat(tr[1]) || 0; x = x.parentElement; } cb = Math.max(cb, nb); }
+      ab.style.paddingTop = (parseFloat(getComputedStyle(ab).paddingTop) + (ht - hb) - (it - cb)) + 'px';   // the same space as under the headline
+      it = tb(intro)[0];
+    }
     var sr = { top: s.getBoundingClientRect().top + scrollY }, cs = getComputedStyle(s), left = parseFloat(cs.paddingLeft), width = s.clientWidth - left - parseFloat(cs.paddingRight);
-    [[hb, ht], [lb, qt]].forEach(function (g, i) {
+    [[hb, ht], [lb, qt], [cb, it]].forEach(function (g, i) {
+      if (!g[0] || i === 0) { bars[i].style.display = 'none'; return; }   /* slider version: no bar above Case Studies */ bars[i].style.display = '';
       var st = bars[i].style; st.left = left + 'px'; st.width = width + 'px'; st.top = ((g[0] + g[1]) / 2 - sr.top - .75) + 'px';
     });
   }
+  window.placeHomeBars = place;
   var timer; function soon(ms) { clearTimeout(timer); timer = setTimeout(place, ms); }
   addEventListener('load', function () { place(); soon(1800); });   // again once the headline and list have settled in
   addEventListener('resize', function () { soon(300); });
@@ -3444,6 +3786,377 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
   var t; function soon() { clearTimeout(t); t = setTimeout(fit, 120); }
   addEventListener('load', fit); addEventListener('resize', soon); mq.addEventListener('change', fit);
   document.fonts && document.fonts.ready.then(soon); setTimeout(fit, 1500);
+})();
+</script>
+<script id="home-about-fit">  /* the About text on the homepage: the same sizing it had on the About page */
+  (() => {
+    const intro = document.querySelector('.about-intro');
+    if (!intro) return;
+    const paras = [...intro.querySelectorAll('p:not(.about-career)')];
+    const head = intro.querySelector('.about-career b');
+    const headFits = () => !head || head.getBoundingClientRect().right <= intro.getBoundingClientRect().right - parseFloat(getComputedStyle(intro).paddingRight) + .5;
+    function fitAbout() {
+      if (innerWidth > 640) {   // tablets and desktop: fixed lines at the homepage headline's size
+        intro.style.fontSize = ''; const c = intro.querySelector('.about-career'); if (c) c.style.fontSize = '';
+        const ps = [...intro.querySelectorAll('#intro, #how-i-work')]; if (!ps.length) return;
+        // the homepage headline's size (2026-12-14): 122px at 1440 wide, following the window below that (the homepage's
+        // rule: min(122, headline width / (1368 / 122)), its headline spanning the window less 36px each side)
+        const hh = document.querySelector('.hero h1'), home = hh && innerWidth > 640 ? parseFloat(getComputedStyle(hh).fontSize) : Math.floor((Math.min(innerWidth, 3008) - 72) / (1368 / 122) * .85 * 4) / 4;   // 2026-12-16: the headline's size (85% width)   // 2026-12-15: no 122px cap; grows with the window up to 3008 wide, like the homepage
+        intro.style.fontSize = home + 'px';
+        const avail = ps[0].clientWidth, widest = Math.max(...ps.map(p => p.scrollWidth));   // the lines are short enough to fit; if one ever doesn't, step down only as far as needed
+        if (widest > avail) intro.style.fontSize = Math.floor(home * avail / widest * 10) / 10 + 'px';
+        return;
+      }
+      intro.style.fontSize = 'clamp(33px, 10.56vw, 83px)';   // the same size as the case study titles on phones
+      // then the size where the quote's lines fill the column most evenly (a touch smaller), for all of it
+      
+      // the Resume list keeps one name per line, so only it steps down if its longest line would pass the margin
+      const career = intro.querySelector('.about-career');
+      if (career) {
+        career.style.fontSize = '';
+        const ir = intro.getBoundingClientRect(), limit = ir.right - parseFloat(getComputedStyle(intro).paddingRight), left = career.getBoundingClientRect().left;
+        const widest = Math.max(...[...career.children].map(e => e.getBoundingClientRect().right));
+        if (widest > limit) career.style.fontSize = Math.floor(parseFloat(getComputedStyle(intro).fontSize) * (limit - left) / (widest - left) * 10) / 10 + 'px';
+      }
+    }
+    window.fitAbout = fitAbout;
+    fitAbout();
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitAbout);
+    addEventListener('resize', () => setTimeout(fitAbout, 60)); addEventListener('load', () => setTimeout(fitAbout, 60));   // after the headline is fitted
+  })();
+</script>
+<script id="about-bars-js">   /* desktop: 120px above and below each bar at 1440, measured from the lines of text
+   (not the pictures), scaling with the text (2026-12-14) */
+(function () {
+  var cx = document.createElement('canvas').getContext('2d');
+  function slide(el) { var d = 0; for (var x = el; x && x.nodeType === 1; x = x.parentElement) { var t = getComputedStyle(x).translate.split(' '); if (t.length > 1) d += parseFloat(t[1]) || 0; } return d; }
+  function ink(el, pics) {
+    var r = document.createRange(), w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, t = 1e9, b = -1e9;
+    while ((n = w.nextNode())) { if (!n.data.trim() || !n.parentElement.getClientRects().length) continue; r.selectNodeContents(n);
+      var cs = getComputedStyle(n.parentElement); cx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+      var m = cx.measureText(n.data.trim()), fa = m.fontBoundingBoxAscent, fd = m.fontBoundingBoxDescent, rs = r.getClientRects();
+      for (var i = 0; i < rs.length; i++) if (rs[i].height > 2) { var k = rs[i].height / (fa + fd), base = rs[i].bottom - fd * k; t = Math.min(t, base - m.actualBoundingBoxAscent * k); b = Math.max(b, base); } }
+    if (pics) el.querySelectorAll('.ab-hammock, .ab-glass, .ab-boat, .ab-rabbit, .pool-ball').forEach(function (e) { var q = e.getBoundingClientRect(); if (q.height > 2) b = Math.max(b, q.bottom); });
+    var s = slide(el); return [t - s, b - s];
+  }
+  function place() {
+    var ps = [].slice.call(document.querySelectorAll('.about-intro p'));
+    ps.forEach(function (p) { p.style.removeProperty('--gt'); p.style.removeProperty('--gb'); });
+    if (!matchMedia('(min-width: 641px)').matches || ps.length < 2) return;
+    var fs = parseFloat(getComputedStyle(ps[0]).fontSize), G = 120 * fs / 122, K = 1.25;
+    for (var i = 1; i < ps.length; i++) {
+      var cur = ps[i], prev = ps[i - 1], g = parseFloat(getComputedStyle(cur).marginTop), head = cur.querySelector('b') || cur;
+      var bar = cur.getBoundingClientRect().top - slide(cur);
+      cur.style.setProperty('--gt', (g + (G - (bar - ink(prev)[1])) / K) + 'px');   // from the line of text, not the pictures
+      bar = cur.getBoundingClientRect().top - slide(cur);
+      cur.style.setProperty('--gb', (g + (G - (ink(head)[0] - bar)) / K) + 'px');
+    }
+  }
+  var t; function soon(ms) { clearTimeout(t); t = setTimeout(place, ms); }
+  addEventListener('load', function () { place(); soon(1500); }); addEventListener('resize', function () { soon(300); });
+  document.fonts && document.fonts.ready.then(function () { soon(600); });
+})();
+</script>
+<script>
+  // About, tablets and desktop: the stretched text is drawn taller than its box, so add the difference below it
+  (() => {
+    const intro = document.querySelector('.about-intro'); if (!intro) return;
+    const pad = () => {
+      intro.style.marginBottom = '';
+      const k = parseFloat((getComputedStyle(intro).scale || '1 1').split(' ')[1] || 1);
+      if (k > 1) intro.style.marginBottom = ((k - 1) * intro.offsetHeight).toFixed(1) + 'px';
+    };
+    pad(); addEventListener('resize', pad); document.fonts && document.fonts.ready.then(pad);
+  })();
+</script>
+<script>
+  // secret: "playing pool" opens the hidden pool table (assets/pool.js, loaded only then)
+  // The moment: red and yellow balls pour in from the top of the window, bounce, and pile up (real physics) until the page is nearly hidden,
+  // then the floor gives way, they all drop out the bottom, and the pool table is there underneath.
+  (() => {
+    const link = document.querySelector('button.pool-link'); if (!link) return;
+    let busy = false;
+    const loadPool = () => new Promise(res => {
+      if (window.Pool) return res();
+      const js = document.createElement('script'); js.src = 'assets/pool.js?v=35'; js.onload = res; document.head.appendChild(js);
+    });
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const YELLOW = '#ffbf00', RED = '#fa1d19';   // the game's ball colors
+
+    link.addEventListener('click', async () => {
+      if (busy) return; busy = true;
+      const ready = loadPool();
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const vw = innerWidth, vh = innerHeight, d = 2.5 * Math.max(52, Math.min(vw, vh) / 7);   // average ball size
+      const veil = document.createElement('div'); veil.className = 'found'; veil.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(veil);
+      // A small 2D physics world: gravity, bouncy walls and floor, ball-on-ball hits.
+      // Hard balls: they collide at their drawn edge, bounce off each other like pool balls, and pile up loosely.
+      // The pile has depth: a back layer of slightly smaller balls shows through the gaps in the front one (each layer only hits itself).
+      const g = vh * 3, PER = Math.ceil(vw * vh / (d * d * .24)), N = PER * 2, POUR = 1.5;
+      const balls = [];
+      for (let i = 0; i < N; i++) {
+        // sizes vary a little (.85x to 1.15x); the back layer is a touch smaller, as if farther away
+        const layer = i % 2, k = (.85 + Math.random() * .3) * (layer ? 1 : .88), bd = d * k, rc = bd * .5;   // hard balls: they touch, never sink into each other
+        const el = document.createElement('div'); el.className = 'sp-ball';
+        Object.assign(el.style, { width: bd + 'px', height: bd + 'px', background: Math.random() < .5 ? RED : YELLOW, zIndex: layer * 200 + Math.round(k * 100), boxShadow: `0 0 0 ${(vw <= 900 ? Math.max(1, bd * .007) : Math.max(1.5, bd * .012)).toFixed(1)}px #000`, transform: 'translate(-9999px,-9999px)' });
+        veil.appendChild(el);
+        balls.push({ el, bd, rc, layer, x: rc + Math.random() * (vw - 2 * rc), y: -bd * (.5 + Math.random() * .4), vx: (Math.random() - .5) * vw * .8, vy: Math.random() * g * .15,
+          t0: (i / N) * POUR + Math.random() * .12, on: false });
+      }
+      let floor = vh, t = 0;
+      const step = h => {
+        t += h;
+        for (const b of balls) {
+          if (!b.on) {
+            if (t < b.t0 || floor === Infinity) continue;
+            // only appear where there's room: dropping into a ball that's already there makes the pile jump
+            if (balls.some(o => o.on && o.layer === b.layer && Math.hypot(o.x - b.x, o.y - b.y) < o.rc + b.rc)) { b.t0 = t + .05; b.x = b.rc + Math.random() * (vw - 2 * b.rc); continue; }
+            b.on = true;
+          }
+          b.vy += g * h; b.x += b.vx * h; b.y += b.vy * h;
+          const rc = b.rc; if (b.x < rc) { b.x = rc; b.vx = Math.abs(b.vx) * .45; }
+          if (b.x > vw - rc) { b.x = vw - rc; b.vx = -Math.abs(b.vx) * .45; }
+          if (b.y > floor - rc) { b.y = floor - rc; if (b.vy > 0) b.vy = -b.vy * .5; b.vx *= .96; }
+        }
+        // ball-on-ball: push apart along the line between centers, trade some speed
+        for (let pass = 0; pass < 4; pass++) for (let i = 0; i < N; i++) {
+          const a = balls[i]; if (!a.on) continue;
+          for (let j = i + 1; j < N; j++) {
+            const c = balls[j]; if (!c.on || c.layer !== a.layer) continue;
+            const dx = c.x - a.x, dy = c.y - a.y, dd = dx * dx + dy * dy, m = a.rc + c.rc;
+            if (dd >= m * m || dd === 0) continue;
+            const dist = Math.sqrt(dd), nx = dx / dist, ny = dy / dist, over = Math.min(m - dist, m * .5), wa = c.rc * c.rc / (a.rc * a.rc + c.rc * c.rc), wc = 1 - wa;   // heavier balls move less
+            a.x -= nx * over * wa; a.y -= ny * over * wa; c.x += nx * over * wc; c.y += ny * over * wc;
+            const rel = (c.vx - a.vx) * nx + (c.vy - a.vy) * ny;
+            if (rel < 0 && !pass) { const k = -rel * 1.75; a.vx -= nx * k * wa; a.vy -= ny * k * wa; c.vx += nx * k * wc; c.vy += ny * k * wc; }
+          }
+        }
+      };
+      const draw = () => { for (const b of balls) if (b.on) b.el.style.transform = `translate(${b.x - b.bd / 2}px, ${b.y - b.bd / 2}px)`; };
+      const H = 1 / 240;
+      // runs the world in real time until done() says stop
+      // scale(sec) slows the world down (1 = real time, 0 = stopped), from the moment run starts
+      const run = (done, scale) => new Promise(res => {
+        let prev = 0, acc = 0, start = 0;
+        const frame = now => {
+          if (!prev) prev = now;
+          acc += Math.min(.05, (now - prev) / 1000); prev = now;
+          if (!start) start = now;
+          const k = scale ? scale((now - start) / 1000) : 1;
+          while (acc >= H) { step(H * k); acc -= H; }
+          draw();
+          done() ? res() : requestAnimationFrame(frame);
+        };
+        requestAnimationFrame(frame);
+      });
+      const settled = () => t > POUR + .5 && (t > POUR + 1.6 || balls.every(b => !b.on || (Math.abs(b.vy) < d * .25 && Math.abs(b.vx) < d * .25)));
+      if (calm) {
+        while (!settled()) step(H);
+        draw();
+        await veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, fill: 'forwards' }).finished;
+      } else {
+        await run(settled);
+        // then time eases to a stop over half a second, so nothing freezes mid-move; the pile stays still until the drop
+        let tEase = 0;
+        await run(() => tEase >= .5, sec => { tEase = sec; const u = Math.min(1, sec / .5); return (1 - u) * (1 - u); });
+      }
+      await Promise.all([wait(350), ready]);
+      // the floor gives way and everything falls out the bottom; a beat after they start falling the table fades in
+      // underneath, so the change of background hides behind the balls
+      veil.style.zIndex = 1001;
+      if (calm) {
+        Pool.open();
+        await veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'forwards' }).finished;
+      } else {
+        floor = Infinity;
+        balls.forEach(b => { b.vy += Math.random() * d * .17; b.vx += (Math.random() - .5) * d * .13; });
+        const falling = run(() => balls.every(b => !b.on || b.y - b.bd / 2 > vh));
+        await wait(250);
+        Pool.open();
+        const pool = document.querySelector('.pool'); if (pool) pool.style.transitionDuration = '.45s';   // quick, so it's done while the balls still cover the screen
+        await falling;
+        if (pool) pool.style.transitionDuration = '';
+      }
+      veil.remove(); busy = false;
+    });
+  })();
+</script>
+<script id="pool-ball-line">
+  (function () {
+    var ball = document.querySelector('.pool-ball'), line = ball && ball.querySelector('.pb-line'); if (!line) return;
+    function draw() {
+      var px = ball.getBoundingClientRect().width; if (!px) return;
+      var pill = document.querySelector('.pill'), bw = pill ? parseFloat(getComputedStyle(pill).borderTopWidth) : 2;
+      var sw = bw * 22 / px, R0 = 11 + sw / 2, N = 120, out = [], inn = [];
+      for (var j = 0; j < N; j++) { var q = j / N * 2 * Math.PI;
+        var r = R0;
+        var w = sw;   /* one even weight all the way round (2026-12-08) */
+        out.push([11 + r * Math.cos(q), 11 + r * Math.sin(q)]); inn.push([11 + (r - w) * Math.cos(q), 11 + (r - w) * Math.sin(q)]); }
+      var d = function (pts) { return 'M' + pts.map(function (p) { return p[0].toFixed(3) + ' ' + p[1].toFixed(3); }).join('L') + 'Z'; };
+      line.setAttribute('d', d(out) + d(inn.reverse()));
+    }
+    draw(); addEventListener('resize', draw); if (document.fonts) document.fonts.ready.then(draw);
+  })();
+</script>
+<script id="about-jump">  /* 2026-12-16: About is a section of the homepage now. The About links jump to it; a menu left open closes first.
+     Arriving from another page at /#about: the page settles (loader, fitted text) and then lines the section up again. */
+(function () {
+  var sec = document.getElementById('about'); if (!sec) return;
+  function go(smooth) { var y = sec.getBoundingClientRect().top + scrollY - (document.querySelector('.header') || { offsetHeight: 0 }).offsetHeight - 24;
+    scrollTo({ top: Math.max(0, y), behavior: smooth ? 'smooth' : 'auto' }); }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href$="#about"]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    var b = document.querySelector('.nav-open .burger'); if (b) b.click();   // phones: close the menu sheet first
+    go(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }, true);
+  if (location.hash === '#about') {   // the page keeps settling for a few seconds (loader, fitted text, pictures): line it up again until you scroll yourself
+    var mine = false; ['wheel', 'touchstart', 'keydown'].forEach(function (t) { addEventListener(t, function () { mine = true; }, { once: true, passive: true }); });
+    addEventListener('load', function () { [0, 300, 900, 1800, 3000].forEach(function (ms) { setTimeout(function () { if (!mine) go(false); }, ms); }); });
+  }
+})();
+</script>
+<script id="cs-slider-js">
+(function () {
+  var slides = [].slice.call(document.querySelectorAll('.hs-slide')); if (!slides.length) return;
+  function room() { slides.forEach(function (s) { var t = s.querySelector('.hs-title .hp-t'); t.parentNode.style.paddingBottom = t.offsetHeight * .25 + 'px'; }); }
+  var cx = document.createElement('canvas').getContext('2d');
+  function inkLeft(el) {   // where the first letter's ink starts (a big letter sits further in from its box than a small one)
+    var r = document.createRange(), w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n = w.nextNode(); if (!n) return 0;
+    var i = n.data.search(/\S/); r.setStart(n, i); r.setEnd(n, i + 1);
+    var cs = getComputedStyle(el); cx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    return r.getBoundingClientRect().left - cx.measureText(n.data[i]).actualBoundingBoxLeft;
+  }
+  function alignCo() { slides.forEach(function (s) { var c = s.querySelector('.hs-co'), t = s.querySelector('.hs-title .hp-t'); if (!c) return; c.style.paddingLeft = '';
+    var d = inkLeft(t) - inkLeft(c); if (d > 0) c.style.paddingLeft = d.toFixed(2) + 'px'; }); }
+  addEventListener('load', function () { setTimeout(alignCo, 900); setTimeout(alignCo, 2100); }); addEventListener('resize', function () { setTimeout(alignCo, 600); });
+  addEventListener('load', function () { setTimeout(room, 800); setTimeout(room, 2000); }); addEventListener('resize', function () { setTimeout(room, 500); });
+  function baseOf(el, last) {   // the visual baseline (and the scale) of el's first or last character
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, t = null; while ((n = w.nextNode())) { if (n.data.trim()) { t = n; if (!last) break; } } if (!t) return null;
+    var d = t.data.replace(/\s+$/, ''), i = last ? d.length - 1 : t.data.search(/\S/), r = document.createRange(); r.setStart(t, i); r.setEnd(t, i + 1);
+    var q = r.getClientRects(); q = q[q.length - 1]; var cs = getComputedStyle(el); cx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    var m = cx.measureText('H'), a = m.fontBoundingBoxAscent, k = q.height / (a + m.fontBoundingBoxDescent);
+    return { base: q.top + a * k, cap: m.actualBoundingBoxAscent * k };
+  }
+  function centerCo() {   // desktop: the company name sits halfway between the sentence (its last baseline) and View Project (its top), by the letters, not the boxes
+    slides.forEach(function (s) { var c = s.querySelector('.hs-co'), v = s.querySelector('.hs-view'); c.style.marginTop = ''; v.style.marginTop = '';
+      if (innerWidth <= 640) return;
+      var t = baseOf(s.querySelector('.hs-title .hp-t'), true), b = baseOf(c, false); if (!t || !b) return;
+      var top = v.getBoundingClientRect().top, capTop = b.base - b.cap, want = t.base + (top - t.base - b.cap) / 2, dl = want - capTop;
+      c.style.marginTop = (parseFloat(getComputedStyle(c).marginTop) + dl) + 'px'; v.style.marginTop = (parseFloat(getComputedStyle(v).marginTop) - dl) + 'px';
+    });
+  }
+  addEventListener('load', function () { setTimeout(centerCo, 1000); setTimeout(centerCo, 2300); }); addEventListener('resize', function () { setTimeout(centerCo, 650); });
+})();
+</script>
+<script id="hl-line2-js">   /* phones: the headline's second line is "product designer for" (2026-12-16): widen the headline just enough for it, at the same text size */
+(function () {
+  function fit() {
+    var h = document.querySelector('.hero h1'); if (!h || innerWidth > 640 || !window.HL_LINE2) return;   // off for now: natural wrapping
+    var c = document.createElement('span'); c.style.cssText = 'position:absolute;white-space:nowrap;visibility:hidden;font:inherit;letter-spacing:inherit';
+    c.textContent = 'product designer for'; h.appendChild(c); var w = c.getBoundingClientRect().width; c.remove();
+    var room = h.parentElement.clientWidth - parseFloat(getComputedStyle(h.parentElement).paddingLeft) - parseFloat(getComputedStyle(h.parentElement).paddingRight);
+    if (w + 1 > h.getBoundingClientRect().width) h.style.width = Math.min(w + 1, room) + 'px';
+  }
+  addEventListener('load', function () { fit(); setTimeout(fit, 600); setTimeout(fit, 1500); }); addEventListener('resize', function () { setTimeout(fit, 400); });
+  document.fonts && document.fonts.ready.then(function () { setTimeout(fit, 50); });
+})();
+</script>
+<script id="cs-gap-js">   /* desktop: under each View Project, the same space as above the company name (from the bar to the name); a picture
+   that runs lower than the button (the VaxCare stand, fading out) hangs into that space instead of pushing the bar down */
+(function () {
+  function gap() {
+    var slides = [].slice.call(document.querySelectorAll('.hs-slide')), first = document.querySelector('.hs-sep-rule'); if (!slides.length || !first || !slides[1]) return;   // 2026-12-16: measured between projects (the top bar is now above the title)
+    slides.forEach(function (s) { s.style.marginBottom = ''; }); document.querySelectorAll('.hs-sep-rule').forEach(function (r) { r.style.marginTop = ''; });
+    window.csGap = 0;
+    if (innerWidth > 640) {
+      var ty = parseFloat((getComputedStyle(slides[0]).translate.split(' ')[1])) || 0;   // leave out the drop-in while it plays
+      var ty1 = parseFloat((getComputedStyle(slides[1]).translate.split(' ')[1])) || 0, tyr = parseFloat((getComputedStyle(first).translate.split(' ')[1])) || 0;
+      var G = slides[1].querySelector('.hs-title .hp-t').getBoundingClientRect().top - ty1 - (first.getBoundingClientRect().bottom - tyr);
+      slides.forEach(function (s) {
+        var b = s.querySelector('.hs-view').getBoundingClientRect().bottom, im = s.querySelector('.hs-img').getBoundingClientRect().bottom;
+        if (im > b) s.style.marginBottom = -(im - b) + 'px';
+        var r = s.nextElementSibling; if (r && r.classList.contains('hs-sep-rule')) r.style.marginTop = G + 'px';
+      });
+      window.csGap = G;
+    }
+    if (window.placeHomeBars) placeHomeBars();
+  }
+  addEventListener('load', function () { setTimeout(gap, 1200); setTimeout(gap, 2600); setTimeout(gap, 4000); }); addEventListener('resize', function () { setTimeout(gap, 700); });
+  if (window.ResizeObserver) { var t0; new ResizeObserver(function () { clearTimeout(t0); t0 = setTimeout(gap, 300); }).observe(document.querySelector('h1')); }   // re-fit when the hero text settles
+})();
+</script>
+<script id="intro-to-see-js">   /* desktop: more room after the sailboat, so "to see" ends in line with "going", "and", "I'm", and "or" at the ends of the other lines */
+(function () {
+  function endOf(el, word) {   // the right edge of the first visible "word" (as a whole word) in el
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, re = new RegExp('(^|[^\\w’])' + word + '(?=$|[^\\w’])');
+    while ((n = w.nextNode())) { var m = re.exec(n.data); if (!m) continue; var r = document.createRange(), i = m.index + m[1].length;
+      r.setStart(n, i); r.setEnd(n, i + word.length); var q = r.getClientRects()[0]; if (q && q.width > 0) return q.right; }
+    return 0;
+  }
+  function fit() {
+    var it = document.querySelector('#intro'), sail = it && it.querySelector('.ab-sail'); if (!sail) return;
+    sail.style.marginRight = ''; var bt = sail.querySelector('.ab-boat'); if (bt) bt.style.left = '';
+    if (innerWidth <= 640) { var pb = sail.querySelector('.ab-boat'), pr = pb && pb.getBoundingClientRect(), pa = inkEdge(it, 'ideas', true), pt = inkEdge(it, 'to', false);
+      if (pr && pa != null && pt != null) pb.style.left = ((pa + pt) / 2 - (pr.left + pr.right) / 2).toFixed(1) + 'px';
+      water(it, sail); return; }   // phones: the water, no lining up of "to see"
+    var ends = ['going', 'and', 'I’m', 'or'].map(function (w) { return endOf(it, w); }).filter(Boolean); if (!ends.length) return;
+    var target = ends.reduce(function (a, b) { return a + b; }, 0) / ends.length, see = endOf(it, 'see'), lim = it.getBoundingClientRect().right;
+    var add = Math.min(target, lim - 1) - see; if (add > 0) sail.style.marginRight = add.toFixed(1) + 'px';
+    var boat = sail.querySelector('.ab-boat'), a = rectOf(it, 'ideas'), b = rectOf(it, 'to');   // the sailboat in the middle of the water (2026-12-16)
+    if (boat && a && b) { var br = boat.getBoundingClientRect(); boat.style.left = ((inkEdge(it, 'ideas', true) + inkEdge(it, 'to', false)) / 2 - (br.left + br.right) / 2).toFixed(1) + 'px'; }
+    water(it, sail);
+  }
+  function rectOf(el, word) {
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, re = new RegExp('(^|[^\\w’])' + word + '(?=$|[^\\w’])');
+    while ((n = w.nextNode())) { var m = re.exec(n.data); if (!m) continue; var r = document.createRange(), i = m.index + m[1].length;
+      r.setStart(n, i); r.setEnd(n, i + word.length); var q = r.getClientRects()[0]; if (q && q.width > 0) return q; }
+    return null;
+  }
+  function inkEdge(el, word, right) {   // where a word's letters actually start or end (tight letter spacing lets the last letter's ink run past its box)
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, re = new RegExp('(^|[^\\w’])' + word + '(?=$|[^\\w’])');
+    while ((n = w.nextNode())) { var m = re.exec(n.data); if (!m) continue; var r = document.createRange(), i = m.index + m[1].length + (right ? word.length - 1 : 0);
+      r.setStart(n, i); r.setEnd(n, i + 1); var q = r.getClientRects()[0]; if (!q || !q.width) continue;
+      var c = document.createElement('canvas').getContext('2d'), cs = getComputedStyle(n.parentElement); c.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+      var mm = c.measureText(n.data[i]); return right ? q.left + mm.actualBoundingBoxRight : q.left - mm.actualBoundingBoxLeft; }
+    return null;
+  }
+  /* hand-drawn water, loosely after Figma 1102:859: rounded dips and little pointed crests, filling the gap between "ideas" and "to" without touching either */
+  function water(it, sail) {
+    var svg = sail.querySelector('.ab-water'), boat = sail.querySelector('.ab-boat'); if (!svg || !boat) return;
+    var a = rectOf(it, 'ideas'), b = rectOf(it, 'to'); if (!a || !b) return;
+    var fs = parseFloat(getComputedStyle(it).fontSize), pad = fs * .14, x0 = (inkEdge(it, 'ideas', true) || a.right) + pad, x1 = (inkEdge(it, 'to', false) || b.left) - pad, W = x1 - x0; if (W < 20) return;
+    var k = parseFloat(getComputedStyle(it).getPropertyValue('--k')) || 1, sr = sail.getBoundingClientRect(), br = boat.getBoundingClientRect();
+    var H = Math.max(6, fs * .11), sw = 2.2;
+    // keep clear of the next line's tall letters: their tops sit about one line below the tops of this line's
+    var c = document.createElement('canvas').getContext('2d'), cs = getComputedStyle(it); c.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    var mm = c.measureText('hdlkb'), sc = b.height / ((mm.fontBoundingBoxAscent + mm.fontBoundingBoxDescent) * k), up = rectOf(it, 'see'), dn = rectOf(it, 'I’m');
+    var pitch = (up && dn && dn.top > up.top) ? dn.top - up.top : b.height * .5;
+    var nextTop = b.top + pitch + (mm.fontBoundingBoxAscent - mm.actualBoundingBoxAscent) * k * sc;
+    var top = Math.min(br.bottom - H * .45, nextTop - fs * .06 - H - sw);   // at the hull's waterline, but never down into the next line
+    svg.style.left = (x0 - sr.left) + 'px'; svg.style.top = ((top - sr.top) / k) + 'px';
+    svg.style.width = W + 'px'; svg.style.height = (H + sw * 2) + 'px'; svg.setAttribute('viewBox', '0 ' + (-sw) + ' ' + W + ' ' + (H + sw * 2));
+    var n = Math.max(2, Math.round(W / (fs * .42))) + (innerWidth <= 640 ? 1 : 0), seed = 7, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    var xs = [0]; for (var i = 1; i < n; i++) xs.push(W * i / n + (rnd() - .5) * W / n * .25); xs.push(W);
+    var d = 'M0 ' + (H * .15).toFixed(1);
+    for (var j = 0; j < n; j++) {
+      var p = xs[j], q = xs[j + 1], w = q - p, lo = H * (.85 + rnd() * .15), tip = j === n - 1 ? H * .5 : H * (rnd() * .2);
+      d += 'C' + (p + w * .06).toFixed(1) + ' ' + (lo * .75).toFixed(1) + ' ' + (p + w * .25).toFixed(1) + ' ' + lo.toFixed(1) + ' ' + (p + w * .48).toFixed(1) + ' ' + lo.toFixed(1)
+         + 'C' + (p + w * .72).toFixed(1) + ' ' + lo.toFixed(1) + ' ' + (p + w * .9).toFixed(1) + ' ' + (lo * .55).toFixed(1) + ' ' + q.toFixed(1) + ' ' + tip.toFixed(1);
+    }
+    svg.querySelector('path').setAttribute('d', d);
+  }
+  window.fitToSee = fit;
+  addEventListener('load', function () { setTimeout(fit, 1300); setTimeout(fit, 2700); }); addEventListener('resize', function () { setTimeout(fit, 800); });
+})();
+</script>
+<script id="intro-width-js">   /* desktop: the "I love breaking things" paragraph is no wider than the headline, wrapping naturally inside it */
+(function () {
+  function fit() { var h = document.querySelector('.hero h1'), it = document.querySelector('#intro'); if (!h || !it) return;
+    it.style.maxWidth = innerWidth > 640 ? h.getBoundingClientRect().width + 'px' : '';
+    if (window.placeHomeBars) placeHomeBars(); }
+  addEventListener('load', function () { fit(); setTimeout(fit, 1000); }); addEventListener('resize', function () { setTimeout(fit, 300); });
 })();
 </script>
 </body>
