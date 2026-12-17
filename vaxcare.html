@@ -1864,7 +1864,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
       // phones trial: the shot runs top to bottom, centred, filling 55% of the screen's height
       if (VERT) { const s = VS; scene.style.transform = `translate(0px, ${-(VTOP + VBOT) / 2 * s}px) scale(${s})`; lineMatch(s); return; }
       // phones too: cue ball's start on the left margin, pocket's far lip on the right margin
-      if (K !== 1) { const m = innerWidth > 900 ? 36 : 16, s = NARROW * (innerWidth - 2 * m) / SPAN, shift = 0; scene.style.transform = `translate(${-MID * s - shift}px, 6.5px) scale(${s})`; lineMatch(s); return; }   // desktop: shifted left so the pocket stays put
+      if (K !== 1) { const m = innerWidth > 900 ? 36 : 16, s = NARROW * (innerWidth - 2 * m) / SPAN, shift = innerWidth > 640 ? (APPROACH + 9 * K) / 2 * s : 0;   /* 2026-12-17: desktop centres the finished scene (the cue ball where it comes to rest, 9K past the hit, to the pocket's far lip), not the whole shot */ scene.style.transform = `translate(${-MID * s - shift}px, 6.5px) scale(${s})`; lineMatch(s); return; }   // desktop: shifted left so the pocket stays put
       const s = Math.min(1, innerWidth * 0.6 / 335);
       scene.style.transform = `translate(${-25.25 * s}px, 6.5px) scale(${s})`;
     };
