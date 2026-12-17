@@ -1753,6 +1753,16 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   </svg>
 </div>
 
+<style id="loader-drawn">   /* test (2026-12-17): both balls in the hand-drawn style of the logo: white line work on black */
+  .load-scene .cue-glow { display: inline !important; }
+  .load-scene .cue-glow > circle { display: none; }
+  .load-scene .cue { fill: transparent !important; stroke: none !important; }
+  html:not(#x):not(#y) .load-scene .pocket { fill: #000 !important; }
+  .load-scene .drawn-rim { fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; }
+  .load-scene .cue-dot, .load-scene .cue-line, .load-scene .eight-spot { display: none !important; }
+  html:not(#x):not(#y) .load-scene .eight > circle:first-child { fill: #000 !important; stroke: none !important; }
+</style>
+
 
 <header class="header">
   <div class="nav">
