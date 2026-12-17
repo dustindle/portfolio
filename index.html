@@ -1773,6 +1773,9 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 <style id="nav-30min">  /* 2026-12-16: phones (wherever Book a Call drops to the second row) say "Book 30-min Call"; "Case Studies" is "Projects" everywhere */
   html.call-row .header .head-call { padding-inline: 20px; }   /* a little wider (was 16px each side) */
 </style>
+<style id="car-view-gap">  /* phones: a little more room between the car and its View Project button (2026-12-16; was 24px, then 36px) */
+  @media (max-width: 640px) { html:not(#x) .hs-slide:has(.hs-view[href="autonomous-car.html"]) .hs-view { margin-top: 60px; } }
+</style>
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true">
@@ -2100,7 +2103,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     </div>
     <div class="hs-rule hs-sep-rule" aria-hidden="true"></div>
     <div class="hs-slide">
-      <span class="hs-text"><span class="hs-title"><span class="hp-t"><span class="ws-d">Simplifying vaccine inventory at 5k+ clinics</span><span class="ws-m">Making inventory easier across 5000+ clinics</span>.</span></span><span class="hs-co">VaxCare</span><a class="hs-view" href="vaxcare.html">View Project</a></span>
+      <span class="hs-text"><span class="hs-title"><span class="hp-t"><span class="ws-d">Simplifying vaccine inventory at 5k+ clinics</span><span class="ws-m">Making inventory management easier in 5000+ clinics</span>.</span></span><span class="hs-co">VaxCare</span><a class="hs-view" href="vaxcare.html">View Project</a></span>
       <span class="hs-img"><iframe src="hero-vaxcare.html" title="The VaxCare inventory screen on its stand" loading="lazy" tabindex="-1" scrolling="no"></iframe></span>
     </div>
     <div class="hs-rule hs-sep-rule" aria-hidden="true"></div>
