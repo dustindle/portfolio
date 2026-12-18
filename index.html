@@ -4247,11 +4247,12 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
     var r = document.querySelector('.hs-under-rule'), h = document.querySelector('.hs-top .hp-t'), sl = document.querySelector('.hs-slide'); if (!r || !h || !sl) return;
     var PHb = matchMedia('(max-width: 640px)').matches, G = PHb ? 48 : (window.csGap || 120 * parseFloat(getComputedStyle(document.querySelector('.hero h1')).fontSize) / 122);
     var D = PHb ? 30 : 52;   /* 2026-12-17: Projects to the bar, 52px desktop, 30px phones */
+    var BP = PHb ? 24 : 48;   /* 2026-12-17: Projects and Resume to their bars, from the bottom of the letters (baseline): 48px desktop, 24px phones */
     window.pjShift = PHb ? 72 : 2 * G - 76;   /* 2026-12-17: headline to Projects about 201px desktop, 120px phones */
     var t = sl.querySelector('.hp-t'), lap = sl.querySelector('.hs-img');
     for (var k = 0; k < 2; k++) {
       var rb = r.getBoundingClientRect(), mt = parseFloat(getComputedStyle(r).marginTop), st = document.querySelector('.hs-stage'), mb = parseFloat(getComputedStyle(st).marginTop);
-      r.style.setProperty('--ur-t', Math.max(0, mt + D - ((rb.top - ty(r)) + scrollY - (inkB(h)[1] - ty(h)))) + 'px');
+      r.style.setProperty('--ur-t', Math.max(0, mt + BP - ((rb.top - ty(r)) - (ink(h, false, 'Proects')[1] - ty(h)))) + 'px');
       var top = inkB(t)[0] - ty(t); if (lap && !matchMedia('(max-width: 640px)').matches) top = Math.min(top, lap.getBoundingClientRect().top + scrollY - ty(lap));
       st.style.setProperty('--ur-b', Math.max(0, mb + G - (top - (r.getBoundingClientRect().bottom + scrollY - ty(r)))) + 'px');
     }
@@ -4260,12 +4261,12 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
     function ink(el, last, txt) { var cs = getComputedStyle(el); cv.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; var rg = document.createRange(), tn = [].find.call(el.childNodes, function (n) { return n.nodeType === 3 && n.data.trim(); }); if (el.tagName === 'A' && tn) rg.selectNodeContents(tn); else rg.selectNodeContents(el); var rs = [].filter.call(rg.getClientRects(), function (x) { return x.width > 2; }); var rr = last ? rs[rs.length - 1] : rs[0]; var m = cv.measureText(txt), fb = m.fontBoundingBoxAscent, fd = m.fontBoundingBoxDescent, sy = rr.height / (fb + fd), base = rr.top + fb * sy; return [base - m.actualBoundingBoxAscent * sy - ty(el), base + m.actualBoundingBoxDescent * sy - ty(el)]; }
     for (var k2 = 0; k2 < 2; k2++) {
       if (qls && qls.length && cite) {   /* by eye: from the bottom of the letters (baseline), the same as Projects to its bar (the j in Projects dips lower) */
-        var pB = ink(h, false, 'Proects')[1] - 0, pBar = r.getBoundingClientRect().top - ty(r), want = pBar - (pB + ty(h) - ty(h));
-        var a = ink(qls[qls.length - 1], true, 'table'), b = ink(cite, false, 'Design Leader'), cur = parseFloat(getComputedStyle(cite).marginTop); cite.style.setProperty('--ct', Math.max(0, cur + want - (b[0] - a[1])) + 'px'); }
+        var want = BP;   /* the same 48 / 24 as Projects to its bar (measuring Projects here caught it mid-slide-in now and then) */
+        var a = ink(qls[qls.length - 1], true, 'table'), b = ink(cite, false, 'Design Leader'), cur = parseFloat(getComputedStyle(cite).marginTop); cite.style.setProperty('--ct', Math.max(0, cur + want - ((b[0] - ty(cite)) - (a[1] - ty(qls[qls.length - 1])))) + 'px'); }   /* where the lines land once they've slid in */
       var rr = document.querySelector('.res-rule');
       if (rb && ra && rr) { var c2 = ink(rb, false, rb.textContent.trim()), d2 = ink(ra, false, ra.textContent.trim()), q2 = rr.getBoundingClientRect(), y0 = ty(rr);
         var mt2 = parseFloat(getComputedStyle(rr).marginTop), mb2 = parseFloat(getComputedStyle(rr).marginBottom);
-        rr.style.setProperty('--rt', (mt2 + (D - (q2.top - y0 - c2[1])) / 1.25) + 'px');   /* Resume to the bar: like Projects to its bar */
+        rr.style.setProperty('--rt', (mt2 + (BP - (q2.top - y0 - ink(rb, false, 'Resume')[1])) / 1.25) + 'px');   /* Resume to the bar: like Projects to its bar, baseline to bar */
         var bl = ink(rb, false, 'Resume')[1], up = (q2.top - y0) - bl;   /* what the eye reads above the bar: from the letters' baseline (the parentheses dip lower) */
         rr.style.setProperty('--rr', (mb2 + (up - (d2[0] - (q2.bottom - y0))) / 1.25) + 'px'); }   /* the bar to the companies: the same space as Resume to the bar, by eye */
     }
