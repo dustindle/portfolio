@@ -1780,9 +1780,13 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   html:not(#x) .res-rule { display: block; height: 1.2px; border-radius: 99px; background: var(--bar); margin-top: var(--rt, 30px); margin-bottom: var(--rr, 60px); }
   html:is([data-theme="blue"], [data-theme="yellow"]):not(#x) .res-rule { background: var(--zbar); }   /* 2026-12-17: the bar above Resume runs the full width, like the other bars (was 85%) */
   html:not(#x) .hp-quote cite { margin-top: var(--ct, .37em); } html:not(#x) #resume > b { margin-bottom: var(--rb, 0px); }   /* set by under-rule-js: the same space as from Projects to its bar */
-  html:not(#x) .hs-under-rule { margin-top: var(--ur-t, .9em); }
-  html:not(#x) .hs-under-rule + .hs-stage { margin-top: var(--ur-b, .9em); }
+  html:not(#x) .hs-under-rule { margin-top: var(--ur-t, .506em); }   /* 2026-12-17: fallbacks = what under-rule-js measures (desktop 47px, phones 25px), so nothing jumps before it runs */
+  html:not(#x) .hs-under-rule + .hs-stage { margin-top: var(--ur-b, .98em); }
+  @media (max-width: 640px) { html:not(#x) .hs-under-rule { margin-top: var(--ur-t, .62em); } html:not(#x) .hs-under-rule + .hs-stage { margin-top: var(--ur-b, 1.18em); } }
   @media (max-width: 640px) { html:not(#x) .hs-top .hp-head { order: 0; margin-top: 0; } html:not(#x) .hs-under-rule { order: 2; } html:not(#x) .hs-stage { order: 3; } }
+</style>
+<style id="car-phone-width">  /* 2026-12-17: phones: the car spans the page margins exactly (it was 376px wide from the frame's default 150px height, past both margins) */
+  @media (max-width: 640px) { html:not(#x) .hs-img-car { width: 100%; height: auto; align-self: stretch; } }
 </style>
 <style id="car-view-gap">  /* phones: a little more room between the car and its View Project button (2026-12-16; was 24px, then 36px) */
   @media (max-width: 640px) { html:not(#x) .hs-slide:has(.hs-view[href="autonomous-car.html"]) .hs-view { margin-top: 60px; } html:not(#x) .hs-slide:has(.hs-view[href="autonomous-car.html"]) .hs-img { margin-top: 36px; } }   /* and a little more above the car (was 24px) */
@@ -4275,7 +4279,10 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
     }
     if (window.placeHomeBars) window.placeHomeBars();
   }
+  fit(); requestAnimationFrame(fit);   /* 2026-12-17: right away, before the first paint, so the gap doesn't start big and then shrink */
   [300, 1300, 2700, 4100].forEach(function (ms) { setTimeout(fit, ms); });
+  if (document.fonts) { document.fonts.ready.then(fit); document.fonts.addEventListener('loadingdone', function () { setTimeout(fit, 50); }); }   /* the font can arrive late on a first visit */
+  addEventListener('load', function () { setTimeout(fit, 50); }); addEventListener('loader:done', function () { setTimeout(fit, 50); });
   addEventListener('resize', function () { clearTimeout(fit.t); fit.t = setTimeout(fit, 200); });
 })();
 </script>
