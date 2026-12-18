@@ -1782,7 +1782,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   html:not(#x) .hp-quote cite { margin-top: var(--ct, .37em); } html:not(#x) #resume > b { margin-bottom: var(--rb, 0px); }   /* set by under-rule-js: the same space as from Projects to its bar */
   html:not(#x) .hs-under-rule { margin-top: var(--ur-t, .506em); }   /* 2026-12-17: fallbacks = what under-rule-js measures (desktop 47px, phones 25px), so nothing jumps before it runs */
   html:not(#x) .hs-under-rule + .hs-stage { margin-top: var(--ur-b, .98em); }
-  @media (max-width: 640px) { html:not(#x) .hs-under-rule { margin-top: var(--ur-t, .62em); } html:not(#x) .hs-under-rule + .hs-stage { margin-top: var(--ur-b, 1.18em); } }
+  @media (max-width: 640px) { html:not(#x) .hs-under-rule { margin-top: 24px; } html:not(#x) .hs-under-rule + .hs-stage { margin-top: 44px; } }   /* phones: fixed (the script measured 23-24px and 42-45px at every phone width), so nothing is recalculated on load and nothing jumps */
   @media (max-width: 640px) { html:not(#x) .hs-top .hp-head { order: 0; margin-top: 0; } html:not(#x) .hs-under-rule { order: 2; } html:not(#x) .hs-stage { order: 3; } }
 </style>
 <style id="car-phone-width">  /* 2026-12-17: phones: the car spans the page margins exactly (it was 376px wide from the frame's default 150px height, past both margins) */
