@@ -1361,7 +1361,7 @@ a.ext:hover, a.ext:focus-visible, a.nav-text:hover, .icon:hover { color: #999 !i
 <style id="theme-modes">
 /* Color modes (2026-12-07): dark is the original look; light swaps the page
    chrome colors. Device screens keep their own colors. Picked from the swatches in the nav; remembered between visits. */
-:root { --t2: #999; --line: #1f1f1f; --bar: #1c1c1c; --btn: #1c1c1c; --btn-h: #282828; --btn-t: #c4c4c4; --rail: #333; --chip: #1b1b1b; --rim: #8c8c8c;
+:root { --t2: #999; --line: #2b2b2b; --bar: #2b2b2b; --btn: #1c1c1c; --btn-h: #282828; --btn-t: #c4c4c4; --rail: #333; --chip: #1b1b1b; --rim: #8c8c8c;
         --icon-f: brightness(0) invert(.886); --icon-fh: brightness(0) invert(.6); }
 html[data-theme="light"] { --bg: #fff !important; --white: #000 !important; --gray: #1d1d1d !important;
   --t2: #6e6e6e; --line: #e4e4e4; --bar: #e6e6e6; --btn: #efefef; --btn-h: #e2e2e2; --btn-t: #3b3b3b; --rail: #cfcfcf; --chip: #efefef; --rim: #9a9a9a;
@@ -1916,6 +1916,9 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   body.hero-vaxcare main.cs { justify-content: flex-start !important;   /* the screen at the top, its stand fading into the black below the frame */
     -webkit-mask-image: linear-gradient(to bottom, #000 calc(61.6vw + 2px), transparent 100%); mask-image: linear-gradient(to bottom, #000 calc(61.6vw + 2px), transparent 100%); }
   .loader, .header, .back, .cs-nav, .nav-cs, .home-foot, .theme-pop { display: none !important; }
+</style>
+<style id="brighter-bars">  /* 2026-12-17: the gray bars a little brighter (#1c1c1c / #1f1f1f -> #2b2b2b) so they don't get lost on a dim phone; these three have the color written in directly */
+  html:not([data-theme="light"]) .drop-bar, html:not([data-theme="light"]) .nav-bar, html:not([data-theme="light"]) .header::after, html:not([data-theme="light"]) .rule, html:not([data-theme="light"]) main.cs .ov::after { background-color: #2b2b2b !important; }
 </style>
 </head>
 <body class="hero-frame hero-autonomous-car">

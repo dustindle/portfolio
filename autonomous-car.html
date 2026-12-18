@@ -1361,7 +1361,7 @@ a.ext:hover, a.ext:focus-visible, a.nav-text:hover, .icon:hover { color: #999 !i
 <style id="theme-modes">
 /* Color modes (2026-12-07): dark is the original look; light swaps the page
    chrome colors. Device screens keep their own colors. Picked from the swatches in the nav; remembered between visits. */
-:root { --t2: #999; --line: #1f1f1f; --bar: #1c1c1c; --btn: #1c1c1c; --btn-h: #282828; --btn-t: #c4c4c4; --rail: #333; --chip: #1b1b1b; --rim: #8c8c8c;
+:root { --t2: #999; --line: #2b2b2b; --bar: #2b2b2b; --btn: #1c1c1c; --btn-h: #282828; --btn-t: #c4c4c4; --rail: #333; --chip: #1b1b1b; --rim: #8c8c8c;
         --icon-f: brightness(0) invert(.886); --icon-fh: brightness(0) invert(.6); }
 html[data-theme="light"] { --bg: #fff !important; --white: #000 !important; --gray: #1d1d1d !important;
   --t2: #6e6e6e; --line: #e4e4e4; --bar: #e6e6e6; --btn: #efefef; --btn-h: #e2e2e2; --btn-t: #3b3b3b; --rail: #cfcfcf; --chip: #efefef; --rim: #9a9a9a;
@@ -1907,6 +1907,9 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 <script>/* ?notrack on any page: stop counting this browser in Umami; ?track undoes it */ (function () { var q = location.search; try { if (/[?&]notrack\b/.test(q)) { localStorage.setItem("umami.disabled", "1"); alert("This device is no longer counted in your stats."); } else if (/[?&]track\b/.test(q)) { localStorage.removeItem("umami.disabled"); alert("This device is counted in your stats again."); } } catch (e) {} })();</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1efae2b2-ca1b-4366-b744-87f832dc14dc" data-domains="internetdustin.com,www.internetdustin.com"></script>
 <script defer src="assets/analytics.js"></script>
+<style id="brighter-bars">  /* 2026-12-17: the gray bars a little brighter (#1c1c1c / #1f1f1f -> #2b2b2b) so they don't get lost on a dim phone; these three have the color written in directly */
+  html:not([data-theme="light"]) .drop-bar, html:not([data-theme="light"]) .nav-bar, html:not([data-theme="light"]) .header::after, html:not([data-theme="light"]) .rule, html:not([data-theme="light"]) main.cs .ov::after { background-color: #2b2b2b !important; }
+</style>
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true">
