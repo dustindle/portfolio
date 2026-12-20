@@ -2097,6 +2097,9 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     const ROLL = v8 * v8 / (2 * (TRAVEL + OVER - skid8));
     const tRoll8 = tSkid8 + v8 / ROLL;
     const spinSkid8 = (5 / 4) * (SLIDE / R) * tSkid8 * tSkid8;
+    // 2026-12-19: the ball's turn from the hit to the lip, scaled a touch so it adds up to whole turns: the d is
+    // upright before the hit and upright again while the ball pauses on the lip
+    const TOT8 = spinSkid8 + v8 * v8 / (2 * ROLL) / R, TURN8 = Math.max(1, Math.round(TOT8 / (2 * Math.PI))) * 2 * Math.PI / TOT8;
     // The cue ball arrives with part of a full roll's topspin (k), just enough
     // for it to follow FOLLOW px after it stops dead at the hit.
     const k = Math.sqrt(FOLLOW / ((2 / 49) * V * V * (1 / SLIDE + 1 / ROLL)));
@@ -2133,9 +2136,9 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
       else { const d = rolled(vCue, h - tSkidCue); c = skidCue + d; th = THS + d / R; }
       // 8 ball: centre (x, y) and how far it has turned
       let x = 18 * K, y = 0, spin = 0, show = 1;
-      if (h >= 0 && h < tSkid8) { x += V * h - SLIDE * h * h / 2; spin = (5 / 4) * (SLIDE / R) * h * h; }
+      if (h >= 0 && h < tSkid8) { x += V * h - SLIDE * h * h / 2; spin = TURN8 * (5 / 4) * (SLIDE / R) * h * h; }
       else if (h >= tSkid8) {
-        const s = h - tSkid8, spun = spinSkid8 + rolled(v8, s) / R;
+        const s = h - tSkid8, spun = TURN8 * (spinSkid8 + rolled(v8, s) / R);
         const u = t - tLip;
         if (VERT && u >= 0) {                              // phones: over the lip and down into the pocket
           const a = G * u * u / 2; x = P.x + a; spin = spun + a / R; if (u >= DROP) show = 0;
