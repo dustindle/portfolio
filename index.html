@@ -1805,6 +1805,12 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 <style id="brighter-bars">  /* 2026-12-17: the gray bars a little brighter (#1c1c1c / #1f1f1f -> #2b2b2b) so they don't get lost on a dim phone; these three have the color written in directly */
   html:not([data-theme="light"]) .drop-bar, html:not([data-theme="light"]) .nav-bar, html:not([data-theme="light"]) .header::after, html:not([data-theme="light"]) .rule, html:not([data-theme="light"]) main.cs .ov::after { background-color: #2b2b2b !important; }
 </style>
+<style id="half-proj-gap">@media (max-width: 640px) { html:not(#x) .hs-under-rule { margin-top: 6px; } html:not(#x) .hs-under-rule + .hs-stage { margin-top: 30px; } }</style>
+<style id="dotted-sep">html:not(#x) .hs-sep-rule { height: 3px; border-radius: 0; background: radial-gradient(circle, var(--bar) 1.25px, transparent 1.5px) left center / 9px 3px repeat-x !important; } @media (max-width: 640px) { html:not(#x) .hs-sep-rule { background-size: 7px 3px !important; } }</style>
+<style id="nav-bar-fade">html:not(#x) .header::after { --pm: calc(108 * var(--u)); left: 0 !important; right: 0 !important; background-image: none !important; -webkit-mask: linear-gradient(to right, transparent, #000 var(--pm), #000 calc(100% - var(--pm)), transparent); mask: linear-gradient(to right, transparent, #000 var(--pm), #000 calc(100% - var(--pm)), transparent); } @media (max-width: 640px) { html:not(#x) .header::after { --pm: 48px; } }</style>
+<style id="no-under-rule">html:not(#x) .hs-under-rule, html:not(#x) .res-rule { visibility: hidden !important; }</style>
+<style id="gray-labels">html:not([data-theme="light"]):not(#x):not(#y) .hp-quote cite, html:not([data-theme="light"]):not(#x):not(#y) .hp-quote cite *, html:not([data-theme="light"]):not(#x):not(#y) .hp-head, html:not([data-theme="light"]):not(#x):not(#y) .hp-head *, html:not([data-theme="light"]):not(#x):not(#y) #resume > b, html:not([data-theme="light"]):not(#x):not(#y) #resume > b * { color: #999999 !important; }</style>
+<style id="gray-nike">html:not([data-theme="light"]):not(#x):not(#y) .hp-quote .q-nike { background: #999999 !important; -webkit-mask: url(face-loader/nike-logo-light.png) center / contain no-repeat; mask: url(face-loader/nike-logo-light.png) center / contain no-repeat; }</style>
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true">
@@ -2153,6 +2159,9 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 </main>
 
 <section class="home-projects" aria-labelledby="hp-head">   <!-- test (2026-12-14): the projects right under the headline -->
+  <figure class="hp-quote">   <!-- the testimonial from the About page -->
+    <blockquote><p><span class="q-first"><span class="ql"><span class="hang">“</span>What stands out [about</span> <span class="ql">Dustin]<br class="q-dbr"> is his combination</span></span> <span class="ql"><span class="q-nb"><span class="q-knife q-knife-c q-mt" aria-hidden="true"></span>of</span> <span class="q-d">craft, creativity,</span><span class="q-m">creativity, craft,</span> and</span> <span class="ql">curiosity. He pushes the</span> <span class="ql">work beyond the obvious</span> <span class="ql">&amp; brings fresh, <span class="q-nb"><span class="q-snow q-snow-2" aria-hidden="true"><i><b class="sp1"></b><b class="sp2"></b><b class="sp3"></b></i></span>original<span class="q-snow" aria-hidden="true"><i><b class="sp1"></b><b class="sp2"></b><b class="sp3"></b></i></span></span></span> <span class="ql"><span class="nowrap-obj q-nb q-ideas"><span class="nowrap-obj">ideas<span class="q-cloud" aria-hidden="true"><i class="qc1"></i><i class="qc2"></i><i class="qc3"></i></span></span> to the</span> table.<span class="q-close">”</span></span><span class="q-cloud q-cloud-m" aria-hidden="true"><i class="qc1"></i><i class="qc2"></i><i class="qc3"></i></span> <cite>Design Leader<span class="q-nike" role="img" aria-label="Nike"></span></cite></p></blockquote>
+  </figure>
   <div class="hp-block">
   <div class="hs-top">
     <h2 class="hp-head" id="hp-head"><span class="hp-t">Projects</span></h2>
@@ -2162,7 +2171,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   <div class="hs-stage">
   <div class="hs-slides">
     <div class="hs-slide is-on">
-      <span class="hs-text"><span class="hs-title"><span class="hp-t">AI sales tools for reps to grow Nike’s B2B <span class="ws-d">sales</span><span class="ws-m">business</span>.</span></span><span class="hs-co">Nike</span><a class="hs-view" href="nike-ai-sales-tool.html">View Project</a></span>
+      <span class="hs-text"><span class="hs-title"><span class="hp-t">AI sales tools for reps to drive Nike’s B2B <span class="ws-d">sales</span><span class="ws-m">business</span>.</span></span><span class="hs-co">Nike</span><a class="hs-view" href="nike-ai-sales-tool.html">View Project</a></span>
       <span class="hs-img"><iframe data-src="hero-nike-ai-sales-tool.html" title="Storybuilder, an AI tool for Nike’s sales teams, on a laptop" loading="lazy" tabindex="-1" scrolling="no"></iframe></span>
     </div>
     <div class="hs-rule hs-sep-rule" aria-hidden="true"></div>
@@ -2183,9 +2192,6 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   </div>
   </div>
   </div>
-  <figure class="hp-quote">   <!-- the testimonial from the About page -->
-    <blockquote><p><span class="q-first"><span class="ql"><span class="hang">“</span>What stands out [about</span> <span class="ql">Dustin]<br class="q-dbr"> is his combination</span></span> <span class="ql"><span class="q-nb"><span class="q-knife q-knife-c q-mt" aria-hidden="true"></span>of</span> <span class="q-d">craft, creativity,</span><span class="q-m">creativity, craft,</span> and</span> <span class="ql">curiosity. He pushes the</span> <span class="ql">work beyond the obvious</span> <span class="ql">&amp; brings fresh, <span class="q-nb"><span class="q-snow q-snow-2" aria-hidden="true"><i><b class="sp1"></b><b class="sp2"></b><b class="sp3"></b></i></span>original<span class="q-snow" aria-hidden="true"><i><b class="sp1"></b><b class="sp2"></b><b class="sp3"></b></i></span></span></span> <span class="ql"><span class="nowrap-obj q-nb q-ideas"><span class="nowrap-obj">ideas<span class="q-cloud" aria-hidden="true"><i class="qc1"></i><i class="qc2"></i><i class="qc3"></i></span></span> to the</span> table.<span class="q-close">”</span></span><span class="q-cloud q-cloud-m" aria-hidden="true"><i class="qc1"></i><i class="qc2"></i><i class="qc3"></i></span> <cite>Design Leader<span class="q-nike" role="img" aria-label="Nike"></span></cite></p></blockquote>
-  </figure>
   <div class="about-intro home-about" id="about">
     <p class="trim" id="intro">I love breaking things, <br class="abr">going down <span class="ord-d">all the </span>rabbit <br class="abr">holes, and <span style="white-space:nowrap">following<span class="ord-m"><span class="ab-boat" aria-hidden="true"></span></span></span> <br class="dbr"><span style="white-space:nowrap">ideas<span class="ord-d ab-sail"><span class="ab-boat" aria-hidden="true"></span><svg class="ab-water" aria-hidden="true"><path/></svg></span></span> to see where <br class="dbr">they go<span class="dash-d">—</span><span class="dash-m"> – </span>whether I’m <br class="dbr"><span class="ord-d">making, <span style="white-space:nowrap">hammocking<span class="ab-hammock" aria-hidden="true"></span></span>, or </span><span class="ord-m">designing stuff, </span><button type="button" class="pool-link" aria-label="playing pool"><span class="pl-word">playing </span>pool<svg class="pool-ball" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#fff"/><path class="pb-line" fill-rule="evenodd"/><ellipse cx="16.9" cy="7.6" rx="1.5" ry="2" transform="rotate(-30 16.9 7.6)" fill="#d42a2a"/></svg></button><span class="ord-m">, or <br><span style="white-space:nowrap">hammocking<span class="ab-hammock" aria-hidden="true"></span></span></span></p>
     <p class="trim about-career" id="resume"><b>Resume <span style="white-space:nowrap">(2016–Now)</span></b><span class="res-rule" aria-hidden="true"></span><br><a class="ext" href="http://nike.com" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Nike</a><br><a class="ext" href="https://particledesign.com" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Particle Design</a><br><a class="ext" href="https://www.vaxcare.com/" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>VaxCare</a><br><a class="ext" href="https://www.3rdstonedesign.com/" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>3rd Stone Design</a><br><a class="ext" href="https://www.branchcreative.com/" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Branch Creative</a><br><a class="ext" href="https://www.linkedin.com/company/pensar-development/posts/?feedView=all" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Pensar</a><br><a class="ext" href="https://alunacare.com/" target="_blank" rel="noopener"><svg class="ext-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 34L18.4142 35.4142L35.4142 18.4142L34 17L32.5858 15.5858L15.5858 32.5858L17 34ZM36 17C36 15.8954 35.1046 15 34 15H16C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19H32V35C32 36.1046 32.8954 37 34 37C35.1046 37 36 36.1046 36 35V17Z" fill="currentColor"/></svg>Aluna Care</a></p>
@@ -3805,44 +3811,53 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
     if (c && c.getClientRects().length) e = Math.max(e, c.getBoundingClientRect().bottom + scrollY);
     return e;
   }
-  function place() {
+  function lift(el) { var d = 0; for (var x = el; x && x.nodeType === 1; x = x.parentElement) { var tr = getComputedStyle(x).translate.split(' '); if (tr.length > 1) d += parseFloat(tr[1]) || 0; } return d; }
+  function base(el) {   // the baseline of an element's last letter (page coordinates)
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, m = null; while ((n = w.nextNode())) if (n.data.trim()) m = n; n = m;
+    if (!n) return tb(el)[1]; var i = n.data.replace(/\s+$/, '').length - 1, r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 1);
+    var rc = r.getClientRects()[0], cs = getComputedStyle(n.parentElement); cx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    var fm = cx.measureText('x'), k = rc.height / (fm.fontBoundingBoxAscent + fm.fontBoundingBoxDescent);
+    return rc.bottom - fm.fontBoundingBoxDescent * k + scrollY - lift(n.parentElement);
+  }
+  function place() {   // 2026-12-20 test: the quote sits between the headline and Projects
     var s = document.querySelector('.home-projects'), h = document.querySelector('.hero h1'), head = document.querySelector('.hp-head'),
-        rows = document.querySelectorAll('.hp-list > li, .hs-slides'), q = document.querySelector('.hp-quote'), qp = q && q.querySelector('p');
-    if (!s || !h || !head || !rows.length || !qp) return;
+        q = document.querySelector('.hp-quote'), qp = q && q.querySelector('p'), blk = document.querySelector('.hp-block'),
+        ab = document.querySelector('.home-about'), intro = document.querySelector('#intro'), cite = q && q.querySelector('cite');
+    if (!s || !h || !head || !qp || !blk) return;
     var bars = s.querySelectorAll(':scope > .home-bar');
-    if (bars.length < 3) { for (var i = bars.length; i < 3; i++) { var d = document.createElement('div'); d.className = 'home-bar'; d.setAttribute('aria-hidden', 'true'); s.appendChild(d); } bars = s.querySelectorAll(':scope > .home-bar'); }
-    q.style.paddingTop = ''; s.style.paddingTop = ''; s.style.marginTop = '';
-    if (matchMedia('(min-width: 641px)').matches) {      // desktop: 120px above and below each bar at 1440, scaling with the text
-      var G = 120 * parseFloat(getComputedStyle(h).fontSize) / 122, gap0 = tb(head)[0] - heroEnd(), r0 = s.querySelector('.hs-head-rule');
-      if (r0) {   // 2026-12-16: the bar now sits above "Projects": from the headline's last line to the bar, the same space as from "playing pool" to the bar above Resume (G)
-        var rt = r0.getBoundingClientRect().top + scrollY; for (var x = r0; x && x.nodeType === 1; x = x.parentElement) { var tr = getComputedStyle(x).translate.split(' '); if (tr.length > 1) rt -= parseFloat(tr[1]) || 0; }
-        var pv = parseFloat(getComputedStyle(s).paddingTop) + G - (rt - heroEnd()); s.style.paddingTop = Math.max(0, pv) + 'px'; s.style.marginTop = Math.min(0, pv) + 'px';   // past zero, the section tucks up under the hero
-      } else { var pb = parseFloat(getComputedStyle(s).paddingTop) + G + (window.pjShift || 0) - gap0; s.style.paddingTop = Math.max(0, pb) + 'px'; s.style.marginTop = Math.min(0, pb) + 'px'; }
-    } else {   // phones (2026-12-16): from the headline's last line to the bar, 48px, like between the projects
-      var r0m = s.querySelector('.hs-head-rule');
-      if (r0m) { var rtm = r0m.getBoundingClientRect().top + scrollY; for (var xm = r0m; xm && xm.nodeType === 1; xm = xm.parentElement) { var trm = getComputedStyle(xm).translate.split(' '); if (trm.length > 1) rtm -= parseFloat(trm[1]) || 0; }
-        var pvm = parseFloat(getComputedStyle(s).paddingTop) + 48 - (rtm - heroEnd()); s.style.paddingTop = Math.max(0, pvm) + 'px'; s.style.marginTop = Math.min(0, pvm) + 'px'; }
-      else { var pbm = parseFloat(getComputedStyle(s).paddingTop) + 48 + (window.pjShift || 0) - (tb(head)[0] - heroEnd()); s.style.paddingTop = Math.max(0, pbm) + 'px'; s.style.marginTop = Math.min(0, pbm) + 'px'; }
-    }
-    var PH = matchMedia('(max-width: 640px)').matches;   // phones: 48px above and below each bar
-    var ql = q.querySelector('.ql') || qp, hb = heroEnd(), ht = tb(head)[0], lb = tb(rows[rows.length - 1])[1], qt = tb(ql)[0];
-    var hblk = document.querySelector('.hs-slides') && document.querySelector('.hp-block'); if (hblk) lb = hblk.getBoundingClientRect().bottom + scrollY - (parseFloat((getComputedStyle(hblk).translate.split(' ')[1])) || 0);   // the slider: the gap starts under its picture (and, on phones, its buttons)   /* spaced from the lines of text, not the pictures */
-    var want = PH ? 96 : ((hblk && window.csGap * 2) || (ht - hb));   // desktop: the case studies' own gap (see cs-gap-js); otherwise the same space as around the bar under the headline
-    var pad = parseFloat(getComputedStyle(q).paddingTop) + want - (qt - lb);
-    q.style.paddingTop = pad + 'px';                     // the space above the quote = the space under the headline
-    qt = tb(ql)[0];
-    var cite = q.querySelector('cite'), ab = document.querySelector('.home-about'), intro = document.querySelector('#intro'), cb = 0, it = 0;   // 2026-12-16: a third bar, between the testimonial and the intro
-    if (cite && ab && intro) {
-      ab.style.paddingTop = '';
-      cb = tb(cite)[1]; it = tb(intro)[0];
-      var nk = cite.querySelector('.q-nike');   // the Nike logo under "Design Leader" ends the testimonial
-      if (nk && nk.getClientRects().length) { var nb = nk.getBoundingClientRect().bottom + scrollY, x = nk; while (x && x.nodeType === 1) { var tr = getComputedStyle(x).translate.split(' '); if (tr.length > 1) nb -= parseFloat(tr[1]) || 0; x = x.parentElement; } cb = Math.max(cb, nb); }
-      ab.style.paddingTop = (parseFloat(getComputedStyle(ab).paddingTop) + (PH ? 96 : 2 * G) - (it - cb)) + 'px';   // desktop: 92px above and below this bar too (was the gap around the top bar)   // the same space as under the headline
-      it = tb(intro)[0];
+    if (bars.length < 4) { for (var i = bars.length; i < 4; i++) { var d = document.createElement('div'); d.className = 'home-bar'; d.setAttribute('aria-hidden', 'true'); s.appendChild(d); } bars = s.querySelectorAll(':scope > .home-bar'); }
+    q.style.paddingTop = ''; s.style.paddingTop = ''; s.style.marginTop = ''; blk.style.paddingTop = ''; if (ab) ab.style.paddingTop = '';
+    var PH = matchMedia('(max-width: 640px)').matches, G = 120 * parseFloat(getComputedStyle(h).fontSize) / 122;
+    var ql = q.querySelector('.ql') || qp;
+    // headline -> quote: a bar in the middle, the same space as around the other bars
+    var want = PH ? 96 : ((window.csGap && window.csGap * 2) || 2 * G);
+    var pv = parseFloat(getComputedStyle(s).paddingTop) + want - (tb(ql)[0] - heroEnd());
+    s.style.paddingTop = Math.max(0, pv) + 'px'; s.style.marginTop = Math.min(0, pv) + 'px';
+    // quote -> Projects: no bar (2026-12-20), the space the headline -> Projects had without one (G on desktop, 48px on phones), doubled (2026-12-20)
+    var cb = cite ? tb(cite)[1] : tb(qp)[1], nk = cite && cite.querySelector('.q-nike');
+    if (nk && nk.getClientRects().length) cb = Math.max(cb, nk.getBoundingClientRect().bottom + scrollY - lift(nk));
+    blk.style.paddingTop = (parseFloat(getComputedStyle(blk).paddingTop) + 2 * (PH ? 48 : G) - (tb(head)[0] - cb)) + 'px';
+    var ht = tb(head)[0], hb = heroEnd(), qt = tb(ql)[0];
+    // slides -> About intro: as the quote -> intro had
+    var lb = blk.getBoundingClientRect().bottom + scrollY - lift(blk), it = 0;
+    if (ab && intro) { ab.style.paddingTop = (parseFloat(getComputedStyle(ab).paddingTop) + (PH ? 96 : 2 * G) - (tb(intro)[0] - lb)) + 'px'; it = tb(intro)[0]; }
+    // Resume (2026-12-20): a bar above it like Projects (the same space, the bar in the middle), and the bar under it goes;
+    // Resume to Nike: the same space as Projects to the first project
+    var res = document.querySelector('#resume'), rb = res && res.querySelector(':scope > b'), ra = res && res.querySelector('a'), rr = res && res.querySelector('.res-rule'), ie = 0, rt = 0;
+    if (res && rb && ra && rr && intro) {
+      res.style.marginTop = '';
+      var mt0 = parseFloat(getComputedStyle(res).marginTop);
+      var sy = parseFloat((getComputedStyle(ab || res).scale.split(' ')[1])) || 1;   // the About text is stretched 1.25x: layout space shows 1.25x
+      ie = tb(intro, true)[1]; res.style.marginTop = (mt0 + (2 * (PH ? 48 : G) - (tb(rb)[0] - ie)) / sy) + 'px'; rt = tb(rb)[0];
+      rr.style.setProperty('margin-top', '0px', 'important'); rr.style.setProperty('margin-bottom', '0px', 'important');
+      var qls = q.querySelectorAll('.ql'), lastq = qls.length ? qls[qls.length - 1] : qp;   // Resume to Nike = the quote to Design Leader (baseline to letters)
+      var T = cite ? tb(cite)[0] - base(lastq) : (PH ? 24 : 48);
+      var g0 = tb(ra)[0] - base(rb);
+      rr.style.setProperty('margin-bottom', ((T - g0) / sy) + 'px', 'important');   // the About text is drawn 1.25x taller
     }
     var sr = { top: s.getBoundingClientRect().top + scrollY }, cs = getComputedStyle(s), left = parseFloat(cs.paddingLeft), width = s.clientWidth - left - parseFloat(cs.paddingRight);
-    [[hb, ht], [lb, qt], [cb, it]].forEach(function (g, i) {
-      if (!g[0] || i === 0) { bars[i].style.display = 'none'; return; }   /* slider version: no bar above Case Studies */ bars[i].style.display = '';
+    [[hb, qt], [cb, ht], [lb, it], [ie, rt]].forEach(function (g, i) {
+      if (!g[0] || !g[1]) { bars[i].style.display = 'none'; return; } bars[i].style.display = '';
       var st = bars[i].style; st.left = left + 'px'; st.width = width + 'px'; st.top = ((g[0] + g[1]) / 2 - sr.top - .75) + 'px';
     });
   }
@@ -4269,9 +4284,9 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
     var t = sl.querySelector('.hp-t'), lap = sl.querySelector('.hs-img');
     for (var k = 0; k < 2; k++) {
       var rb = r.getBoundingClientRect(), mt = parseFloat(getComputedStyle(r).marginTop), st = document.querySelector('.hs-stage'), mb = parseFloat(getComputedStyle(st).marginTop);
-      r.style.setProperty('--ur-t', Math.max(0, mt + BP - ((rb.top - ty(r)) - (ink(h, false, 'Proects')[1] - ty(h)))) + 'px');
+      r.style.setProperty('--ur-t', Math.max(0, mt + BP / 4 - ((rb.top - ty(r)) - (ink(h, false, 'Proects')[1] - ty(h)))) + 'px');
       var top = inkB(t)[0] - ty(t); if (lap && !matchMedia('(max-width: 640px)').matches) top = Math.min(top, lap.getBoundingClientRect().top + scrollY - ty(lap));
-      st.style.setProperty('--ur-b', Math.max(0, mb + G - (top - (r.getBoundingClientRect().bottom + scrollY - ty(r)))) + 'px');
+      st.style.setProperty('--ur-b', Math.max(0, mb + G / 4 - (top - (r.getBoundingClientRect().bottom + scrollY - ty(r)))) + 'px');
     }
     /* 2026-12-17: the quote to Design Leader, and Resume to the company names: the same space as Projects to its bar (48px desktop, 24px phones), letters to letters */
     var q = document.querySelector('.hp-quote'), qls = q && q.querySelectorAll('.ql'), cite = q && q.querySelector('cite'), rb = document.querySelector('#resume > b'), ra = document.querySelector('#resume a');
