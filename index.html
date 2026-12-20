@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script id="gaps-pending">document.documentElement.classList.add("gaps-pending"); setTimeout(function () { document.documentElement.classList.remove("gaps-pending"); }, 2500);   /* 2026-12-17: until under-rule-js places Projects and its bar (safety: shown after 2.5s regardless) */</script>
-<style id="gaps-pending-css">html.gaps-pending .hs-top, html.gaps-pending .hs-under-rule, html.gaps-pending .hs-stage, html.gaps-pending .home-bar { visibility: hidden !important; }</style>
+<style id="gaps-pending-css">html.gaps-pending .hs-top, html.gaps-pending .hs-under-rule, html.gaps-pending .hs-stage, html.gaps-pending .home-bar, html.gaps-pending .hp-quote, html.gaps-pending .home-about { visibility: hidden !important; }</style>
 
 <meta charset="utf-8">
 <script id="dark-only">try { sessionStorage.removeItem('theme'); localStorage.removeItem('theme'); } catch (e) {}   /* 2026-12-16: dark mode only; any saved Light or Blue choice is cleared before the theme script reads it */</script>
@@ -1811,6 +1811,10 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 <style id="no-under-rule">html:not(#x) .hs-under-rule, html:not(#x) .res-rule { visibility: hidden !important; }</style>
 <style id="gray-labels">html:not([data-theme="light"]):not(#x):not(#y) .hp-quote cite, html:not([data-theme="light"]):not(#x):not(#y) .hp-quote cite *, html:not([data-theme="light"]):not(#x):not(#y) .hp-head, html:not([data-theme="light"]):not(#x):not(#y) .hp-head *, html:not([data-theme="light"]):not(#x):not(#y) #resume > b, html:not([data-theme="light"]):not(#x):not(#y) #resume > b * { color: #999999 !important; }</style>
 <style id="gray-nike">html:not([data-theme="light"]):not(#x):not(#y) .hp-quote .q-nike { background: #999999 !important; -webkit-mask: url(face-loader/nike-logo-light.png) center / contain no-repeat; mask: url(face-loader/nike-logo-light.png) center / contain no-repeat; }</style>
+<style id="hs-dates">   /* 2026-12-20: the year beside the company, in the case pages' meta gray (the company's color) */
+  .hs-co .hs-date { color: inherit; white-space: nowrap; }
+  .hs-co .hs-date::before { content: "/"; margin: 0 .5em; color: #555; }   /* Nike / 2025: the slash dark gray like the case pages' meta (#555) */
+</style>
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true">
@@ -2171,22 +2175,22 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   <div class="hs-stage">
   <div class="hs-slides">
     <div class="hs-slide is-on">
-      <span class="hs-text"><span class="hs-title"><span class="hp-t">AI sales tools for reps to drive Nike’s B2B <span class="ws-d">sales</span><span class="ws-m">business</span>.</span></span><span class="hs-co">Nike</span><a class="hs-view" href="nike-ai-sales-tool.html">View Project</a></span>
+      <span class="hs-text"><span class="hs-title"><span class="hp-t">AI sales tools for reps to drive Nike’s B2B <span class="ws-d">sales</span><span class="ws-m">business</span>.</span></span><span class="hs-co">Nike<span class="hs-date">2025</span></span><a class="hs-view" href="nike-ai-sales-tool.html">View Project</a></span>
       <span class="hs-img"><iframe data-src="hero-nike-ai-sales-tool.html" title="Storybuilder, an AI tool for Nike’s sales teams, on a laptop" loading="lazy" tabindex="-1" scrolling="no"></iframe></span>
     </div>
     <div class="hs-rule hs-sep-rule" aria-hidden="true"></div>
     <div class="hs-slide">
-      <span class="hs-text"><span class="hs-title"><span class="hp-t">Making Nike B2B product alerts easy to manage.</span></span><span class="hs-co">Nike</span><a class="hs-view" href="nike-product-alerts.html">View Project</a></span>
+      <span class="hs-text"><span class="hs-title"><span class="hp-t">Making Nike B2B product alerts easy to manage.</span></span><span class="hs-co">Nike<span class="hs-date">2024</span></span><a class="hs-view" href="nike-product-alerts.html">View Project</a></span>
       <span class="hs-img"><iframe data-src="hero-nike-product-alerts.html" title="The Nike B2B product alerts page on a laptop" loading="lazy" tabindex="-1" scrolling="no"></iframe></span>
     </div>
     <div class="hs-rule hs-sep-rule" aria-hidden="true"></div>
     <div class="hs-slide">
-      <span class="hs-text"><span class="hs-title"><span class="hp-t"><span class="ws-d">Simplifying vaccine inventory at 5k+ clinics</span><span class="ws-m">Making inventory management easier in 5000+ clinics</span>.</span></span><span class="hs-co">VaxCare</span><a class="hs-view" href="vaxcare.html">View Project</a></span>
+      <span class="hs-text"><span class="hs-title"><span class="hp-t"><span class="ws-d">Simplifying vaccine inventory at 5k+ clinics</span><span class="ws-m">Making inventory management easier in 5000+ clinics</span>.</span></span><span class="hs-co">VaxCare<span class="hs-date">2019</span></span><a class="hs-view" href="vaxcare.html">View Project</a></span>
       <span class="hs-img"><iframe data-src="hero-vaxcare.html" title="The VaxCare inventory screen on its stand" loading="lazy" tabindex="-1" scrolling="no"></iframe></span>
     </div>
     <div class="hs-rule hs-sep-rule" aria-hidden="true"></div>
     <div class="hs-slide">
-      <span class="hs-text"><span class="hs-title"><span class="hp-t">Designing a self-driving experience for VinFast.</span></span><span class="hs-co">VinFast</span><a class="hs-view" href="autonomous-car.html">View Project</a></span>
+      <span class="hs-text"><span class="hs-title"><span class="hp-t">Designing a self-driving experience for VinFast.</span></span><span class="hs-co">VinFast<span class="hs-date">2021</span></span><a class="hs-view" href="autonomous-car.html">View Project</a></span>
       <span class="hs-img hs-img-car"><iframe data-src="hero-autonomous-car.html" title="The VinFast VF 8" loading="lazy" tabindex="-1" scrolling="no"></iframe></span>
     </div>
   </div>
@@ -4286,7 +4290,7 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
       var rb = r.getBoundingClientRect(), mt = parseFloat(getComputedStyle(r).marginTop), st = document.querySelector('.hs-stage'), mb = parseFloat(getComputedStyle(st).marginTop);
       r.style.setProperty('--ur-t', Math.max(0, mt + BP / 4 - ((rb.top - ty(r)) - (ink(h, false, 'Proects')[1] - ty(h)))) + 'px');
       var top = inkB(t)[0] - ty(t); if (lap && !matchMedia('(max-width: 640px)').matches) top = Math.min(top, lap.getBoundingClientRect().top + scrollY - ty(lap));
-      st.style.setProperty('--ur-b', Math.max(0, mb + G / 4 - (top - (r.getBoundingClientRect().bottom + scrollY - ty(r)))) + 'px');
+      st.style.setProperty('--ur-b', Math.max(0, mb + G / 3 - (top - (r.getBoundingClientRect().bottom + scrollY - ty(r)))) + 'px');
     }
     /* 2026-12-17: the quote to Design Leader, and Resume to the company names: the same space as Projects to its bar (48px desktop, 24px phones), letters to letters */
     var q = document.querySelector('.hp-quote'), qls = q && q.querySelectorAll('.ql'), cite = q && q.querySelector('cite'), rb = document.querySelector('#resume > b'), ra = document.querySelector('#resume a');
@@ -4305,7 +4309,7 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
     if (window.placeHomeBars) window.placeHomeBars();
   }
   fit(); requestAnimationFrame(fit);
-  setTimeout(function () { fit(); requestAnimationFrame(function () { document.documentElement.classList.remove('gaps-pending'); }); }, 320);   /* placed, and the page above has settled: show them (below the first screen, so the wait isn't seen) */   /* 2026-12-17: right away, before the first paint, so the gap doesn't start big and then shrink */
+  setTimeout(function () { fit(); if (window.placeHomeBars) window.placeHomeBars(); requestAnimationFrame(function () { document.documentElement.classList.remove('gaps-pending'); }); }, 320);   /* 2026-12-20: the quote and About are placed before they show too */   /* placed, and the page above has settled: show them (below the first screen, so the wait isn't seen) */   /* 2026-12-17: right away, before the first paint, so the gap doesn't start big and then shrink */
   [300, 1300, 2700, 4100].forEach(function (ms) { setTimeout(fit, ms); });
   if (document.fonts) { document.fonts.ready.then(fit); document.fonts.addEventListener('loadingdone', function () { setTimeout(fit, 50); }); }   /* the font can arrive late on a first visit */
   addEventListener('load', function () { setTimeout(fit, 50); }); addEventListener('loader:done', function () { setTimeout(fit, 50); });
