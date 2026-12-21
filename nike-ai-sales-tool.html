@@ -1231,7 +1231,16 @@
   .nc:not(.run) .nc-toast { display: none; }
   .nc-x svg { width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
   .nc-msgs { left: 0; right: 0; top: 0; height: calc(744 * var(--u)); }
-  .nc-msgs > * { position: absolute; }
+  /* the messages stack in a column, each pushed down by the one above it, so a bubble whose text wraps to an extra line
+     never runs into the next one; the margins keep the spacing from the Figma video */
+  .nc-msgs { display: flex; flex-direction: column; align-items: flex-start; padding-top: calc(92 * var(--u)); }
+  .nc-msgs > * { position: relative; flex-shrink: 0; }
+  .nc-msgs > .nc-b.me { margin-top: calc(20 * var(--u)); align-self: flex-end; }
+  .nc-msgs > .nc-think { margin-top: calc(32 * var(--u)); }
+  .nc-msgs > .nc-reply { margin-top: calc(-35 * var(--u)); }   /* NikeAI's answer takes the place of "Looking at your plan…" */
+  .nc-msgs > .nc-cards { margin-top: calc(43 * var(--u)); align-self: stretch; left: 0; right: 0; margin-left: calc(24 * var(--u)); margin-right: calc(24 * var(--u)); }
+  .nc-msgs > .nc-acts2 { margin-top: calc(15 * var(--u)); }
+  .nc-msgs > .nc-confirm { margin-top: calc(18 * var(--u)); }
   .nc-b { max-width: calc(330 * var(--u)); padding: calc(13 * var(--u)) calc(18 * var(--u)); border-radius: calc(16 * var(--u)); font-size: calc(18 * var(--u)); line-height: 1.32; }
   .nc-b.ai { left: calc(24 * var(--u)); background: #1f1f1f; border-bottom-left-radius: calc(4 * var(--u)); }
   .nc-b.me { right: calc(24 * var(--u)); max-width: calc(320 * var(--u)); background: #d6ff40; color: #0a0a0a; border-bottom-right-radius: calc(4 * var(--u)); }
@@ -2962,16 +2971,16 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
       <div class="nc-store"><video src="assets/nike/chat/store.mp4" poster="assets/nike/chat/store.jpg" muted playsinline preload="auto" aria-hidden="true"></video><span class="nc-chip"><i></i>Virtual store &middot; SU26 floor set</span></div>
       <div class="nc-ai">
         <div class="nc-msgs">
-          <span class="nc-b ai nc-greet" style="top:calc(92 * var(--u))">How can I help you today?</span>
-          <span class="nc-b me" style="top:calc(160 * var(--u))">I have an extra $50,000 OTB. What should we add for Valentine&#8217;s&nbsp;Day?</span>
-          <span class="nc-think" style="top:calc(266 * var(--u))">Looking at your plan&#8230;</span>
-          <span class="nc-b ai nc-reply" style="top:calc(252 * var(--u))">Nike&#8217;s <i>Pairs For Lovers</i> styles would be perfect for you. Would you like me to add these to your&nbsp;plan?</span>
-          <span class="nc-cards" style="top:calc(392 * var(--u))">
+          <span class="nc-b ai nc-greet">How can I help you today?</span>
+          <span class="nc-b me">I have an extra $50,000 OTB. What should we add for Valentine&#8217;s&nbsp;Day?</span>
+          <span class="nc-think">Looking at your plan&#8230;</span>
+          <span class="nc-b ai nc-reply">Nike&#8217;s <i>Pairs For Lovers</i> styles would be perfect for you. Would you like me to add these to your&nbsp;plan?</span>
+          <span class="nc-cards">
             <span class="nc-card"><span class="im"><img src="assets/nike/chat/ld1.png" alt=""></span><span class="tx"><b>Nike LD-1000</b><span>HQ3610-600</span><span class="g">Men&#8217;s Shoe</span><em class="ok">50 of 50 <i>Assets Ready</i></em><em class="src">Source: DAM</em></span></span>
             <span class="nc-card"><span class="im"><img src="assets/nike/chat/ld2.png" alt=""></span><span class="tx"><b>Nike LD-1000</b><span>HQ3611-601</span><span class="g">Women&#8217;s Shoe</span><em class="ok">50 of 50 <i>Assets Ready</i></em><em class="src">Source: AV</em></span></span>
           </span>
-          <span class="nc-acts2" style="top:calc(720 * var(--u))"><span class="nc-yes"><span>Yes, Add to My Plan</span><span>Added to Your Plan &#10003;</span></span><span class="nc-no">No, I&#8217;m Okay</span></span>
-          <span class="nc-b ai nc-confirm" style="top:calc(788 * var(--u))">Done. I added 900 pairs across both styles, $49,500 of your&nbsp;OTB.</span>
+          <span class="nc-acts2"><span class="nc-yes"><span>Yes, Add to My Plan</span><span>Added to Your Plan &#10003;</span></span><span class="nc-no">No, I&#8217;m Okay</span></span>
+          <span class="nc-b ai nc-confirm">Done. I added 900 pairs across both styles, $49,500 of your&nbsp;OTB.</span>
         </div>
         <div class="nc-head"><svg><use href="#sb-ai"/></svg>NikeAI</div>
         <span class="nc-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6L18 18M18 6L6 18"/></svg></span>
