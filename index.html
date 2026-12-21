@@ -1812,6 +1812,8 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 <style id="nav-bar-fade">   /* the line under the nav: solid, from margin to margin, in line with the nav items (2026-12-21; was faded out to the window edges) */
   html:not(#x) .header::after { left: calc(36px + var(--g, 0px)) !important; right: calc(36px + var(--g, 0px)) !important; height: 1.5px !important; bottom: -1.5px !important; border-radius: 99px; background-image: none !important; -webkit-mask: none; mask: none; }   /* the same as the gray bars on the pages: 1.5px, rounded ends */
   @media (max-width: 900px) { html:not(#x) .header::after { left: 16px !important; right: 16px !important; } }
+  html:not(#x) .header::after { translate: 0 var(--line-snap, 0px); }   /* lands on a whole screen pixel (see bar-snap) */
+  html:not(#x) .drop-bar { height: 1.5px !important; border-radius: 99px; background: #2b2b2b !important; }   /* the bar that slides down with the Projects menu: like the other gray bars (2026-12-21; was 2px) */
 </style>
 <style id="no-under-rule">html:not(#x) .hs-under-rule, html:not(#x) .res-rule { visibility: hidden !important; }</style>
 <style id="gray-labels">html:not([data-theme="light"]):not(#x):not(#y) .hp-quote cite, html:not([data-theme="light"]):not(#x):not(#y) .hp-quote cite *, html:not([data-theme="light"]):not(#x):not(#y) .hp-head, html:not([data-theme="light"]):not(#x):not(#y) .hp-head *, html:not([data-theme="light"]):not(#x):not(#y) #resume > b, html:not([data-theme="light"]):not(#x):not(#y) #resume > b * { color: #999999 !important; }</style>
@@ -3887,6 +3889,7 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
       if (!g[0] || !g[1]) { bars[i].style.display = 'none'; return; } bars[i].style.display = '';
       var st = bars[i].style; st.left = left + 'px'; st.width = width + 'px'; st.top = ((g[0] + g[1]) / 2 - sr.top - .75) + 'px';
     });
+    if (window.snapBars) window.snapBars();
     // the end of the page (2026-12-21): under the last company, the same room as under the headline (its first letter's
     // distance from the left edge on desktop, 32px on phones), from the baseline to the bottom of the page
     var rl = res && res.querySelectorAll('a'), la = rl && rl.length ? rl[rl.length - 1] : null;
@@ -4357,6 +4360,30 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
   var started = false; function go() { if (started) return; started = true; requestAnimationFrame(function () { setTimeout(next, 50); }); }
   var L = document.getElementById('loader');
   if (!L || !L.isConnected) go(); else { addEventListener('loader:done', go, { once: true }); setTimeout(go, 16000); }   /* in case the loader never reports */
+})();
+</script>
+<script id="bar-snap">   /* every gray bar (1.5px) sits on a whole screen pixel: at a fraction of one, the screen smears it over an extra
+   row and it looks thicker and lighter than the others (2026-12-21) */
+(() => {
+  const shift = el => { let d = 0; for (let x = el; x && x.nodeType === 1; x = x.parentElement) { const c = getComputedStyle(x), t = c.translate.split(' ');
+    if (t.length > 1) d += parseFloat(t[1]) || 0; const m = /^matrix\(([^)]+)\)/.exec(c.transform); if (m) d += parseFloat(m[1].split(',')[5]) || 0; } return d; };   // leave out the rise and float-in animations
+  function snap() {
+    const k = window.devicePixelRatio || 1;
+    document.querySelectorAll('.home-bar, .hs-sep-rule, .rule').forEach(b => {
+      b.style.translate = '';
+      if (!b.getClientRects().length) return;
+      const y = b.getBoundingClientRect().top - shift(b) + scrollY, d = Math.round(y * k) / k - y;
+      if (Math.abs(d) > .001) b.style.translate = '0 ' + d.toFixed(3) + 'px';
+    });
+    const h = document.querySelector('.header');   // the nav line: up onto the pixel at or above the header's bottom, so no gap opens under the header
+    if (h) { const y = h.getBoundingClientRect().bottom; h.style.setProperty('--line-snap', (Math.floor(y * k + .001) / k - y).toFixed(3) + 'px'); }
+  }
+  window.snapBars = snap;
+  let t; const soon = ms => { clearTimeout(t); t = setTimeout(snap, ms); };
+  addEventListener('load', () => { snap(); setTimeout(snap, 1900); setTimeout(snap, 3200); });
+  addEventListener('resize', () => soon(350));
+  document.fonts && document.fonts.ready.then(() => soon(700));
+  if (window.ResizeObserver) new ResizeObserver(() => soon(250)).observe(document.body);   // anything that moves the page moves the bars
 })();
 </script>
 </body>
