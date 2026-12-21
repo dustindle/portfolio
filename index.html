@@ -586,7 +586,7 @@
      negative margin moves it down without changing its 'bottom', which the sizing script reads, so the size and line
      breaks stay as they were; the script then stretches the letters taller to reach up to just under the header. */
   @media (min-width: 641px) { .hero h1 { margin-bottom: calc(-43 * var(--u)); transform-origin: left bottom; } }   /* tablets: 91 -> 48 */
-  @media (min-width: 901px) { .hero h1 { margin-bottom: calc(-36.74 * var(--u)); } }   /* desktop: 96.74 -> 60 (2026-12-16; was 48, then 72) */
+  @media (min-width: 901px) { .hero h1 { margin-bottom: calc(-60.04 * var(--u)); } }   /* desktop: the last line's baseline sits as far from the bottom of the window as the "t" sits from its left edge (36.7; 2026-12-21; was 60, 48, then 72) */
   @media (min-width: 641px) { .hero { overflow-y: clip; } }   /* the stretched last line's box hangs a hair past the window (the letters don't), which made the page scroll 1px */
   @media (max-width: 640px) { .hero { padding-bottom: 32px; } }   /* phones: last line 32px up */
   /* the case study you're on: the same dark gray circle as the section nav, in the margin left of its number; its name stays white */
@@ -2757,8 +2757,26 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     h.style.setProperty('font-size', f + 'px', 'important');
     for (let n = 0; n < 40 && lineKey() !== LINES; n++) { f -= .25; h.style.setProperty('font-size', f + 'px', 'important'); }
     h.style.scale = '1 ' + STRETCH; unstretchGif(STRETCH);
+    if (innerWidth >= 901) sitLow();
     makeRoom();
   };
+  // desktop (2026-12-21): the last line's baseline sits as far above the bottom of the window as the first letter sits from its
+  // left edge. Where the baseline lands in the box moves with the text size, so it's measured right after the size is set
+  function sitLow() {
+    h.style.removeProperty('margin-bottom');
+    const walk = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), r = document.createRange();
+    let t, last = null, at = 0, left = Infinity;
+    while ((t = walk.nextNode())) for (let i = 0; i < t.length; i++) { if (!t.data[i].trim()) continue; last = t; at = i;
+      r.setStart(t, i); r.setEnd(t, i + 1); const q = r.getClientRects()[0]; if (q) left = Math.min(left, q.left); }
+    if (!last) return;
+    const mark = document.createElement('span'); mark.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+    const rest = last.splitText(at + 1); last.parentNode.insertBefore(mark, rest);
+    const above = h.getBoundingClientRect().bottom - mark.getBoundingClientRect().bottom;   // baseline to the box's bottom (the stretch grows up from there); measured inside the box, so the float-in doesn't count
+    mark.remove(); last.appendData(rest.data); rest.remove();
+    const ink = left - h.getBoundingClientRect().left + h.offsetLeft + parseFloat(getComputedStyle(h).fontSize) * .008;   // the "t" starts a hair inside its box
+    const gap = hero.offsetHeight - (h.offsetTop + h.offsetHeight) + above;
+    h.style.marginBottom = (parseFloat(getComputedStyle(h).marginBottom) - (ink - gap)).toFixed(2) + 'px';
+  }
   // phones (2026-12-16): the extra height was measured once, before the photo and the final text size settled, and stuck, pushing the
   // headline below the fold at random. Measure it again once things settle, and whenever the headline's size changes
   window.heroRoom = () => { if (innerWidth >= 641) return; hero.style.removeProperty('min-height'); makeRoom(); };
