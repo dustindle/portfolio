@@ -1223,6 +1223,8 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   .home-projects { padding: calc(120 * var(--u)) calc(36 * var(--u)) calc(160 * var(--u)); font-weight: 550; letter-spacing: -0.04em;
                    line-height: .754; color: var(--gray); }
   @media (max-width: 640px) { .home-projects { padding: 72px 16px 96px; } }   /* phones: the same size as the headline too (the script copies it) */
+  .home-projects { padding-bottom: calc(43 * var(--u)); }   /* the page ends with the same room under the resume as under the headline (2026-12-21; was 160) */
+  @media (max-width: 640px) { .home-projects { padding-bottom: 32px; } }   /* phones: like the headline's 32px (was 96) */
   .hp-head, .hp-list a { display: block; padding-top: .2em; }                      /* room for the 1.25x stretch */
   .hp-t { display: inline-block; transform-origin: left bottom; scale: 1 1.25; }   /* drawn 1.25x taller, like the headline */
   .hp-head { font: inherit; font-style: italic; font-weight: 550; color: #e2e2e2; margin: 0 0 .3em; }
@@ -3881,6 +3883,15 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
       if (!g[0] || !g[1]) { bars[i].style.display = 'none'; return; } bars[i].style.display = '';
       var st = bars[i].style; st.left = left + 'px'; st.width = width + 'px'; st.top = ((g[0] + g[1]) / 2 - sr.top - .75) + 'px';
     });
+    // the end of the page (2026-12-21): under the last company, the same room as under the headline (its first letter's
+    // distance from the left edge on desktop, 32px on phones), from the baseline to the bottom of the page
+    var rl = res && res.querySelectorAll('a'), la = rl && rl.length ? rl[rl.length - 1] : null;
+    if (la) {
+      s.style.paddingBottom = '';
+      var end = s.getBoundingClientRect().bottom + scrollY - lift(s);
+      var want2 = PH ? 32 : h.getBoundingClientRect().left + parseFloat(getComputedStyle(h).fontSize) * .008;
+      s.style.paddingBottom = Math.max(0, parseFloat(getComputedStyle(s).paddingBottom) + want2 - (end - base(la))) + 'px';
+    }
   }
   window.placeHomeBars = place;
   var timer; function soon(ms) { clearTimeout(timer); timer = setTimeout(place, ms); }
