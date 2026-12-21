@@ -3893,7 +3893,7 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
     if (la) {
       s.style.paddingBottom = '';
       var end = s.getBoundingClientRect().bottom + scrollY - lift(s);
-      var want2 = PH ? 32 : h.getBoundingClientRect().left + parseFloat(getComputedStyle(h).fontSize) * .008;
+      var want2 = 2 * (PH ? 32 : h.getBoundingClientRect().left + parseFloat(getComputedStyle(h).fontSize) * .008);   // doubled (2026-12-21)
       s.style.paddingBottom = Math.max(0, parseFloat(getComputedStyle(s).paddingBottom) + want2 - (end - base(la))) + 'px';
     }
   }
