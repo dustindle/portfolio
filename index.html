@@ -1143,7 +1143,8 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   .hl-gif  { --h: 1.26; }   /* like the hand: reaches a little above the letters */   /* like the hand: reaches a little above the letters */
   @media (max-width: 640px) { .hl-gif { --h: 1.3; } }
   .hl-gif.hl-hat { --h: calc(1.26 * 820 / 760); }   /* 60px of room above the photo since the Ski Bum Cowboy beanie (2026-12-15; was 24px, 784) */   /* hats test: 24px of room above the photo for the hat's top; same width, same bottom */
-  @media (max-width: 640px) { .hl-gif.hl-hat { --h: calc(1.3 * 820 / 760); } }   /* phones: after "I'm a product", as big as fits on that line */
+  @media (max-width: 640px) { .hl-gif.hl-hat { --h: calc(1.3 * 820 / 760); } }
+  @media (min-width: 901px) { .hero h1 .hl-gif { --h: calc(1.26 * 1.15); } .hero h1 .hl-gif.hl-hat { --h: calc(1.26 * 820 / 760 * 1.15); } }   /* desktop: my photo 15% bigger (2026-12-21) */   /* phones: after "I'm a product", as big as fits on that line */
   /* same gap on both sides of every picture (0.24em, the gap after the photo).
      Pictures sit right after a word with no space, so the left gap is all margin;
      a word space (about .19em) follows each one, so the right margin only adds .05em. */
