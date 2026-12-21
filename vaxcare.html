@@ -1723,7 +1723,10 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 <style id="brighter-bars">  /* 2026-12-17: the gray bars a little brighter (#1c1c1c / #1f1f1f -> #2b2b2b) so they don't get lost on a dim phone; these three have the color written in directly */
   html:not([data-theme="light"]) .drop-bar, html:not([data-theme="light"]) .nav-bar, html:not([data-theme="light"]) .header::after, html:not([data-theme="light"]) .rule, html:not([data-theme="light"]) main.cs .ov::after { background-color: #2b2b2b !important; }
 </style>
-<style id="nav-bar-fade">html:not(#x) .header::after { --pm: calc(108 * var(--u)); left: 0 !important; right: 0 !important; background-image: none !important; -webkit-mask: linear-gradient(to right, transparent, #000 var(--pm), #000 calc(100% - var(--pm)), transparent); mask: linear-gradient(to right, transparent, #000 var(--pm), #000 calc(100% - var(--pm)), transparent); } @media (max-width: 640px) { html:not(#x) .header::after { --pm: 48px; } }</style>
+<style id="nav-bar-fade">   /* the line under the nav: solid, from margin to margin, in line with the nav items (2026-12-21; was faded out to the window edges) */
+  html:not(#x) .header::after { left: calc(36px + var(--g, 0px)) !important; right: calc(36px + var(--g, 0px)) !important; height: 1.5px !important; bottom: -1.5px !important; border-radius: 99px; background-image: none !important; -webkit-mask: none; mask: none; }   /* the same as the gray bars on the pages: 1.5px, rounded ends */
+  @media (max-width: 900px) { html:not(#x) .header::after { left: 16px !important; right: 16px !important; } }
+</style>
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true">
