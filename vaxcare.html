@@ -2769,6 +2769,10 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     win.querySelectorAll('.count-card').forEach((c, i, all) => c.classList.toggle('done', i < all.length - 1));
     win.querySelector('.count-amt').textContent = '$29,890.00'; win.querySelector('.count-bar').style.setProperty('--done', '80%');
   });
+  // the two flows (One-Tap Start, the screensaver) share one clock, so their loading logos spin at the same moment (2026-12-21).
+  // It runs while either is in view; each loop adds its waits up on it, so the two never drift apart.
+  const flowClock = { t: 0, seen: new Set(), last: performance.now() };
+  setInterval(() => { const now = performance.now(); if (new URLSearchParams(location.search).has('video') || (flowClock.seen.size && !document.hidden)) flowClock.t += now - flowClock.last; flowClock.last = now; }, 50);
   function runFlow(shot) {
     const scr = shot.querySelector('.scr') || shot, count = scr.querySelector('.count'), intro = scr.querySelector('.count-intro'), blank = scr.querySelector('.count-blank');
     const SAVER = shot.matches('.saver');                // the screensaver: tap Start Count
@@ -2776,13 +2780,17 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
     const VIDEO = !SAVER && REC;   // the Figma video: the notification leads in
     if (!SAVER) document.documentElement.classList.toggle('video', VIDEO);
     const homePress = scr.querySelector('.home-press'), rows = scr.querySelector('.feed.home .feed-rows'), tap = scr.querySelector('.tap'), dot = tap.querySelector('.dot'), ring = tap.querySelector('.ring');
-    let seen = true;
-    watchSeen(shot, v => seen = v);
-    // time only runs while the screen is in view
+    flowClock.seen.add(shot);
+    watchSeen(shot, v => v ? flowClock.seen.add(shot) : flowClock.seen.delete(shot));
+    // time only runs while a flow is in view, on the shared clock
+    // a flow that starts later joins the shared loop at its next turn (one loop = 7550ms of waits below), keeping at
+    // least 1.7s of rest first so the screensaver can load in
+    const LOOP = 7550;
+    let at = REC ? flowClock.t : Math.ceil((flowClock.t - 1200) / LOOP) * LOOP;
     const wait = ms => new Promise(done => {
-      let left = ms, last = performance.now();
-      const tick = () => { const now = performance.now(); if (REC || (seen && !document.hidden)) left -= now - last; last = now; left <= 0 ? done() : setTimeout(tick, 50); };
-      setTimeout(tick, 50);
+      at += ms;
+      const tick = () => flowClock.t >= at ? done() : setTimeout(tick, 16);
+      tick();
     });
     const press = (x, y) => {                            // x, y on the 2000 × 1134 screen, or an element to tap the middle of
       if (x instanceof Element) { const b = x.getBoundingClientRect(), r = scr.getBoundingClientRect(); x = (b.left + b.width / 2 - r.left) / r.width * 2000; y = (b.top + b.height / 2 - r.top) / r.height * 1134; }
@@ -2801,7 +2809,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
           btn.classList.add('press'); press(btn);
           await wait(200); btn.classList.remove('press');   // …and up
         } else if (!VIDEO) {
-          await wait(700);
+          await wait(2900);                              // rests as long as the screensaver, so both loops are the same length
           homePress.classList.add('on');                 // Count Inventory on the homepage: down…
           press(1830.4, 406.4);
           await wait(200); homePress.classList.remove('on');   // …and up
