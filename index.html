@@ -1822,6 +1822,11 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
   .hs-co .hs-date { color: inherit; white-space: nowrap; }
   .hs-co .hs-date::before { content: "/"; margin: 0 .5em; color: #555; }   /* Nike / 2025: the slash dark gray like the case pages' meta (#555) */
 </style>
+<style id="res-gap">   /* 2026-12-22: Resume to Nike, the same space as the quote to Design Leader. The measured version worked out to a
+   straight line in the text size (within 1px at every width), so it's fixed here and can't come out wrong */
+  html:not(#x) #resume .res-rule { margin-bottom: calc(36.88px - .761em) !important; }
+  @media (max-width: 640px) { html:not(#x) #resume .res-rule { margin-bottom: calc(17.61px - .7453em) !important; } }
+</style>
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true">
@@ -2171,7 +2176,7 @@ html[data-theme="light"] .theme-toggle button[aria-pressed="false"]:hover, html[
 
 <section class="home-projects" aria-labelledby="hp-head">   <!-- test (2026-12-14): the projects right under the headline -->
   <figure class="hp-quote">   <!-- the testimonial from the About page -->
-    <blockquote><p><span class="q-first"><span class="ql"><span class="hang">“</span>What stands out [about</span> <span class="ql">Dustin]<br class="q-dbr"> is his combination</span></span> <span class="ql"><span class="q-nb"><span class="q-knife q-knife-c q-mt" aria-hidden="true"></span>of</span> <span class="q-d">craft, creativity,</span><span class="q-m">creativity, craft,</span> and</span> <span class="ql">curiosity. He pushes the</span> <span class="ql">work beyond the obvious</span> <span class="ql">&amp; brings fresh, <span class="q-nb"><span class="q-snow q-snow-2" aria-hidden="true"><i><b class="sp1"></b><b class="sp2"></b><b class="sp3"></b></i></span>original<span class="q-snow" aria-hidden="true"><i><b class="sp1"></b><b class="sp2"></b><b class="sp3"></b></i></span></span></span> <span class="ql"><span class="nowrap-obj q-nb q-ideas"><span class="nowrap-obj">ideas<span class="q-cloud" aria-hidden="true"><i class="qc1"></i><i class="qc2"></i><i class="qc3"></i></span></span> to the</span> table.<span class="q-close">”</span></span><span class="q-cloud q-cloud-m" aria-hidden="true"><i class="qc1"></i><i class="qc2"></i><i class="qc3"></i></span> <cite>Design Leader<span class="q-nike" role="img" aria-label="Nike"></span></cite></p></blockquote>
+    <blockquote><p><span class="q-first"><span class="ql"><span class="hang">“</span>What stands out [about</span> <span class="ql">Dustin]<br class="q-dbr"> is his combination</span></span> <span class="ql"><span class="q-nb"><span class="q-knife q-knife-c q-mt" aria-hidden="true"></span>of</span> <span class="q-d">craft, creativity,</span><span class="q-m">creativity, craft,</span> and</span> <span class="ql">curiosity. He pushes the</span> <span class="ql">work beyond the obvious</span> <span class="ql">&amp; brings fresh, <span class="q-nb"><span class="q-snow q-snow-2" aria-hidden="true"><i><b class="sp1"></b><b class="sp2"></b><b class="sp3"></b></i></span>original<span class="q-snow" aria-hidden="true"><i><b class="sp1"></b><b class="sp2"></b><b class="sp3"></b></i></span></span></span> <span class="ql"><span class="nowrap-obj q-nb q-ideas"><span class="nowrap-obj">ideas<span class="q-cloud" aria-hidden="true"><i class="qc1"></i><i class="qc2"></i><i class="qc3"></i></span></span> to&nbsp;the</span><span class="ws-d">&nbsp;</span><span class="ws-m"> </span>table.<span class="q-close">”</span></span><span class="q-cloud q-cloud-m" aria-hidden="true"><i class="qc1"></i><i class="qc2"></i><i class="qc3"></i></span> <cite>Design Leader<span class="q-nike" role="img" aria-label="Nike"></span></cite></p></blockquote>
   </figure>
   <div class="hp-block">
   <div class="hs-top">
@@ -3882,7 +3887,7 @@ addEventListener('pageshow', () => { const a = document.activeElement; if (a && 
       var qls = q.querySelectorAll('.ql'), lastq = qls.length ? qls[qls.length - 1] : qp;   // Resume to Nike = the quote to Design Leader (baseline to letters)
       var T = cite ? tb(cite)[0] - base(lastq) : (PH ? 24 : 48);
       var g0 = tb(ra)[0] - base(rb);
-      rr.style.setProperty('margin-bottom', ((T - g0) / sy) + 'px', 'important');   // the About text is drawn 1.25x taller
+      rr.style.removeProperty('margin-bottom');   // 2026-12-22: Resume to Nike is set in CSS (#res-gap), not measured: the measuring sometimes ran the companies into "Resume"
     }
     var sr = { top: s.getBoundingClientRect().top + scrollY }, cs = getComputedStyle(s), left = parseFloat(cs.paddingLeft), width = s.clientWidth - left - parseFloat(cs.paddingRight);
     [[hb, qt], [cb, ht], [lb, it], [ie, rt]].forEach(function (g, i) {
